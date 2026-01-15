@@ -414,9 +414,9 @@ export default function LandingPage() {
                             </div>
 
                             <div className="flex flex-col sm:flex-row gap-4">
-                                <Link href="https://marketplace.visualstudio.com/items?itemName=Cosavu.cosavu-optimizer">
+                                <Link href="/developers">
                                     <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg shadow-none">
-                                        Install Extension
+                                        Install to IDE
                                     </Button>
                                 </Link>
                             </div>

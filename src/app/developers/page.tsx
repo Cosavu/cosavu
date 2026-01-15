@@ -113,6 +113,15 @@ export default function DevelopersPage() {
                                     <Link href="https://marketplace.visualstudio.com/items?itemName=Cosavu.cosavu-optimizer" target="_blank" title="VS Code" className="grayscale hover:grayscale-0 transition-all cursor-pointer">
                                         <Image src="/vscode.svg" alt="VS Code" width={24} height={24} />
                                     </Link>
+                                    <Link href="https://open-vsx.org/extension/cosavu/cosavu-optimizer" target="_blank" title="Windsurf" className="grayscale hover:grayscale-0 transition-all cursor-pointer">
+                                        <Image src="/windsurf-black-symbol.svg" alt="Windsurf" width={24} height={24} />
+                                    </Link>
+                                    <Link href="https://open-vsx.org/extension/cosavu/cosavu-optimizer" target="_blank" title="Cursor" className="grayscale hover:grayscale-0 transition-all cursor-pointer">
+                                        <Image src="/AVATAR_CIRCLE_2D_LIGHT.png" alt="Cursor" width={24} height={24} />
+                                    </Link>
+                                    <Link href="https://open-vsx.org/extension/cosavu/cosavu-optimizer" target="_blank" title="Antigravity" className="grayscale hover:grayscale-0 transition-all cursor-pointer">
+                                        <Image src="/antigravity.svg" alt="Antigravity" width={24} height={24} />
+                                    </Link>
                                 </div>
                             </div>
                         </div>
