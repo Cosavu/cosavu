@@ -1,0 +1,31 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Backdrop Blur Effect Placeholder -->
+  <rect width="800" height="600" rx="32" fill="white" fill-opacity="0.05"/>
+  <rect x="0.5" y="0.5" width="799" height="599" rx="31.5" stroke="white" stroke-opacity="0.1"/>
+
+  <!-- Before Section -->
+  <g transform="translate(60, 60)">
+    <text fill="#EF4444" font-family="Inter, sans-serif" font-size="14" font-weight="500" letter-spacing="0.05em" opacity="0.8">// BEFORE</text>
+    <rect y="24" width="680" height="80" rx="16" fill="black" fill-opacity="0.4"/>
+    <rect x="0.5" y="24.5" width="679" height="79" rx="15.5" stroke="white" stroke-opacity="0.1"/>
+    <text x="24" y="70" fill="white" font-family="monospace" font-size="18" opacity="0.9">"fix this bug its not working heres logs"</text>
+  </g>
+
+  <!-- After Section -->
+  <g transform="translate(60, 200)">
+    <text fill="#10B981" font-family="Inter, sans-serif" font-size="14" font-weight="500" letter-spacing="0.05em" opacity="0.8">// AFTER (COSAVU)</text>
+    <rect y="24" width="680" height="340" rx="16" fill="white" fill-opacity="0.1"/>
+    <rect x="0.5" y="24.5" width="679" height="339" rx="15.5" stroke="white" stroke-opacity="0.2"/>
+    
+    <text x="24" y="70" fill="white" font-family="monospace" font-size="18" line-height="28">
+      <tspan x="24" dy="0">"Analyze the following error logs. Provide:</tspan>
+      <tspan x="24" dy="36">1. Root cause hypothesis</tspan>
+      <tspan x="24" dy="36">2. Recommended fix</tspan>
+      <tspan x="24" dy="36">3. Test plan</tspan>
+      <tspan x="24" dy="36">4. Edge cases to consider"</tspan>
+    </text>
+    
+    <!-- Decorative Sparkle -->
+    <path d="M640 40 L642 45 L647 47 L642 49 L640 54 L638 49 L633 47 L638 45 Z" fill="#10B981" />
+  </g>
+</svg>
