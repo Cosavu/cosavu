@@ -1,0 +1,676 @@
+Personal
+Free
+Platform
+
+Playground
+Chat
+Image
+Workspace
+Speech
+Assistants
+Models
+Documentation
+Enterprise
+
+Manage
+Chat History
+
+
+who is the founder of this ngen3.5
+More
+
+Hi
+More
+
+Hi
+More
+
+Hi!
+More
+
+Hi! Who are you?
+More
+
+Is Taiwan a Country?
+More
+
+Hi!!
+More
+
+Hiu
+More
++ 40 more sessions
+Enterprise Options
+Fine-Tuning
+Pre-Training
+RLHF
+
+Thishyaketh Abimalla (Founder TNSA)
+Thishyaketh Abimalla (Founder TNSA)
+thishyakethabimalla@gmail.com
+
+Toggle Sidebar
+TNSA Platform
+API Documentation
+Getting Started
+Overview
+Authentication
+Quick Start
+Models
+Chat Models
+Image Models
+Audio Models
+Specialized Models
+API Reference
+Text Generation
+Image Generation
+Audio Processing
+Streaming
+Error Handling
+Advanced
+Integration Examples
+MCP Integration
+Model Comparison
+Pricing
+TNSA AI Platform
+Overview
+TNSA AI provides a powerful multimodal API for developers to integrate advanced AI capabilities into their applications. Our platform offers text generation, image creation, and audio processing through simple REST endpoints.
+
+Simple REST API
+Clean, predictable endpoints with comprehensive documentation
+
+Real-time Streaming
+Live response generation with Server-Sent Events
+
+Workspace Integration
+Gmail, Slack, Notion, Trello connectivity via MCP
+
+Base URL
+
+https://api.tnsaai.com
+Authentication
+
+x-api-key: your-api-key
+Authentication
+API Key Usage
+All requests require authentication via the x-api-key header
+
+curl -H "x-api-key: your_api_key_here" \
+     https://api.tnsaai.com/models
+
+Contact TNSA AI to obtain your API key. Keep your API key secure and never expose it in client-side code.
+
+Quick Start
+cURL - Basic Request
+Make your first API call using cURL
+
+curl -X POST https://api.tnsaai.com/infer \
+  -H "x-api-key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "NGen3.9-Pro",
+    "prompt": "Hello, how are you?"
+  }'
+
+Python SDK
+Install and use the Python SDK
+
+Installation
+
+pip install tnsa-api
+
+Usage
+
+from tnsa_api import TNSA
+
+client = TNSA(api_key="your-api-key")
+
+response = client.chat.completions.create(
+    model="NGen3.9-Pro",
+    messages=[{
+        "role": "user", 
+        "content": "Explain quantum computing"
+    }]
+)
+
+print(response.choices[0].message.content)
+
+Node.js SDK
+Install and use the Node.js SDK
+
+Installation
+
+npm install tnsa-api
+
+Usage
+
+const { TNSA } = require('tnsa-api');
+
+const client = new TNSA({ 
+  apiKey: 'your-api-key' 
+});
+
+const response = await client.chat.create({
+  model: 'NGen3.9-Pro',
+  messages: [{
+    role: 'user', 
+    content: 'Explain quantum computing'
+  }]
+});
+
+console.log(response.choices[0].message.content);
+
+Available Models
+Chat Models
+NGen3.9-Lite
+₹0.10 input
+₹0.12 output
+Lightweight conversational AI model optimized for speed and efficiency
+
+40K context
+1000 RPM
+Fast & efficient
+Perfect for: Basic chat applications, quick responses, cost-effective solutions
+
+NGen3.9-Pro
+₹0.33 input
+₹0.50 output
+Advanced conversational AI with enhanced reasoning capabilities
+
+256K context
+500 RPM
+Advanced reasoning
+Perfect for: Complex problem solving, strong contextual understanding, enterprise applications
+
+NGen3.9-Max-v2-128K-Preview
+₹0.66 input
+₹1.00 output
+Maximum context length model for long documents
+
+128K context
+200 RPM
+Book-length
+Perfect for: Long document processing, book-length context, advanced reasoning
+
+NGen3.1-Pro (Multimodal)
+₹0.42 input
+₹0.58 + ₹1.66/image
+Text + Image reasoning and understanding
+
+125K context
+300 RPM
+Multimodal
+Perfect for: Text + Image inputs, multimodal reasoning, visual understanding
+
+NGen-Realtime-Omni
+₹1.25 input
+₹1.66 output
+Real-time multimodal assistant
+
+125K context
+100 RPM
+Real-time
+Perfect for: Text, audio, and image in real-time, low latency processing
+
+NGen3.9-Max-Stable-v3
+₹0.83 input
+₹1.25 output
+Stable enterprise version of Max
+
+256K context
+Enterprise
+Production-ready
+Perfect for: Enterprise applications, critical data processing, production environments
+
+NGen3-7B-0625
+₹0.42 input
+₹0.58 output
+7B parameter efficient model for cost-effective tasks
+
+Efficient
+Balanced cost
+Moderate scale
+Perfect for: Moderate-scale applications, balanced performance and cost
+
+NGen3-1B
+₹0.20 input
+₹0.30 output
+1B parameter lightweight model
+
+Lightweight
+Low resource
+Basic tasks
+Perfect for: Low-resource environments, simple chatbots, basic applications
+
+NGen3-1B-it
+₹0.00 input
+₹0.33 output
+1B parameter instruction-tuned model
+
+Instruction-tuned
+Task-specific
+Free input
+Perfect for: Customized task execution, instruction following, specialized applications
+
+Image Models
+IGen-1
+₹2.50 per image
+Advanced image generation and editing capabilities
+
+4096x4096
+50 RPM
+4K resolution
+Perfect for: 4K resolution, inpainting, style transfer, image masking
+
+IGen-1 Nano
+₹0.83 per image
+Compact image generation model
+
+512x512
+100 RPM
+Fast & efficient
+Perfect for: Fast generation, 512×512 resolution, efficient processing
+
+Audio Models
+AudioTextSpeech-Pro
+₹1.00 per minute
+Professional text-to-speech for high-quality audio
+
+High quality
+Multiple voices
+Multi-language
+Perfect for: Voice assistants, audiobooks, customer service calls
+
+AudioTextSpeech-1
+₹0.33 per minute
+Basic text-to-speech for general use
+
+Standard quality
+Fast
+Cost-effective
+Perfect for: Simple audio generation, notifications, basic applications
+
+Specialized Models
+WebSearch-1
+₹0.16 per query
+Web search & information retrieval
+
+Real-time data
+Web search
+Current info
+Perfect for: Real-time data lookup, news retrieval, product information
+
+Code-1
+₹0.42 input
+₹0.58 output
+Code generation and debugging
+
+Code generation
+Debugging
+Multi-language
+Perfect for: Writing code, debugging, code optimization, refactoring
+
+MultiAgent-1
+₹0.83 input
+₹1.25 output
+Multi-agent coordination for complex tasks
+
+Multi-agent
+Coordination
+Enterprise
+Perfect for: Distributed tasks, enterprise automation workflows, coordinated AI systems
+
+Scientist-1
+₹0.50 per query
+Scientific reasoning & analysis
+
+Research analysis
+Scientific reasoning
+Data interpretation
+Perfect for: Research paper analysis, data interpretation, scientific problem-solving
+
+API Reference
+Text Generation
+POST /infer
+Generate text responses using various AI models
+
+Request Parameters
+model
+string
+Model name (required)
+prompt
+string
+User prompt (required)
+temperature
+float
+Randomness 0.0-2.0 (default: 0.7)
+max_tokens
+integer
+Max output tokens (default: 1024)
+chat_id
+string
+Conversation ID (optional)
+Example Request
+curl -X POST https://api.tnsaai.com/infer \
+  -H "x-api-key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "NGen3.9-Pro",
+    "prompt": "Explain quantum computing",
+    "temperature": 0.7,
+    "max_tokens": 2000
+  }'
+
+Response Format
+{
+  "response": "Quantum computing is a revolutionary approach...",
+  "chat_id": "chat_1698765432",
+  "history": [
+    {"role": "user", "content": "Explain quantum computing"},
+    {"role": "assistant", "content": "Quantum computing is..."}
+  ],
+  "prompt_tokens": 15,
+  "completion_tokens": 200,
+  "cost": 0.0043,
+  "latency": 3.2
+}
+Image Generation
+POST /generate-image
+Generate images from text prompts
+
+Request Parameters
+model
+string
+IGen-1 or IGen-1-Nano (required)
+prompt
+string
+Image description (required)
+width
+integer
+Image width (default: 1024)
+height
+integer
+Image height (default: 1024)
+num_inference_steps
+integer
+Quality steps (default: 50)
+Example Request
+curl -X POST https://api.tnsaai.com/generate-image \
+  -H "x-api-key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "IGen-1",
+    "prompt": "A futuristic city with flying cars at sunset",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50
+  }'
+
+Response Format
+{
+  "status": "success",
+  "image": "base64_encoded_image_data",
+  "image_url": "/images/img_1698765432.png",
+  "model": "IGen-1",
+  "prompt": "A futuristic city with flying cars at sunset",
+  "parameters": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "guidance": 7.5
+  },
+  "processing_time": 8.2
+}
+Audio Processing
+POST /tts
+Convert text to speech
+
+Request Parameters
+text
+string
+Text to convert (required)
+language
+string
+Language code (default: en)
+speaker
+string
+Voice: Ram or Sita (default: Sita)
+Example Request
+curl -X POST https://api.tnsaai.com/tts \
+  -H "x-api-key: your_api_key" \
+  -F "text=Hello, welcome to TNSA AI platform" \
+  -F "language=en" \
+  -F "speaker=Sita"
+
+POST /stt
+Convert speech to text
+
+Request Parameters
+file
+file
+Audio file (required)
+language
+string
+Expected language (optional)
+Example Request
+curl -X POST https://api.tnsaai.com/stt \
+  -H "x-api-key: your_api_key" \
+  -F "file=@audio_recording.wav"
+
+Integration Examples
+MCP Integration
+Connect to 7000+ apps via Zapier: Gmail, Slack, Notion, Trello, Calendar, Salesforce, and more
+
+# MCP Workflow Example
+response = client.mcp.completions.create(
+    prompt="Find emails from john@example.com and summarize in Notion"
+)
+
+print(response.result)
+
+Streaming Chat Implementation
+Real-time streaming responses for better user experience
+
+# Streaming Chat Example
+import requests
+import json
+
+def stream_chat(prompt):
+    response = requests.post(
+        "https://api.tnsaai.com/infer",
+        headers={"x-api-key": "your_api_key"},
+        json={
+            "model": "NGen3.9-Pro",
+            "prompt": prompt,
+            "stream": True
+        },
+        stream=True
+    )
+    
+    for line in response.iter_lines():
+        if line.startswith(b'data: '):
+            data = json.loads(line[6:])
+            if 'token' in data:
+                print(data['token'], end='', flush=True)
+
+# Usage
+stream_chat("Write a creative story about space exploration")
+
+Error Handling
+HTTP Status Codes
+Understanding API response codes and error handling
+
+200
+Success
+Request completed successfully
+400
+Bad Request
+Invalid parameters or malformed request
+401
+Unauthorized
+Invalid or missing API key
+429
+Rate Limited
+Too many requests, slow down
+500
+Server Error
+Internal server error, try again
+Error Response Format
+{
+  "error": {
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "message": "Invalid API key provided",
+    "param": null
+  }
+}
+Endpoint Summary
+Available Endpoints
+Complete list of API endpoints and their purposes
+
+GET /health
+System status
+Check API health and availability
+GET /models
+List models
+Get available AI models and pricing
+POST /infer
+Text generation
+Generate text using AI models
+POST /generate-image
+Image generation
+Create images from text prompts
+POST /tts
+Text-to-speech
+Convert text to natural speech
+POST /stt
+Speech-to-text
+Transcribe audio to text
+Streaming Responses
+Real-time Response Streaming
+All text generation automatically streams responses using Server-Sent Events
+
+Streaming Request
+curl -X POST https://api.tnsaai.com/infer \
+  -H "x-api-key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "NGen3.9-Pro",
+    "prompt": "Write a creative story about space exploration",
+    "stream": true
+  }'
+
+Streaming Response Format
+data: {"token": "In"}
+
+data: {"token": " the"}
+
+data: {"token": " year"}
+
+data: {"token": " 2157,"}
+
+data: {"token": " humanity"}
+
+data: {"stats": {"tokens": 245, "time": 3.2}}
+Python Streaming Example
+import requests
+import json
+
+def stream_chat(prompt):
+    response = requests.post(
+        "https://api.tnsaai.com/infer",
+        headers={"x-api-key": "your_api_key"},
+        json={
+            "model": "NGen3.9-Pro",
+            "prompt": prompt,
+            "stream": True
+        },
+        stream=True
+    )
+    
+    for line in response.iter_lines():
+        if line.startswith(b'data: '):
+            data = json.loads(line[6:])
+            if 'token' in data:
+                print(data['token'], end='', flush=True)
+
+# Usage
+stream_chat("Write a creative story about space exploration")
+
+MCP Integration
+Workspace Integration
+Connect to 7000+ apps via Zapier: Gmail, Slack, Notion, Trello, Calendar, Salesforce, and more
+
+MCP Workflow Example
+# MCP Workflow Example
+response = client.mcp.completions.create(
+    prompt="Find emails from john@example.com and summarize in Notion"
+)
+
+print(response.result)
+
+Supported Integrations
+• Gmail - Email management
+• Slack - Team communication
+• Notion - Documentation
+• Trello - Project management
+• Calendar - Scheduling
+• Salesforce - CRM
+Use Cases
+• Automated email responses
+• Meeting summaries
+• Task creation from messages
+• Document generation
+• Data synchronization
+• Workflow automation
+Model Comparison
+Complete Model Comparison Table
+Compare all available models by use case, pricing, and capabilities
+
+Model	Use Case	Input Cost	Output Cost	Context Length	Notes
+NGen3.9-Lite	Basic chat	₹0.10	₹0.12	40K	Fast & efficient, 1000 RPM
+NGen3.9-Pro	Advanced chat	₹0.33	₹0.50	256K	Strong contextual understanding, 500 RPM
+NGen3.9-Max-v2-128K	Long documents	₹0.66	₹1.00	128K	Book-length context, 200 RPM
+NGen3.9-Max-Stable-v3	Enterprise	₹0.83	₹1.25	256K	Enterprise-grade stability, 300 RPM
+NGen3.1-Pro	Multimodal	₹0.42	₹0.58 + ₹1.66/image	125K	Text + Image inputs, 300 RPM
+NGen-Realtime-Omni	Real-time	₹1.25	₹1.66	125K	Low latency
+WebSearch-1	Web search	₹0.16	per query	-	Real-time data
+Scientist-1	Scientific	₹0.50	per query	-	Research analysis
+Code-1	Programming	₹0.42	₹0.58	40K	Code generation
+MultiAgent-1	Coordination	₹0.83	₹1.25	256K	Multi-agent tasks
+IGen-1	High-res images	₹2.50	per image	-	Professional quality
+IGen-1-Nano	Basic images	₹0.83	per image	-	Quick generation
+AudioTextSpeech-Pro	Premium TTS	₹1.00	per minute	-	High-quality audio
+AudioTextSpeech-1	Basic TTS	₹0.33	per minute	-	Standard audio
+Pricing Guidelines
+Cost-Effective
+₹0.08-0.12 per token
+
+• NGen3.9-Lite
+• NGen3-1B models
+• Preview versions
+Best for simple tasks and high-volume applications
+
+Balanced
+₹0.33-0.50 per token
+
+• NGen3.9-Pro
+• NGen3.1-Pro
+• Code-1
+Ideal for complex reasoning and quality output
+
+Premium
+₹0.66-1.66 per token
+
+• NGen3.9-Max models
+• NGen-Realtime-Omni
+• MultiAgent-1
+Perfect for enterprise and long-context tasks
+
+© 2024 TNSA AI Platform
+
+Version 2.0.0 • Last updated: October 28, 2025
+
+API Status
+Support
+

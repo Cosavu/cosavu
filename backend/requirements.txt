@@ -1,0 +1,6 @@
+pydantic
+groq
+python-dotenv
+rich
+fastapi
+uvicorn

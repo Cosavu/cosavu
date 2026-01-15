@@ -1,0 +1,236 @@
+/* In-Page Minimalist Components */
+
+/* Floating Button */
+#cosavu-float-btn {
+    position: absolute;
+    z-index: 2147483647 !important;
+    /* Max z-index */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    /* Slightly larger for better tracking */
+    height: 32px;
+    background-color: #000000;
+    border: none;
+    border-radius: 50%;
+    /* Circular */
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.1s ease, opacity 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+#cosavu-float-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+#cosavu-float-btn:hover {
+    transform: scale(1.05);
+    background-color: #222;
+}
+
+#cosavu-float-btn svg {
+    width: 14px;
+    height: 14px;
+    color: #ffffff;
+    /* White icon */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+#cosavu-float-btn,
+#cosavu-popup,
+#cosavu-popup * {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Light Mode Override */
+#cosavu-float-btn.light-mode {
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+#cosavu-float-btn.light-mode svg path {
+    fill: #000000 !important;
+}
+
+#cosavu-popup.light-mode {
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    color: #000000 !important;
+}
+
+/* Floating Button Base */
+#cosavu-float-btn {
+    position: fixed;
+    z-index: 2147483647 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    /* Increased Size */
+    height: 44px;
+    /* Increased Size */
+    background: #000000;
+    border-radius: 40px !important;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#cosavu-float-btn:hover {
+    background: #333333;
+    /* Color change instead of bounce */
+}
+
+#cosavu-float-btn.light-mode:hover {
+    background: #f0f0f0 !important;
+}
+
+#cosavu-float-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Popup Container */
+#cosavu-popup {
+    position: fixed;
+    z-index: 2147483647 !important;
+    width: 340px;
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 24px;
+}
+
+#cosavu-popup.visible {
+    display: flex;
+}
+
+#cosavu-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#cosavu-popup-title {
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#cosavu-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #888;
+    transition: color 0.2s;
+}
+
+#cosavu-close-btn:hover {
+    color: #fff;
+}
+
+#cosavu-popup-body {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    min-height: 60px;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+#cosavu-popup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+}
+
+/* Rounded Buttons */
+.cosavu-apply-btn {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 40px !important;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#cosavu-popup.light-mode .cosavu-apply-btn {
+    background: #000000;
+    color: #ffffff;
+}
+
+.cosavu-apply-btn:hover {
+    transform: translateY(-2px);
+}
+
+#cosavu-stats {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+/* Spinner */
+.cosavu-loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid #fff;
+    border-radius: 50%;
+    animation: cosavu-spin 0.8s linear infinite;
+    margin: 10px auto;
+}
+
+#cosavu-popup.light-mode .cosavu-loading-spinner {
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-top: 3px solid #000;
+}
+
+@keyframes cosavu-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Custom Scrollbar */
+#cosavu-popup ::-webkit-scrollbar {
+    width: 4px;
+}
+
+#cosavu-popup ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#cosavu-popup ::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 4px;
+}
