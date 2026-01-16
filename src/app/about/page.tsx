@@ -72,7 +72,7 @@ export default function AboutPage() {
                         We help humans <br /> speak AI.
                     </h1>
                     <p className="text-xl text-neutral-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-                        LLMs are powerful, but they need clear instructions. We build the layer that translates human intent into machine-perfect prompts.
+                        LLMs are powerful, but they need clear instructions. We build the layer that translates human intent into machine perfect prompts.
                     </p>
                 </div>
             </section>
@@ -82,9 +82,9 @@ export default function AboutPage() {
                 <div className="container mx-auto max-w-5xl">
                     <div className="grid md:grid-cols-2 gap-12 items-center">
                         <div>
-                            <h2 className="text-3xl font-medium mb-6">The Context Gap</h2>
+                            <h2 className="text-3xl font-medium mb-6">The Efficiency Gap</h2>
                             <p className="text-neutral-600 text-lg leading-relaxed mb-6">
-                                The biggest bottleneck in AI adoption isn't the model—it's the prompt. Teams waste hours rewriting, retrying, and getting mediocre results because they don't know the "magic words."
+                                The biggest bottleneck in AI adoption isn't the model - it's the prompt. Teams waste hours rewriting, retrying, and getting mediocre results because they don't know the "magic words."
                             </p>
                             <p className="text-neutral-600 text-lg leading-relaxed">
                                 Cosavu bridges this gap. We structure, optimize, and refine your input so models give you exactly what you need, the first time.
@@ -123,7 +123,7 @@ export default function AboutPage() {
                     <div className="grid md:grid-cols-3 gap-12">
                         <div>
                             <h3 className="text-xl font-medium mb-3">Clarity over Hype</h3>
-                            <p className="text-neutral-600">We don't sell "magic." We sell structure, logic, and proven optimization techniques.</p>
+                            <p className="text-neutral-600">We don't sell "magic". We sell structure, logic, and proven optimization techniques.</p>
                         </div>
                         <div>
                             <h3 className="text-xl font-medium mb-3">Action over Talk</h3>

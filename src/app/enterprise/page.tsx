@@ -26,8 +26,8 @@ export default function EnterprisePage() {
 
     const solutions = [
         {
-            title: "Universal SEB Integration",
-            description: "Deploy the Save Energy Bot across all your workspace apps—Slack, Notion, Google Docs, and Microsoft Teams—to optimize prompts at the source.",
+            title: "Universal Cosavu Integration",
+            description: "Deploy Cosavu across all your workspace apps Slack, Notion, Google Docs, and Microsoft Teams to optimize prompts at the source.",
             icon: Zap,
             color: "text-amber-500"
         },
@@ -107,15 +107,19 @@ export default function EnterprisePage() {
                         <span className="text-neutral-400">Zero Token Waste.</span>
                     </h1>
                     <p className="text-xl md:text-2xl text-neutral-500 leading-relaxed max-w-2xl mx-auto mb-12">
-                        Deploy the **Save Energy Bot (SEB)** across your entire organization to cut LLM costs by **60-80%** while improving output quality.
+                        Deploy the Cosavu across your entire organization to cut LLM costs by 60-80% while improving output quality.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Button className="h-14 px-10 bg-black text-white text-lg font-medium rounded-full hover:bg-neutral-800 transition-all shadow-none">
-                            Request Enterprise Demo
-                        </Button>
-                        <Button variant="outline" className="h-14 px-10 border-neutral-200 text-lg font-medium rounded-full hover:bg-neutral-50 transition-all shadow-none">
-                            View Pricing Models
-                        </Button>
+                        <Link href="/pricing">
+                            <Button className="h-14 px-10 bg-black text-white text-lg font-medium rounded-full hover:bg-neutral-800 transition-all shadow-none w-full sm:w-auto">
+                                Request Enterprise Demo
+                            </Button>
+                        </Link>
+                        <Link href="/pricing">
+                            <Button variant="outline" className="h-14 px-10 border-neutral-200 text-lg font-medium rounded-full hover:bg-neutral-50 transition-all shadow-none w-full sm:w-auto">
+                                View Pricing Models
+                            </Button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -181,7 +185,7 @@ export default function EnterprisePage() {
                             <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-8">What Enterprise gets access to</h2>
                             <div className="grid sm:grid-cols-2 gap-x-12 gap-y-6">
                                 {[
-                                    "Save Energy Bot (SEB) across all apps",
+                                    "Cosavu across all apps",
                                     "60-80% lower token consumption",
                                     "Multi-department prompt governance",
                                     "Custom fine-tuned system prompts",
@@ -189,26 +193,26 @@ export default function EnterprisePage() {
                                     "Unlimited access to Developer Models",
                                     "Regional data residency (EU/US/IN)",
                                     "White-glove deployment support"
-                                ].map((perk, i) => (
+                                ].map((item, i) => (
                                     <div key={i} className="flex items-center gap-3">
                                         <div className="flex-shrink-0 w-5 h-5 rounded-full bg-neutral-900 flex items-center justify-center">
                                             <Check className="w-3 h-3 text-white" />
                                         </div>
-                                        <span className="text-neutral-700 font-medium">{perk}</span>
+                                        <span className="text-neutral-700 font-medium">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div className="bg-neutral-50 border border-neutral-200 rounded-[2.5rem] p-10">
                             <h3 className="text-xl font-medium mb-4">Workspace Integration</h3>
-                            <p className="text-neutral-500 mb-8">Enterprise enables background optimization. Your team writes prompts normally—Cosavu SEB optimizes them before they reach the LLM API.</p>
+                            <p className="text-neutral-500 mb-8">Enterprise enables background optimization. Your team writes prompts normally - Cosavu optimizes them before they reach the LLM API.</p>
                             <div className="space-y-4">
                                 <div className="flex justify-between items-center p-4 bg-white border border-neutral-200 rounded-2xl">
                                     <span className="font-medium">Raw Tokens</span>
                                     <span className="text-neutral-400 line-through">1,400 tokens</span>
                                 </div>
                                 <div className="flex justify-between items-center p-4 bg-white border border-neutral-200 rounded-2xl">
-                                    <span className="font-medium text-black">SEB Optimized</span>
+                                    <span className="font-medium text-black">Cosavu Optimized</span>
                                     <span className="text-black font-bold">280 tokens</span>
                                 </div>
                             </div>
@@ -231,19 +235,19 @@ export default function EnterprisePage() {
                                 name: "Cosavu Small",
                                 role: "Ultra-Fast Refiner",
                                 desc: "Optimized for chat-based inputs and quick formatting tasks. Minimal latency, high efficiency.",
-                                cap: "Up to 5k Context"
+                                cap: "5k Max Input Words"
                             },
                             {
                                 name: "Cosavu Medium",
                                 role: "Structural Analyzer",
                                 desc: "Best for complex documents and multi-step instructions. Balances depth with processing speed.",
-                                cap: "Up to 32k Context"
+                                cap: "32k Max Input Words"
                             },
                             {
                                 name: "Cosavu Large",
-                                role: "Context Architect",
+                                role: "Structure Architect",
                                 desc: "Handles entire codebases and massive knowledge bases. Our most powerful model for precision engineering.",
-                                cap: "Up to 128k Context"
+                                cap: "128k Max Input Words"
                             }
                         ].map((model, i) => (
                             <div key={i} className="bg-white border border-neutral-200 p-8 rounded-[2rem] hover:border-neutral-300 transition-all flex flex-col">
@@ -268,7 +272,7 @@ export default function EnterprisePage() {
                         <Badge variant="outline" className="mb-4 bg-neutral-50 text-neutral-600 border-neutral-200">The Technology</Badge>
                         <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-6">Token Leaks are Structural. <br />Fix them at the source.</h2>
                         <p className="text-lg text-neutral-500 leading-relaxed max-w-2xl mx-auto">
-                            Most enterprise tokens are wasted before they ever reach the model. Not because users are bad—but because apps blindly resend context.
+                            Most enterprise tokens are wasted before they ever reach the model. Not because users are bad - but because apps blindly resend background data.
                         </p>
                     </div>
 
@@ -278,7 +282,7 @@ export default function EnterprisePage() {
                             <div>
                                 <h3 className="text-2xl font-medium mb-4">The Enterprise Token Leak Map</h3>
                                 <p className="text-neutral-500 mb-6 leading-relaxed">
-                                    A typical workspace request stacks repeated context on every turn. Only <span className="text-black font-semibold">5–10%</span> of tokens are usually new.
+                                    A typical workspace request stacks repeated background data on every turn. Only <span className="text-black font-semibold">5-10%</span> of tokens are usually new.
                                 </p>
                                 <ul className="space-y-3 text-sm text-neutral-600">
                                     <li className="flex items-center gap-3 text-neutral-400 line-through decoration-neutral-300">
@@ -300,7 +304,7 @@ export default function EnterprisePage() {
                                 <div className="space-y-4 font-mono text-sm max-w-sm">
                                     <div className="bg-white p-3 rounded-lg border border-neutral-200 text-neutral-400">Raw Data</div>
                                     <div className="flex justify-center"><ArrowRight className="w-4 h-4 rotate-90 text-neutral-300" /></div>
-                                    <div className="bg-white p-3 rounded-lg border border-neutral-200 text-black">Canonical Context</div>
+                                    <div className="bg-white p-3 rounded-lg border border-neutral-200 text-black">Canonical Data</div>
                                     <div className="flex justify-center"><ArrowRight className="w-4 h-4 rotate-90 text-neutral-300" /></div>
                                     <div className="bg-black/5 p-3 rounded-lg border border-black/10 text-black font-medium">Delta Prompt</div>
                                 </div>
@@ -313,12 +317,12 @@ export default function EnterprisePage() {
                             <div className="grid md:grid-cols-3 gap-8">
                                 <div className="bg-neutral-50 p-8 rounded-3xl border border-neutral-100">
                                     <div className="text-black mb-4"><Zap className="w-6 h-6" /></div>
-                                    <h4 className="text-lg font-medium mb-2">Context Deduplication</h4>
+                                    <h4 className="text-lg font-medium mb-2">Data Deduplication</h4>
                                     <p className="text-neutral-500 text-sm mb-4 leading-relaxed">
                                         Using content hashing and fingerprinting to identify unchanged blocks. If it's cached, we simply reference it.
                                     </p>
                                     <div className="text-2xl font-bold text-black">
-                                        -30-50% Load
+                                        ~   30~50% Load
                                     </div>
                                 </div>
                                 <div className="bg-neutral-50 p-8 rounded-3xl border border-neutral-100">
@@ -328,7 +332,7 @@ export default function EnterprisePage() {
                                         Moving static rules to server-side metadata. Users never pay for "You are a helpful assistant" again.
                                     </p>
                                     <div className="text-2xl font-bold text-black">
-                                        -10-20% Load
+                                        ~10~20% Load
                                     </div>
                                 </div>
                                 <div className="bg-neutral-50 p-8 rounded-3xl border border-neutral-100">
@@ -338,7 +342,7 @@ export default function EnterprisePage() {
                                         Only sending what changed. "Paragraph 3 modified" instead of resending the entire 50-page contract.
                                     </p>
                                     <div className="text-2xl font-bold text-black">
-                                        -20-40% Load
+                                        ~20~40% Load
                                     </div>
                                 </div>
                             </div>
@@ -350,7 +354,7 @@ export default function EnterprisePage() {
                                 <div>
                                     <h3 className="text-2xl font-medium mb-6">Workspace-Specific Logic</h3>
                                     <p className="text-neutral-400 leading-relaxed mb-8">
-                                        Generic compressors fail because code isn't prose, and chat isn't documentation. SEB applies domain-specific logic.
+                                        Generic compressors fail because code isn't prose, and chat isn't documentation. Cosavu applies domain-specific logic.
                                     </p>
                                     <div className="space-y-6">
                                         <div>
@@ -413,10 +417,10 @@ export default function EnterprisePage() {
                             <div className="flex flex-col justify-center items-start">
                                 <h3 className="text-2xl font-medium mb-6">The Truth</h3>
                                 <p className="text-xl text-neutral-800 leading-relaxed font-medium mb-6">
-                                    "LLMs don’t need more context.<br />They need the right context."
+                                    "LLMs don’t need more capacity.<br />They need the right structure."
                                 </p>
                                 <p className="text-neutral-500 leading-relaxed">
-                                    Enterprise apps fail because they resend everything. Save Energy Bot fixes that by inserting an intelligent optimization layer between your apps and the LLM.
+                                    Enterprise apps fail because they resend everything. Cosavu fixes that by inserting an intelligent optimization layer between your apps and the LLM.
                                 </p>
                             </div>
                         </div>
@@ -428,7 +432,7 @@ export default function EnterprisePage() {
                 <div className="container mx-auto max-w-7xl">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-4">Every App, Optimized.</h2>
-                        <p className="text-neutral-500 text-lg">SEB integrates directly into the software your team already uses.</p>
+                        <p className="text-neutral-500 text-lg">Cosavu integrates directly into the software your team already uses.</p>
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 grayscale opacity-60">
@@ -450,10 +454,9 @@ export default function EnterprisePage() {
                                 <Badge className="bg-neutral-100 text-black border-neutral-200 mb-6 hover:bg-neutral-200">Trust & Security</Badge>
                                 <h2 className="text-4xl font-medium tracking-tight mb-6 text-black">Built for the safest environments.</h2>
                                 <p className="text-neutral-500 text-lg leading-relaxed mb-8">
-                                    Cosavu Enterprise includes Zero-Data Training by default, SSO/SAML integration, and regional data residency to comply with GDPR, SOC2, and HIPAA.
+                                    Cosavu Enterprise includes Zero-Data Training by default, SSO/SAML integration, and regional data residency.
                                 </p>
                                 <div className="flex items-center gap-6">
-                                    <span className="flex items-center gap-2 text-black"><Lock className="w-4 h-4 text-black" /> SOC2 Compliant</span>
                                     <span className="flex items-center gap-2 text-black"><Globe className="w-4 h-4 text-black" /> Global Data Residency</span>
                                 </div>
                             </div>

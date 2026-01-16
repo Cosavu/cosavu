@@ -50,9 +50,9 @@ export default function PricingPage() {
             description: "Built for engineers and complex workflows",
             features: [
                 "Full Access to Cosavu Large",
-                "Advanced Structural Analysis",
-                "API Documentation access",
-                "Custom System Instructions"
+                "Native support to Cursor, VS Code, Antigravity, Windsurf",
+                "Custom Code Audits",
+                "API Documentation access"
             ],
             buttonText: "Join as Developer",
             highlight: false
@@ -63,10 +63,9 @@ export default function PricingPage() {
             priceINR: "Custom",
             description: "Full workspace optimization & cost control",
             features: [
-                "SEB Access in Slack, Notion, Docs & Teams",
-                "60-80% reduction in LLM token costs",
+                "Cosavu Access in Slack, Notion, Docs & Teams",
+                "60% reduction in LLM credits costs",
                 "Unlimited Access to Small, Medium & Large",
-                "SSO, SAML & Governance Controls",
                 "Priority Technical Support"
             ],
             buttonText: "Contact Sales",
@@ -133,7 +132,7 @@ export default function PricingPage() {
                         Scale your prompts <br /> without the noise.
                     </h1>
                     <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-                        Whether you're starting out or building complex workflows, there’s a plan for you. Use tokens more efficiently and get better results.
+                        Whether you're starting out or building complex workflows, there’s a plan for you. Use credits more efficiently and get better results.
                     </p>
                 </div>
             </section>
@@ -180,7 +179,7 @@ export default function PricingPage() {
                                     <div className="mb-8">
                                         <h3 className="text-xl font-medium mb-2">{plan.name}</h3>
                                         <div className="flex items-baseline gap-1">
-                                            {plan.name === "Business" ? (
+                                            {price === "Custom" ? (
                                                 <span className="text-4xl font-bold">Custom</span>
                                             ) : (
                                                 <>
@@ -221,7 +220,7 @@ export default function PricingPage() {
                     <div className="mt-20 text-center">
                         <p className="text-neutral-500 text-sm flex items-center justify-center gap-2">
                             <Zap className="w-4 h-4 text-purple-500" />
-                            Need more tokens? Add PAYG credits to any plan.
+                            Need more credits? Add Pay As You Go credits to any plan.
                         </p>
                     </div>
                 </div>
@@ -230,7 +229,7 @@ export default function PricingPage() {
 
 
             {/* Footer (Mirroring landing page) */}
-            <SiteFooter ctaTitle="Stop paying for token noise." ctaButtonText="Start for Free" ctaHref="/#demo" />
+            <SiteFooter ctaTitle="Stop paying for credits noise." ctaButtonText="Start for Free" ctaHref="/#demo" />
         </div>
     );
 }

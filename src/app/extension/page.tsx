@@ -15,7 +15,7 @@ export default function ExtensionPage() {
 
     const features = [
         {
-            title: "One-Click Optimization",
+            title: "One Click Optimization",
             description: "Replace messy text in any input field with a structured, optimized prompt instantly.",
             icon: Zap,
             color: "text-amber-500"
@@ -95,11 +95,11 @@ export default function ExtensionPage() {
                             The AI Optimizer inside your browser.
                         </h1>
                         <p className="text-xl text-neutral-600 leading-relaxed mb-10">
-                            Stop switching tabs. Cosavu Extension lives where you work—optimizing your prompts directly in ChatGPT, Claude, Gemini, and 100+ other sites.
+                            Stop switching tabs. Cosavu Extension lives where you work optimizing your prompts directly in ChatGPT, Claude, Gemini, and 100+ other sites.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 mb-12">
                             <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg shadow-none">
-                                Add to Chrome — Free
+                                Add to Chrome for Free
                             </Button>
                         </div>
                         <div className="flex items-center gap-6">
@@ -111,7 +111,7 @@ export default function ExtensionPage() {
                                 ))}
                             </div>
                             <p className="text-sm font-medium text-neutral-500">
-                                Trusted by <span className="text-black">5,000+</span> knowledge workers
+                                Trusted by <span className="text-black">100K+</span> users
                             </p>
                         </div>
                     </div>
@@ -130,7 +130,7 @@ export default function ExtensionPage() {
                         <div className="absolute -inset-4 bg-gradient-to-tr from-purple-100 to-amber-100 blur-3xl opacity-50 z-0 rounded-full pointer-events-none"></div>
                         <div className="relative z-10 flex justify-center transition-transform duration-200 ease-out will-change-transform">
                             <Image
-                                src="/chatgpt.com_ 1.svg"
+                                src="/extention.svg"
                                 alt="Extension Mockup"
                                 width={280}
                                 height={210}
@@ -162,7 +162,7 @@ export default function ExtensionPage() {
             </section>
 
             {/* Compatibility Section */}
-            <section className="py-32">
+            <section className="py-28">
                 <div className="container mx-auto px-4 text-center">
                     <h2 className="text-3xl font-medium mb-16">Compatible with all your favorite AI tools</h2>
                     <div className="flex flex-wrap justify-center gap-12 grayscale opacity-50 contrast-125">

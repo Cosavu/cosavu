@@ -130,7 +130,7 @@ export default function DevelopersPage() {
                         <div className="border border-neutral-200 rounded-[2rem] p-8 md:p-12 flex flex-col hover:border-neutral-300 transition-all bg-neutral-50/20">
                             <h2 className="text-3xl font-medium tracking-tight mb-4 text-black">Build on Cosavu</h2>
                             <p className="text-neutral-500 text-lg mb-10 leading-relaxed">
-                                Integrate our optimization engine into your applications via the cloud API. Choose from <b>Cosavu Small</b> (Ultra-fast), <b>Medium</b>, or <b>Large</b> based on your complexity needs.
+                                Integrate our optimization engine into your applications via the cloud API. Choose from <b>Cosavu Small</b> (Ultra fast), <b>Medium</b>, or <b>Large</b> based on your complexity needs.
                             </p>
 
                             <div className="bg-white border border-neutral-200 rounded-2xl p-6 mb-12 font-mono text-sm overflow-hidden shadow-none">
@@ -142,7 +142,7 @@ export default function DevelopersPage() {
                                 </div>
                                 <div className="text-black">
                                     <span className="text-neutral-400">{'{'}</span>
-                                    <span className="text-green-600"> "prompt"</span>: <span className="text-blue-600">"Your messy idea..."</span>
+                                    <span className="text-green-600"> "prompt"</span>: <span className="text-blue-600">"we make your search better..."</span>
                                     <span className="text-neutral-400">, ... {'}'}</span>
                                 </div>
                             </div>
@@ -175,8 +175,8 @@ export default function DevelopersPage() {
                         </div>
                         <div>
                             <h3 className="font-semibold mb-3 font-mono text-xs uppercase tracking-wider text-neutral-400">Security</h3>
-                            <p className="text-neutral-500 leading-relaxed mb-4">Zero-data training by default. Your proprietary context stays yours.</p>
-                            <Link href="#" className="font-medium hover:underline flex items-center gap-1">Security Whitepaper <ArrowRight size={14} /></Link>
+                            <p className="text-neutral-500 leading-relaxed mb-4">Zero data training by default. Your proprietary data stays yours.</p>
+                            <Link href="/privacy" className="font-medium hover:underline flex items-center gap-1">Privacy Policy <ArrowRight size={14} /></Link>
                         </div>
                         <div>
                             <h3 className="font-semibold mb-3 font-mono text-xs uppercase tracking-wider text-neutral-400">Support</h3>

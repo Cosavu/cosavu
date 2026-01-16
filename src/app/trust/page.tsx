@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Shield, Lock, FileCheck, Server } from "lucide-react";
+import { Menu, X, Shield, Server } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { Card } from "@/components/ui/card";
 
@@ -82,20 +82,7 @@ export default function TrustPage() {
             <section className="pb-32 px-6">
                 <div className="container mx-auto max-w-5xl">
                     <div className="grid md:grid-cols-2 gap-8 mb-20">
-                        <Card className="p-8 border-neutral-200 shadow-none">
-                            <Lock className="w-8 h-8 text-black mb-6" />
-                            <h3 className="text-2xl font-medium mb-4">Encryption Everywhere</h3>
-                            <p className="text-neutral-600 leading-relaxed">
-                                We encrypt data at rest (AES-256) and in transit (TLS 1.2+). Your prompts and API keys are stored with industry-leading security practices.
-                            </p>
-                        </Card>
-                        <Card className="p-8 border-neutral-200 shadow-none">
-                            <FileCheck className="w-8 h-8 text-black mb-6" />
-                            <h3 className="text-2xl font-medium mb-4">SOC 2 Type II</h3>
-                            <p className="text-neutral-600 leading-relaxed">
-                                We are SOC 2 Type II compliant. Our controls are audited annually by independent third-party firms to ensure your data is safe.
-                            </p>
-                        </Card>
+
                         <Card className="p-8 border-neutral-200 shadow-none">
                             <Server className="w-8 h-8 text-black mb-6" />
                             <h3 className="text-2xl font-medium mb-4">Data Residency</h3>
@@ -112,17 +99,7 @@ export default function TrustPage() {
                         </Card>
                     </div>
 
-                    <div className="border border-neutral-200 rounded-3xl p-12 text-center bg-neutral-50 relative overflow-hidden">
-                        <div className="relative z-10 max-w-2xl mx-auto">
-                            <h2 className="text-3xl font-medium mb-6">Need our security whitepaper?</h2>
-                            <p className="text-neutral-600 mb-8 text-lg">
-                                Detailed information on our architecture, sub-processors, and penetration test results.
-                            </p>
-                            <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-8 h-12 font-medium shadow-none">
-                                Request Access
-                            </Button>
-                        </div>
-                    </div>
+
                 </div>
             </section>
 

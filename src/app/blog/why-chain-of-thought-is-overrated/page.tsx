@@ -113,7 +113,7 @@ export default function BlogPost() {
                         In the rush to maximize model performance, "Chain of Thought" (CoT) prompting has become the default hammer for every nail. Need to summarize an email? CoT. Need to extract a date? CoT. Need to tell a joke? "Let's think step by step about why the chicken crossed the road."
                     </p>
                     <p>
-                        While CoT is undeniably powerful for complex reasoning tasks—math problems, multi-step logic puzzles, and strategic planning—it introduces unnecessary latency and token costs for straightforward tasks.
+                        While CoT is undeniably powerful for complex reasoning tasks - math problems, multi-step logic puzzles, and strategic planning - it introduces unnecessary latency and token costs for straightforward tasks.
                     </p>
 
                     <h2 className="text-2xl font-medium text-black mt-12 mb-4">The Latency Tax</h2>

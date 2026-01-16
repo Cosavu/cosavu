@@ -77,7 +77,7 @@ export default function BlogPost() {
                         <span className="text-neutral-400 text-sm">Jan 05, 2026</span>
                     </div>
                     <h1 className="text-3xl md:text-5xl font-medium tracking-tight mb-8 leading-tight">
-                        The Enterprise Context Leak
+                        The Enterprise Information Leak
                     </h1>
                     <div className="flex items-center gap-3 border-b border-neutral-100 pb-12">
                         <div className="w-10 h-10 rounded-full bg-neutral-200 overflow-hidden relative">
@@ -98,7 +98,7 @@ export default function BlogPost() {
                     <div className="aspect-[21/9] relative rounded-2xl overflow-hidden shadow-sm">
                         <Image
                             src="/pexels-steve-1690351.jpg"
-                            alt="Enterprise Context Leak Illustration"
+                            alt="Enterprise Data Leak Illustration"
                             fill
                             className="object-cover"
                             priority
@@ -114,12 +114,12 @@ export default function BlogPost() {
                         "Just paste the Q4 report and summarize it." This simple instruction is happening thousands of times a day in your organization. And in about 40% of cases, that data is leaving your secure boundary.
                     </p>
                     <p>
-                        The "Context Leak" isn't malicious; it's structural. Employees want to use LLMs to do their jobs faster. When the official tools are clunky or restricted, they turn to public web interfaces. They paste strategies, PII, and code into model windows that treat inputs as training data.
+                        The "Data Leak" isn't malicious; it's structural. Employees want to use LLMs to do their jobs faster. When the official tools are clunky or restricted, they turn to public web interfaces. They paste strategies, PII, and code into model windows that treat inputs as training data.
                     </p>
 
                     <h2 className="text-2xl font-medium text-black mt-12 mb-4">Structuring for Security</h2>
                     <p>
-                        The solution isn't to ban LLMs—that's fighting gravity. The solution is to structure the interaction. By providing dedicated, enterprise-grade prompt interfaces that sanitize inputs *before* they hit the model, you enable productivity without sacrificing security.
+                        The solution isn't to ban LLMs - that's fighting gravity. The solution is to structure the interaction. By providing dedicated, enterprise-grade prompt interfaces that sanitize inputs *before* they hit the model, you enable productivity without sacrificing security.
                     </p>
 
                     <h2 className="text-2xl font-medium text-black mt-12 mb-4">PII Redaction on the Fly</h2>

@@ -17,7 +17,7 @@ export function SiteFooter({
             {/* CTA Section */}
             <section className="relative py-32 px-4 overflow-hidden bg-white border-t border-neutral-100">
                 <div className="container mx-auto max-w-6xl relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
-                    <h2 className="text-4xl md:text-6xl font-medium tracking-tighter max-w-xl text-left text-black">
+                    <h2 className="text-4xl md:text-6xl font-medium tracking-tighter max-w-4xl text-left text-black">
                         {ctaTitle}
                     </h2>
                     <Link href={ctaHref}>
@@ -36,9 +36,9 @@ export function SiteFooter({
                         <div className="space-y-6">
                             <h4 className="font-medium text-sm text-neutral-400 uppercase tracking-widest">Products</h4>
                             <ul className="space-y-4 text-sm font-medium text-neutral-600">
-                                <li><Link href="/product/save-energy-bot" className="hover:text-black transition-colors">Save Energy Bot</Link></li>
+                                <li><Link href="/product/prompt-optimizer" className="hover:text-black transition-colors">Prompt Generator</Link></li>
                                 <li><Link href="/enterprise" className="hover:text-black transition-colors">Workspace Saver</Link></li>
-                                <li><Link href="/developers" className="hover:text-black transition-colors">Cosavu Developers</Link></li>
+                                <li><Link href="/developers" className="hover:text-black transition-colors">Cosavu for Developers</Link></li>
                                 <li><Link href="/extension" className="hover:text-black transition-colors">Extension</Link></li>
                             </ul>
                         </div>
@@ -67,17 +67,16 @@ export function SiteFooter({
                         <div className="space-y-6">
                             <h4 className="font-medium text-sm text-neutral-400 uppercase tracking-widest">Connect</h4>
                             <ul className="space-y-4 text-sm font-medium text-neutral-600">
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Linkedin className="w-4 h-4" /> LinkedIn</Link></li>
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Twitter className="w-4 h-4" /> X / Twitter</Link></li>
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Instagram className="w-4 h-4" /> Instagram</Link></li>
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Facebook className="w-4 h-4" /> Facebook</Link></li>
+                                <li><Link href="https://www.linkedin.com/company/cosavu/" className="flex items-center gap-2 hover:text-black transition-colors"><Linkedin className="w-4 h-4" /> LinkedIn</Link></li>
+                                <li><Link href="https://x.com/cosavu_com" className="flex items-center gap-2 hover:text-black transition-colors"><Twitter className="w-4 h-4" /> X / Twitter</Link></li>
+                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Instagram className="w-4 h-4" /> Instagram (coming soon)</Link></li>
+                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Facebook className="w-4 h-4" /> Facebook (coming soon)</Link></li>
                             </ul>
                         </div>
                     </div>
 
                     <div className="border-t border-neutral-100 py-8 flex items-center gap-4 text-xs text-neutral-400">
-                        <Image src="/cosavu.svg" alt="Cosavu" width={20} height={20} className="opacity-50" />
-                        <span>© 2026 Cosavu Platform Inc.</span>
+                        <span>© 2026 Cosavu</span>
                     </div>
                 </div>
 

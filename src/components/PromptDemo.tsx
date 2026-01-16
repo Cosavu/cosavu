@@ -83,7 +83,7 @@ export default function PromptDemo() {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Paste your messy prompt here..."
-                        className="w-full h-40 p-4 pr-12 bg-white border border-neutral-200 rounded-2xl text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-400 resize-none font-mono text-sm"
+                        className="w-full h-60 p-4 pr-12 bg-white border border-neutral-800 rounded-2xl text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-400 resize-none font-mono text-base"
                     />
                     <button
                         onClick={handleOptimize}
@@ -151,7 +151,7 @@ export default function PromptDemo() {
                             <div className="text-xs font-medium text-neutral-500 uppercase tracking-wide mb-3">
                                 Original
                             </div>
-                            <div className="font-mono text-sm text-neutral-600 leading-relaxed whitespace-pre-wrap">
+                            <div className="font-mono text-base text-neutral-600 leading-relaxed whitespace-pre-wrap">
                                 {result.original_text}
                             </div>
                         </div>
@@ -179,7 +179,7 @@ export default function PromptDemo() {
                                     )}
                                 </button>
                             </div>
-                            <div className="font-mono text-sm text-neutral-900 leading-relaxed whitespace-pre-wrap">
+                            <div className="font-mono text-base text-neutral-900 leading-relaxed whitespace-pre-wrap">
                                 {result.blocks.map(b => b.content).join("\n\n")}
                             </div>
                         </div>

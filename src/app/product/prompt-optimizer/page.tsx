@@ -42,13 +42,13 @@ export default function SaveEnergyBotPage() {
                             Core Product
                         </Badge>
                         <h1 className="text-4xl md:text-7xl font-medium tracking-tight mb-6 leading-[1.1]">
-                            Save Energy Bot
+                            Cosavu
                         </h1>
                         <p className="text-xl text-neutral-600 leading-relaxed mb-8">
-                            The ultimate prompt refiner. Save Energy Bot (SEB) analyzes your intent, strips the fluff, and structures it for maximum AI performance.
+                            The ultimate prompt refiner. Cosavu analyzes your intent, strips the fluff, and structures it for maximum AI performance.
                         </p>
                         <div className="space-y-4 mb-10">
-                            {["80% token reduction", "Context-aware structuring", "Multi-model compatibility"].map((item, i) => (
+                            {["80% token reduction", "Structure-aware optimization", "Multi-model compatibility"].map((item, i) => (
                                 <div key={i} className="flex items-center gap-3">
                                     <div className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center">
                                         <Check className="w-3 h-3 text-amber-700" />
@@ -62,7 +62,7 @@ export default function SaveEnergyBotPage() {
                         </Button>
                     </div>
                     <div className="relative aspect-video overflow-hidden border border-neutral-100">
-                        <Image src="/pexels-diva-29716987.jpg" alt="Save Energy Bot" fill className="object-cover" />
+                        <Image src="/pexels-diva-29716987.jpg" alt="Cosavu" fill className="object-cover" />
                     </div>
                 </div>
             </section>
@@ -72,7 +72,7 @@ export default function SaveEnergyBotPage() {
                 <div className="container mx-auto px-4">
                     <div className="max-w-3xl mx-auto text-center mb-16">
                         <h2 className="text-3xl font-medium mb-4">Experience the transformation</h2>
-                        <p className="text-neutral-500">SEB is embedded directly into our optimizer engine.</p>
+                        <p className="text-neutral-500">Cosavu is embedded directly into our optimizer engine.</p>
                     </div>
                     <PromptDemo />
                 </div>

@@ -48,7 +48,7 @@ export default function DevelopersPage() {
                                 { icon: Terminal, name: "CLI Integration" },
                                 { icon: Code2, name: "API Reference" },
                                 { icon: Cpu, name: "Advanced Logic" },
-                                { icon: Shield, name: "Secure Context" }
+                                { icon: Shield, name: "Secure Input" }
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-3">
                                     <item.icon className="w-5 h-5 text-blue-600" />

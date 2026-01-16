@@ -16,19 +16,19 @@ export default function ProductsPage() {
     const products = [
         {
             id: "save-energy-bot",
-            name: "Save Energy Bot",
+            name: "Prompt Generator",
             tagline: "The core prompt optimization engine.",
-            description: "Transforms messy, verbose intent into clean, structural instructions. Designed to reduce token noise by up to 80% while increasing output accuracy.",
+            description: "Designed to reduce your input by up to 80% while increasing output accuracy.",
             icon: Zap,
             color: "text-amber-500",
             image: "/pexels-diva-29716987.jpg",
-            href: "/product/save-energy-bot"
+            href: "/product/prompt-optimizer"
         },
         {
             id: "cosavu-developers",
             name: "Cosavu Developers",
             tagline: "Built for engineers and complex LLM workflows.",
-            description: "Advanced debugging, context-aware code generation, and team-wide prompt standardization. Includes seamless integration for IDEs and CLI.",
+            description: "Advanced debugging, intelligence-aware code generation, and team wide prompt standardization. Includes seamless integration for IDEs and CLI.",
             icon: Code2,
             color: "text-blue-500",
             image: "/pexels-kseniya-lapteva-93670191-9175415.jpg",
@@ -37,7 +37,7 @@ export default function ProductsPage() {
         {
             id: "workspace-energy-saver",
             name: "Workspace Energy Saver",
-            tagline: "Enterprise-grade efficiency for teams.",
+            tagline: "Enterprise grade efficiency for teams.",
             description: "Collaborative prompt management for Notion, Google Docs, and internal tools. Standardize outputs across your entire organization with governing controls.",
             icon: Shield,
             color: "text-green-500",
@@ -147,7 +147,7 @@ export default function ProductsPage() {
                 </div>
             </section>
 
-            <SiteFooter ctaTitle={<>The right tool <br />for every prompt.</>} ctaButtonText="Explore Products" ctaHref="#" />
+            <SiteFooter ctaTitle={<>The right tool for every prompt</>} ctaButtonText="Try Extension" ctaHref="/extension" />
         </div>
     );
 }

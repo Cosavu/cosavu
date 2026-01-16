@@ -298,7 +298,7 @@ export default function APIDocumentation() {
                         <div className="grid grid-cols-2 gap-4">
                             {[
                                 { name: "IDENTITY", desc: "System persona definitions" },
-                                { name: "CONTEXT", desc: "Background data/knowledge" },
+                                { name: "DATA", desc: "Background data/knowledge" },
                                 { name: "INSTRUCTION", desc: "Specific action requests" },
                                 { name: "CONSTRAINT", desc: "Formatting or safety rules" },
                                 { name: "EXAMPLE", desc: "Few-shot demonstrations" },
@@ -359,10 +359,10 @@ export default function APIDocumentation() {
                         <h2 className="text-2xl font-semibold mb-8">Best Practices</h2>
                         <div className="space-y-8">
                             <div>
-                                <h3 className="text-lg font-medium mb-2">Explicit Context Separation</h3>
+                                <h3 className="text-lg font-medium mb-2">Explicit Structure Separation</h3>
                                 <p className="text-neutral-600 leading-relaxed">
-                                    The optimizer works best when context (data, background info) is clearly distinct from instructions.
-                                    Use clear headers like <code className="text-sm bg-neutral-100 px-1.5 py-0.5 rounded">CONTEXT:</code> or <code className="text-sm bg-neutral-100 px-1.5 py-0.5 rounded">DATA:</code> in your prompts.
+                                    The optimizer works best when background data is clearly distinct from instructions.
+                                    Use clear headers like <code className="text-sm bg-neutral-100 px-1.5 py-0.5 rounded">DATA:</code> or <code className="text-sm bg-neutral-100 px-1.5 py-0.5 rounded">INFO:</code> in your prompts.
                                 </p>
                             </div>
                             <div>
@@ -383,7 +383,7 @@ export default function APIDocumentation() {
                     <div className="bg-neutral-50 rounded-[2.5rem] p-12 text-center border border-neutral-100">
                         <h2 className="text-2xl font-bold mb-4">Integrate Enterprise Optimization</h2>
                         <p className="text-neutral-500 mb-8 max-w-sm mx-auto">
-                            Deploy custom model tiers and 5k+ RPM capacity with Enterprise clusters.
+                            Deploy custom model tiers and 128k Max Input Words capacity with Enterprise clusters.
                         </p>
                         <Link href="/enterprise">
                             <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg font-medium shadow-none gap-2">

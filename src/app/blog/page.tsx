@@ -21,7 +21,7 @@ export default function BlogPage() {
             slug: "why-chain-of-thought-is-overrated"
         },
         {
-            title: "The Enterprise Context Leak",
+            title: "The Enterprise Information Leak",
             date: "Jan 05, 2026",
             category: "Security",
             desc: "How 40% of sensitive corporate data ends up in training sets via poorly structured prompts.",

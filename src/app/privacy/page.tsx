@@ -114,13 +114,17 @@ export default function PrivacyPage() {
                     <div>
                         <h2 className="text-2xl font-medium mb-4 text-black">5. Your Rights</h2>
                         <p className="mb-4">
-                            You have the right to access, correct, or delete your personal data. You can exercise these rights by contacting us at privacy@cosavu.com.
+                            You have the right to access, correct, or delete your personal data. You can exercise these rights by contacting us at support@cosavu.com.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <SiteFooter />
+            <SiteFooter
+                ctaTitle={<span className="block">Your data <br />stays yours. <br />Period.</span>}
+                ctaButtonText="Get Cosavu Free"
+                ctaHref="/#demo"
+            />
         </div>
     );
 }

@@ -9,7 +9,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
     title: "Cosavu",
-    description: "Turn messy ideas into copy-paste prompts in seconds. Clear structure, fewer retries, better outputs—across ChatGPT, Claude, Gemini & Grok.",
+    description: "Turn messy ideas into copy-paste prompts in seconds. Clear structure, fewer retries, better outputs - across ChatGPT, Claude, Gemini & Grok.",
     icons: {
         icon: "/favicon.svg",
     },

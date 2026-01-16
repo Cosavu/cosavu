@@ -116,7 +116,7 @@ export default function LandingPage() {
                     </h1>
 
                     <p className="text-lg md:text-xl text-neutral-600 lg:text-white leading-relaxed max-w-2xl mx-auto mb-10 opacity-95">
-                        Cosavu turns your rough idea into a clear, copy-paste prompt for ChatGPT, Claude, Gemini, and Grok—so you get usable answers with fewer retries.
+                        Cosavu turns your rough idea into a clear, copy paste prompt for ChatGPT, Claude, Gemini, and Grok, so you get usable answers with fewer retries.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
@@ -140,7 +140,7 @@ export default function LandingPage() {
             </section>
 
             {/* Live Demo Section */}
-            <section className="py-24 bg-white border-t border-neutral-100" id="demo">
+            <section className="py-10 bg-white border-t border-neutral-100" id="demo">
                 <div className="container mx-auto px-4">
                     <div className="max-w-3xl mx-auto text-center mb-12">
                         <Badge variant="outline" className="mb-4 bg-neutral-100 border-neutral-200 text-neutral-700 px-3 py-1 rounded-full text-sm">
@@ -148,7 +148,7 @@ export default function LandingPage() {
                         </Badge>
                         <h2 className="text-3xl md:text-4xl font-medium mb-4">See the optimizer in action</h2>
                         <p className="text-neutral-600">
-                            Paste any messy prompt below and watch Cosavu transform it into a clean, structured instruction.
+                            Paste any messy prompt below and watch Cosavu transform into a clean, structured instruction.
                         </p>
                     </div>
                     <PromptDemo />
@@ -163,161 +163,50 @@ export default function LandingPage() {
                     <h3 className="text-sm font-medium text-neutral-500 uppercase tracking-wider mb-6">Built for people who use AI every day</h3>
                     <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale">
                         {/* Placeholders for logos */}
-                        <span className="text-xl font-medium font-serif">Founders</span>
+                        <span className="text-xl font-medium font-sans">Founders</span>
                         <span className="text-xl font-medium font-mono">Developers</span>
                         <span className="text-xl font-medium font-sans">Analysts</span>
-                        <span className="text-xl font-medium">Operators</span>
+                        <span className="text-xl font-medium">Enterprises</span>
+                        <span className="text-xl font-medium">Agents</span>
+
                     </div>
                 </div>
             </section>
-
-            {/* How It Works */}
-            <section className="bg-white border-y border-neutral-100 overflow-hidden" id="how-it-works">
-                <div className="flex flex-col lg:flex-row min-h-[750px]">
-                    {/* Left: Text Container */}
-                    <div className="w-full lg:w-1/2 flex items-center justify-end bg-white py-20 px-6 md:px-12 lg:px-24">
-                        <div className="max-w-xl w-full">
-                            <div className="mb-12">
-                                <h2 className="text-4xl md:text-5xl font-medium mb-6 leading-[1.1] tracking-tight">
-                                    From messy idea → <br /> clean prompt
-                                    <span className="text-neutral-400 block mt-2 text-2xl md:text-3xl font-normal">(in one second)</span>
-                                </h2>
-                            </div>
-
-                            <div className="space-y-12">
-                                {[
-                                    { title: "1. Paste your rough intent", desc: "Just dump your thoughts, messy context, and notes. No need for formatting." },
-                                    { title: "2. Structural Analysis", desc: "Cosavu splits your input into Instruction, Context, and Constraint blocks automatically." },
-                                    { title: "3. Refine & Reduce", desc: "Our engine optimizes each block for maximum clarity while stripping out 70-80% of unnecessary tokens." },
-                                    { title: "4. One-click Apply", desc: "Use the browser extension to instantly replace your messy text with the optimized version." },
-                                ].map((step, i) => (
-                                    <div key={i} className="flex items-start gap-5">
-                                        <div className="w-8 h-8 rounded-full border border-neutral-200 flex items-center justify-center mt-1 flex-shrink-0 bg-neutral-50">
-                                            <span className="text-xs font-bold text-black">{i + 1}</span>
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xl font-medium mb-2 text-black">{step.title}</h3>
-                                            <p className="text-neutral-500 text-base leading-relaxed">{step.desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Right: Background & Image Overlay */}
-                    <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-8 lg:p-24 min-h-[500px] border-l border-neutral-100 bg-neutral-50/30">
-                        {/* Background Texture/Image - Restored Color */}
-                        <div className="absolute inset-0 z-0 opacity-100">
-                            <Image
-                                src="/pexels-anniroenkae-2832468.jpg"
-                                alt="Section Background"
-                                fill
-                                className="object-cover"
-                                priority
-                            />
-                        </div>
-
-                        {/* CTA Vector Overlay - No Shadows, Only Borders */}
-                        <div className="relative z-10 w-full max-w-2xl transform lg:scale-110 border border-neutral-200 bg-white p-0 overflow-hidden">
-                            <Image
-                                src="/one_click_cta.svg"
-                                alt="How Cosavu Works"
-                                width={1200}
-                                height={900}
-                                className="w-full h-auto"
-                                priority
-                            />
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Why not just ask ChatGPT directly? - Centered Content Style */}
-            <section className="bg-white border-y border-neutral-100 py-24" id="why-cosavu">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-3xl mx-auto text-center">
-                        <h2 className="text-4xl md:text-5xl font-medium mb-6 leading-[1.1] tracking-tight text-black">
-                            Why not just ask <br /> ChatGPT directly?
-                        </h2>
-                        <p className="text-neutral-600 text-lg mb-12 leading-relaxed">
-                            Most people bury the real ask inside long context. Output format is unclear, constraints get forgotten, and you waste tokens on noise.
-                        </p>
-
-                        <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10 text-left">
-                            {[
-                                { label: "Stop essays", desc: "Get actions, not lectures" },
-                                { label: "Enforce constraints", desc: "Tone, length, scope" },
-                                { label: "Fewer retries", desc: "Right answer first time" },
-                                { label: "Save tokens", desc: "Up to 80% reduction" }
-                            ].map((item, i) => (
-                                <div key={i} className="space-y-2">
-                                    <div className="text-black font-semibold text-lg">{item.label}</div>
-                                    <div className="text-neutral-500 text-base leading-relaxed">{item.desc}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Features Grid */}
-            <section className="py-24">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-medium text-center mb-16">Cosavu Save Energy Bot Features</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {[
-                            { icon: Code2, title: "Prompt Builder", desc: "Converts rough intent into a clean, tool-ready prompt." },
-                            { icon: MessageSquare, title: "Clarify-First", desc: "Asks a few questions before generating long outputs (optional)." },
-                            { icon: Terminal, title: "Output Control", desc: "Choose format (bullets/table/JSON), set length limits, reduce repetition." },
-                            { icon: Shield, title: "Privacy First", desc: "Governance-ready. We don't train on your data. You control what you paste." },
-                        ].map((feat, i) => (
-                            <Card key={i} className="p-6 border-neutral-200 shadow-none hover:border-neutral-400 transition-all">
-                                <feat.icon className="w-8 h-8 mb-4 text-black" />
-                                <h3 className="font-medium text-lg mb-2">{feat.title}</h3>
-                                <p className="text-neutral-600 text-sm leading-relaxed">{feat.desc}</p>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-
 
             {/* Extension Section - Matching How It Works Style */}
             <section className="bg-white border-y border-neutral-100 overflow-hidden" id="extension">
                 <div className="flex flex-col lg:flex-row min-h-[750px] items-stretch">
                     {/* Left: Text Container */}
                     <div className="w-full lg:w-1/2 flex items-center justify-end bg-white py-20 px-6 md:px-12 lg:px-24">
-                        <div className="max-w-xl w-full">
-                            <Badge variant="outline" className="mb-6 bg-neutral-100 border-neutral-200 text-neutral-700 px-3 py-1 rounded-full text-sm">
-                                <Chrome className="w-3.5 h-3.5 mr-1.5 inline" />
+                        <div className="max-w-2xl w-full">
+                            <Badge variant="outline" className="mb-6 bg-neutral-100 border-neutral-200 text-neutral-700 px-4 py-1.5 rounded-full text-base">
+                                <Chrome className="w-4 h-4 mr-2 inline" />
                                 Browser Extension
                             </Badge>
-                            <h2 className="text-4xl md:text-5xl font-medium mb-6 leading-[1.1] tracking-tight">
+                            <h2 className="text-5xl md:text-6xl font-medium mb-8 leading-[1.1] tracking-tight">
                                 Optimize prompts <br /> anywhere you type
                             </h2>
-                            <p className="text-neutral-600 text-lg mb-10 leading-relaxed">
+                            <p className="text-neutral-600 text-xl mb-12 leading-relaxed">
                                 Generate clean prompts directly in ChatGPT, Claude, Gemini, Google Docs, Notion, and anywhere else. No tab switching.
                             </p>
 
-                            <div className="space-y-6 mb-12">
+                            <div className="space-y-8 mb-14">
                                 {[
                                     "Floating button appears on focus",
-                                    "Native support for ChatGPT & Claude",
-                                    "One-click 'Apply Fix' insertion",
-                                    "Minimalist 'Save Energy' interface"
+                                    "Native support",
+                                    "One click 'Apply Fix' insertion",
+                                    "Minimalistic interface"
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-center gap-4">
-                                        <div className="w-5 h-5 rounded-full border border-neutral-300 flex items-center justify-center flex-shrink-0">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-black"></div>
+                                    <div key={i} className="flex items-center gap-5">
+                                        <div className="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center flex-shrink-0">
+                                            <div className="w-2 h-2 rounded-full bg-black"></div>
                                         </div>
-                                        <span className="text-neutral-700 text-base">{item}</span>
+                                        <span className="text-neutral-700 text-xl">{item}</span>
                                     </div>
                                 ))}
                             </div>
 
-                            <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg shadow-none">
+                            <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-12 h-16 text-xl shadow-none">
                                 Install Extension
                             </Button>
                         </div>
@@ -338,19 +227,75 @@ export default function LandingPage() {
                         </div>
 
                         {/* UI Mockup Overlay */}
-                        <div className="relative z-10 w-full max-w-xl transform lg:scale-75">
+                        <div className="relative z-10 w-full max-w-xl transform lg:scale-150">
                             <Image
-                                src="/chatgpt.com_ 1.svg"
+                                src="/before-after.svg"
                                 alt="Cosavu Extension on ChatGPT"
                                 width={1200}
                                 height={900}
-                                className="w-full h-auto border border-neutral-100"
+                                className="w-full h-auto"
                                 priority
                             />
                         </div>
                     </div>
                 </div>
             </section>
+
+            {/* Why not just ask ChatGPT directly? - Centered Content Style */}
+            <section className="bg-white border-y border-neutral-100 py-24" id="why-cosavu">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-3xl mx-auto text-center">
+                        <h2 className="text-4xl md:text-5xl font-medium mb-6 leading-[1.1] tracking-tight text-black">
+                            Why not just ask ChatGPT directly?
+                        </h2>
+                        <p className="text-neutral-600 text-lg mb-12 leading-relaxed">
+                            Keep background info brief, clearly define output format, and avoid unnecessary information.
+                        </p>
+
+                        <div className="grid sm:grid-cols-2 gap-x-12 gap-y-12 text-left mt-16">
+                            {[
+                                { title: "Stop writing essays and provide direct answers." },
+                                { title: "Enforce constraints and tone." },
+                                { title: "Output should include length and scope." },
+                                { title: "Provide the right answer on the first try." },
+                                { title: "Reduce retries by up to 80%." }
+                            ].map((item, i) => (
+                                <div key={i} className="flex items-start gap-5">
+                                    <div className="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <div className="w-2 h-2 rounded-full bg-black"></div>
+                                    </div>
+                                    <div className="text-neutral-700 font-normal text-xl leading-relaxed">{item.title}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Features Grid */}
+            <section className="py-8">
+                <div className="container mx-auto px-4">
+                    <h2 className="text-3xl font-medium text-center mb-16">Features</h2>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        {[
+                            { icon: Code2, title: "Prompt Builder", desc: "Converts rough intent into a clean, tool ready prompt" },
+                            { icon: MessageSquare, title: "Clarify First", desc: "Asks a few questions before generating long outputs (optional)" },
+                            { icon: Terminal, title: "Output Control", desc: "Choose format (bullets/table/JSON), set length limits, reduce repetition" },
+                            { icon: Shield, title: "Privacy First", desc: "Governance ready. We don't train on your data. You control what you paste" },
+                        ].map((feat, i) => (
+                            <Card key={i} className="p-6 border-neutral-200 shadow-none hover:border-neutral-400 transition-all">
+                                <feat.icon className="w-8 h-8 mb-4 text-black" />
+                                <h3 className="font-medium text-lg mb-2">{feat.title}</h3>
+                                <p className="text-neutral-600 text-sm leading-relaxed">{feat.desc}</p>
+                            </Card>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+
+
+
 
             {/* Developers Section - Flipped Dual Container Style */}
             <section className="bg-white border-y border-neutral-100 overflow-hidden" id="developers">
@@ -370,7 +315,7 @@ export default function LandingPage() {
                         </div>
 
                         {/* Text Overlay (No Terminal UI) */}
-                        <div className="relative z-10 w-full max-w-2xl transform lg:scale-110">
+                        <div className="relative z-10 w-full max-w-2xl transform lg:scale-140">
                             <Image
                                 src="/code.svg"
                                 alt="Developer Prompt Transformation"
@@ -384,31 +329,31 @@ export default function LandingPage() {
 
                     {/* Right: Text Container */}
                     <div className="w-full lg:w-1/2 flex items-center justify-start bg-white py-20 px-6 md:px-12 lg:px-24">
-                        <div className="max-w-xl w-full">
-                            <Badge variant="outline" className="mb-6 bg-neutral-100 border-neutral-200 text-neutral-700 px-3 py-1 rounded-full text-sm">
-                                <Code2 className="w-3.5 h-3.5 mr-1.5 inline" />
+                        <div className="max-w-2xl w-full">
+                            <Badge variant="outline" className="mb-6 bg-neutral-100 border-neutral-200 text-neutral-700 px-4 py-1.5 rounded-full text-base">
+                                <Code2 className="w-4 h-4 mr-2 inline" />
                                 For Developers
                             </Badge>
-                            <h2 className="text-4xl md:text-5xl font-medium mb-6 leading-[1.1] tracking-tight">
-                                Write your rough prompt and let Cosavu optimize it
+                            <h2 className="text-5xl md:text-6xl font-medium mb-8 leading-[1.1] tracking-tight">
+                                Write your rough prompt and Cosavu optimizes it
                             </h2>
-                            <p className="text-neutral-600 text-lg mb-10 leading-relaxed">
-                                <b>Save Energy Bot</b> understands your context and rewrites your prompts. Stop engineering prompts—let Seb handle the structure and constraints for you.
+                            <p className="text-neutral-600 text-xl mb-12 leading-relaxed">
+                                Cosavu understands your input and rewrites your prompts. Stop engineering prompts let Cosavu handle the structure and constraints for you
                             </p>
 
-                            <h3 className="text-xl font-medium mb-6 text-black">Context-aware optimization with SEB</h3>
 
-                            <div className="space-y-6 mb-12">
+
+                            <div className="space-y-8 mb-14">
                                 {[
                                     "Precision instructions: root cause → fix → tests",
                                     "Zero manual prompt engineering required",
-                                    "Standardize high-quality code across your team"
+                                    "Standardize high quality code across your team"
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-center gap-4">
-                                        <div className="w-5 h-5 rounded-full border border-neutral-300 flex items-center justify-center flex-shrink-0">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-black"></div>
+                                    <div key={i} className="flex items-center gap-5">
+                                        <div className="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center flex-shrink-0">
+                                            <div className="w-2 h-2 rounded-full bg-black"></div>
                                         </div>
-                                        <span className="text-neutral-700 text-base">{item}</span>
+                                        <span className="text-neutral-700 text-xl">{item}</span>
                                     </div>
                                 ))}
                             </div>
@@ -429,16 +374,16 @@ export default function LandingPage() {
             <section className="py-20 bg-neutral-50" id="enterprise">
                 <div className="container mx-auto px-4 max-w-4xl text-center">
                     <h2 className="text-3xl font-medium mb-4">Enterprise AI prompts that reduce noise and wasted credits</h2>
-                    <p className="text-neutral-600 mb-10">When teams prompt inconsistently, outputs vary—and time + credits get burned. Cosavu standardizes prompting so teams ship faster with consistent structure.</p>
+                    <p className="text-neutral-600 mb-10">When teams prompt inconsistently, outputs vary and time + credits get burned. Cosavu standardizes prompting so teams ship faster with consistent structure.</p>
 
                     <div className="grid md:grid-cols-3 gap-8 text-left mb-10">
                         <div>
                             <h3 className="font-medium mb-2">Cost Reduction</h3>
-                            <p className="text-sm text-neutral-600">Cut your LLM spend by 60-80% across the organization by stripping token noise before it hits your models.</p>
+                            <p className="text-sm text-neutral-600">Cut your LLM spend by 60-80% across the organization by stripping credits before it hits your models.</p>
                         </div>
                         <div>
                             <h3 className="font-medium mb-2">Workspace Integration</h3>
-                            <p className="text-sm text-neutral-600">Unified SEB access across Slack, Notion, and Google Docs. Optimize prompts wherever your team works.</p>
+                            <p className="text-sm text-neutral-600">Unified Extension access across Slack, Notion, and Google Docs. Optimize prompts wherever your team works.</p>
                         </div>
                         <div>
                             <h3 className="font-medium mb-2">Governance</h3>
@@ -461,16 +406,16 @@ export default function LandingPage() {
             </section>
 
             {/* FAQ */}
-            <section className="py-20 border-t border-neutral-200">
+            <section className="py-15 border-t border-neutral-200">
                 <div className="container mx-auto px-4 max-w-3xl">
                     <h2 className="text-3xl font-medium text-center mb-12">Frequently asked questions</h2>
                     <Accordion type="single" collapsible className="w-full">
                         {[
-                            { q: "What is a prompt generator?", a: "A prompt generator turns your goal into a clear instruction for AI tools—so you get better outputs with fewer retries." },
-                            { q: "How do I write better prompts for ChatGPT?", a: "Define the goal, include only relevant context, specify output format, and set constraints (tone, length, scope). Cosavu does this automatically." },
+                            { q: "What is a prompt generator?", a: "A prompt generator turns your goal into a clear instruction for AI tools so you get better outputs with fewer retries." },
+                            { q: "How do I write better prompts for ChatGPT?", a: "Define the goal, include only relevant background info, specify output format, and set constraints (tone, length, scope). Cosavu does this automatically." },
                             { q: "How do I reduce hallucinations?", a: "Request 'facts vs assumptions,' list unknowns, and ask for verification steps when sources aren’t available." },
                             { q: "How do I write coding prompts that work?", a: "Provide environment details, expected vs actual behavior, minimal repro steps, and request output as root cause → fix → tests → edge cases." },
-                            { q: "Do better prompts reduce token cost?", a: "Usually yes—because they reduce retries, avoid overly long outputs, and keep conversations tighter." }
+                            { q: "Do better prompts reduce credit cost?", a: "Usually yes, because they reduce retries, avoid overly long outputs, and keep conversations tighter." }
                         ].map((faq, i) => (
                             <AccordionItem key={i} value={`item-${i}`}>
                                 <AccordionTrigger className="text-left font-medium">{faq.q}</AccordionTrigger>
