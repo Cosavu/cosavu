@@ -27,7 +27,8 @@ export default function PricingPage() {
                 "Free Chrome Extension"
             ],
             buttonText: "Start for free",
-            highlight: false
+            highlight: false,
+            href: "/login"
         },
         {
             name: "Pro",
@@ -41,7 +42,8 @@ export default function PricingPage() {
                 "Premium Output Control"
             ],
             buttonText: "Upgrade to Pro",
-            highlight: true
+            highlight: true,
+            href: "https://buy.stripe.com/test_7sY8wPau9ao8b9Tc4ocfK00"
         },
         {
             name: "Developer",
@@ -55,7 +57,8 @@ export default function PricingPage() {
                 "API Documentation access"
             ],
             buttonText: "Join as Developer",
-            highlight: false
+            highlight: false,
+            href: "https://buy.stripe.com/test_cNi5kD31Hcwg1zj5G0cfK01"
         },
         {
             name: "Enterprise",
@@ -69,7 +72,8 @@ export default function PricingPage() {
                 "Priority Technical Support"
             ],
             buttonText: "Contact Sales",
-            highlight: false
+            highlight: false,
+            href: "mailto:support@cosavu.com"
         }
     ];
 
@@ -205,12 +209,15 @@ export default function PricingPage() {
                                     </div>
 
                                     <Button
+                                        asChild
                                         className={`w-full rounded-full h-12 text-sm font-medium shadow-none transition-all ${plan.highlight
                                             ? 'bg-black text-white hover:bg-neutral-800'
                                             : 'bg-white border border-neutral-200 text-black hover:bg-neutral-50'
                                             }`}
                                     >
-                                        {plan.buttonText}
+                                        <Link href={plan.href}>
+                                            {plan.buttonText}
+                                        </Link>
                                     </Button>
                                 </Card>
                             );
