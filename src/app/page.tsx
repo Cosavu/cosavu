@@ -213,7 +213,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Right: Foreground & UI Overlay */}
-                    <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-8 lg:p-24 min-h-[500px]">
+                    <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-8 lg:p-24 min-h-[500px] overflow-hidden">
                         {/* Photographic Background */}
                         <div className="absolute inset-0 z-0">
                             <Image
@@ -227,7 +227,7 @@ export default function LandingPage() {
                         </div>
 
                         {/* UI Mockup Overlay */}
-                        <div className="relative z-10 w-full max-w-xl transform lg:scale-150">
+                        <div className="relative z-10 w-full max-w-2xl">
                             <Image
                                 src="/before-after.svg"
                                 alt="Cosavu Extension on ChatGPT"
@@ -301,7 +301,7 @@ export default function LandingPage() {
             <section className="bg-white border-y border-neutral-100 overflow-hidden" id="developers">
                 <div className="flex flex-col lg:flex-row min-h-[750px] items-stretch">
                     {/* Left: Image Container (Flipped) */}
-                    <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-8 lg:p-24 min-h-[500px]">
+                    <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-8 lg:p-24 min-h-[500px] overflow-hidden">
                         {/* Photographic Background */}
                         <div className="absolute inset-0 z-0">
                             <Image
@@ -315,7 +315,7 @@ export default function LandingPage() {
                         </div>
 
                         {/* Text Overlay (No Terminal UI) */}
-                        <div className="relative z-10 w-full max-w-2xl transform lg:scale-140">
+                        <div className="relative z-10 w-full max-w-3xl">
                             <Image
                                 src="/code.svg"
                                 alt="Developer Prompt Transformation"
