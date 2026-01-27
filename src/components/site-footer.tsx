@@ -5,8 +5,8 @@ import { Linkedin, Twitter, Instagram, Facebook } from "lucide-react";
 
 export function SiteFooter({
     ctaTitle = <span className="block">AI that works <br />everywhere <br />you work</span>,
-    ctaButtonText = "Get Cosavu",
-    ctaHref = "#"
+    ctaButtonText = "Join Waitlist",
+    ctaHref = "/waitlist",
 }: {
     ctaTitle?: React.ReactNode,
     ctaButtonText?: string,
@@ -36,7 +36,7 @@ export function SiteFooter({
                         <div className="space-y-6">
                             <h4 className="font-medium text-sm text-neutral-400 uppercase tracking-widest">Products</h4>
                             <ul className="space-y-4 text-sm font-medium text-neutral-600">
-                                <li><Link href="/product/prompt-optimizer" className="hover:text-black transition-colors">Prompt Generator</Link></li>
+
                                 <li><Link href="/enterprise" className="hover:text-black transition-colors">Workspace Saver</Link></li>
                                 <li><Link href="/developers" className="hover:text-black transition-colors">Cosavu for Developers</Link></li>
                                 <li><Link href="/extension" className="hover:text-black transition-colors">Extension</Link></li>

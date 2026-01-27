@@ -8,10 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Chrome, Check, Zap, Cpu, Shield, Menu, X, ArrowRight } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 export default function ExtensionPage() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
     const features = [
         {
@@ -36,52 +35,7 @@ export default function ExtensionPage() {
 
     return (
         <div className="min-h-screen bg-white text-black font-sans selection:bg-purple-100 selection:text-purple-900 overflow-x-hidden">
-            {/* Navigation */}
-            <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
-                <div className="bg-white/70 backdrop-blur-xl border border-neutral-200 rounded-full px-6 py-3 flex items-center justify-between shadow-none">
-                    <Link href="/" className="flex items-center gap-2">
-                        <Image src="/cosavu.svg" alt="Cosavu" width={32} height={32} />
-                        <span className="font-medium text-xl tracking-tight">Cosavu</span>
-                    </Link>
-
-                    <div className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-600">
-                        <Link href="/product" className="hover:text-black transition-colors">Product</Link>
-                        <Link href="/pricing" className="hover:text-black transition-colors">Pricing</Link>
-                        <Link href="/extension" className="text-black transition-colors font-medium">Extension</Link>
-                        <Link href="/developers" className="hover:text-black transition-colors">Developers</Link>
-                        <Link href="/enterprise" className="hover:text-black transition-colors">Enterprise</Link>
-                    </div>
-
-                    <div className="hidden md:flex items-center gap-3">
-                        <Button variant="ghost" className="text-neutral-600 hover:text-black hover:bg-neutral-100 rounded-full">
-                            Log In
-                        </Button>
-                        <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-5 shadow-none">
-                            Install Extension
-                        </Button>
-                    </div>
-
-                    <button className="md:hidden p-2" onClick={toggleMenu}>
-                        {isMenuOpen ? <X /> : <Menu />}
-                    </button>
-                </div>
-
-                {isMenuOpen && (
-                    <div className="md:hidden mt-2 bg-white/90 backdrop-blur-xl border border-neutral-200 rounded-3xl p-4 space-y-4 shadow-none">
-                        <div className="flex flex-col gap-4 text-sm font-medium text-neutral-600">
-                            <Link href="/product" onClick={toggleMenu}>Product</Link>
-                            <Link href="/pricing" onClick={toggleMenu}>Pricing</Link>
-                            <Link href="/extension" onClick={toggleMenu}>Extension</Link>
-                            <Link href="/developers" onClick={toggleMenu}>Developers</Link>
-                            <Link href="/enterprise" onClick={toggleMenu}>Enterprise</Link>
-                        </div>
-                        <div className="flex flex-col gap-3 pt-4 border-t border-neutral-100">
-                            <Button variant="ghost" className="w-full justify-start">Log In</Button>
-                            <Button className="w-full bg-black text-white rounded-full">Install Extension</Button>
-                        </div>
-                    </div>
-                )}
-            </nav>
+            <SiteHeader />
 
             {/* Hero Section */}
             <section className="pt-40 pb-20 px-4">
@@ -97,11 +51,11 @@ export default function ExtensionPage() {
                         <p className="text-xl text-neutral-600 leading-relaxed mb-10">
                             Stop switching tabs. Cosavu Extension lives where you work optimizing your prompts directly in ChatGPT, Claude, Gemini, and 100+ other sites.
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                        <Link href="/waitlist">
                             <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg shadow-none">
-                                Add to Chrome for Free
+                                Join Waitlist
                             </Button>
-                        </div>
+                        </Link>
                         <div className="flex items-center gap-6">
                             <div className="flex -space-x-3">
                                 {[1, 2, 3, 4].map((i) => (
@@ -174,6 +128,21 @@ export default function ExtensionPage() {
                         <div className="text-2xl font-bold tracking-tighter">Grok</div>
                         <div className="text-2xl font-bold tracking-tighter">DeepSeek</div>
                     </div>
+                </div>
+            </section>
+
+            {/* Join Waitlist Section */}
+            <section className="py-24 bg-black text-white text-center">
+                <div className="container mx-auto px-4">
+                    <h2 className="text-4xl md:text-5xl font-medium mb-8">Ready to transform your workflow?</h2>
+                    <p className="text-xl text-neutral-400 mb-12 max-w-2xl mx-auto">
+                        Join the waitlist to be among the first to experience the power of Cosavu Extension.
+                    </p>
+                    <Link href="/waitlist">
+                        <Button className="bg-white text-black hover:bg-white/90 rounded-full px-12 h-16 text-xl font-medium shadow-none">
+                            Join Waitlist
+                        </Button>
+                    </Link>
                 </div>
             </section>
 

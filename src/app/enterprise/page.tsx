@@ -19,10 +19,9 @@ import {
     Code2
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 export default function EnterprisePage() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
     const solutions = [
         {
@@ -47,53 +46,7 @@ export default function EnterprisePage() {
 
     return (
         <div className="min-h-screen bg-white text-black font-sans selection:bg-neutral-100 selection:text-black overflow-x-hidden">
-            {/* Navigation */}
-            <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
-                <div className="bg-white/70 backdrop-blur-xl border border-neutral-200 rounded-full px-6 py-3 flex items-center justify-between shadow-none">
-                    <Link href="/" className="flex items-center gap-2">
-                        <Image src="/cosavu.svg" alt="Cosavu" width={32} height={32} />
-                        <span className="font-medium text-xl tracking-tight">Cosavu</span>
-                    </Link>
-
-                    <div className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-600">
-                        <Link href="/product" className="hover:text-black transition-colors">Product</Link>
-                        <Link href="/extension" className="hover:text-black transition-colors">Extension</Link>
-                        <Link href="/pricing" className="hover:text-black transition-colors">Pricing</Link>
-                        <Link href="/developers" className="hover:text-black transition-colors">Developers</Link>
-                        <Link href="/enterprise" className="text-black transition-colors font-medium">Enterprise</Link>
-                    </div>
-
-                    <div className="hidden md:flex items-center gap-3">
-                        <Button variant="ghost" className="text-neutral-600 hover:text-black hover:bg-neutral-100 rounded-full">
-                            Log In
-                        </Button>
-                        <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-5 shadow-none">
-                            Contact Sales
-                        </Button>
-                    </div>
-
-                    <button className="md:hidden p-2" onClick={toggleMenu}>
-                        {isMenuOpen ? <X /> : <Menu />}
-                    </button>
-                </div>
-
-                {/* Mobile Menu */}
-                {isMenuOpen && (
-                    <div className="md:hidden mt-2 bg-white/90 backdrop-blur-xl border border-neutral-200 rounded-3xl p-4 space-y-4 shadow-none">
-                        <div className="flex flex-col gap-4 text-sm font-medium text-neutral-600">
-                            <Link href="/product" onClick={toggleMenu}>Product</Link>
-                            <Link href="/extension" onClick={toggleMenu}>Extension</Link>
-                            <Link href="/pricing" onClick={toggleMenu}>Pricing</Link>
-                            <Link href="/developers" onClick={toggleMenu}>Developers</Link>
-                            <Link href="/enterprise" onClick={toggleMenu}>Enterprise</Link>
-                        </div>
-                        <div className="flex flex-col gap-3 pt-4 border-t border-neutral-100">
-                            <Button variant="ghost" className="w-full justify-start">Log In</Button>
-                            <Button className="w-full bg-black text-white rounded-full">Contact Sales</Button>
-                        </div>
-                    </div>
-                )}
-            </nav>
+            <SiteHeader />
 
             {/* Hero Section */}
             <section className="pt-48 pb-24 px-6">
@@ -110,9 +63,9 @@ export default function EnterprisePage() {
                         Deploy the Cosavu across your entire organization to cut LLM costs by 60-80% while improving output quality.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link href="/pricing">
+                        <Link href="mailto:support@cosavu.com">
                             <Button className="h-14 px-10 bg-black text-white text-lg font-medium rounded-full hover:bg-neutral-800 transition-all shadow-none w-full sm:w-auto">
-                                Request Enterprise Demo
+                                Request Access
                             </Button>
                         </Link>
                         <Link href="/pricing">
@@ -460,15 +413,17 @@ export default function EnterprisePage() {
                                     <span className="flex items-center gap-2 text-black"><Globe className="w-4 h-4 text-black" /> Global Data Residency</span>
                                 </div>
                             </div>
-                            <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg font-medium shadow-none">
-                                Request Security Pack
-                            </Button>
+                            <Link href="mailto:support@cosavu.com">
+                                <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-10 h-14 text-lg font-medium shadow-none">
+                                    Request Security Pack
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <SiteFooter ctaTitle="Ready to cut your AI costs?" ctaButtonText="Talk to Sales" ctaHref="mailto:sales@cosavu.com" />
+            <SiteFooter ctaTitle="Ready to cut your AI costs?" ctaButtonText="Request Access" ctaHref="mailto:support@cosavu.com" />
         </div>
     );
 }

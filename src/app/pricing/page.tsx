@@ -8,11 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Check, Menu, X, Zap } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 export default function PricingPage() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [currency, setCurrency] = useState<"USD" | "INR">("USD");
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
     const plans = [
         {
@@ -38,12 +37,12 @@ export default function PricingPage() {
             features: [
                 "Full Access to Cosavu Medium",
                 "Advanced Structural Analysis",
-                "Priority Support",
+                "Access to Extension",
                 "Premium Output Control"
             ],
-            buttonText: "Upgrade to Pro",
-            highlight: true,
-            href: "https://buy.stripe.com/test_7sY8wPau9ao8b9Tc4ocfK00"
+            buttonText: "Join Waitlist",
+            highlight: false,
+            href: "/waitlist"
         },
         {
             name: "Developer",
@@ -56,9 +55,9 @@ export default function PricingPage() {
                 "Custom Code Audits",
                 "API Documentation access"
             ],
-            buttonText: "Join as Developer",
-            highlight: false,
-            href: "https://buy.stripe.com/test_cNi5kD31Hcwg1zj5G0cfK01"
+            buttonText: "Join Waitlist",
+            highlight: true,
+            href: "/waitlist"
         },
         {
             name: "Enterprise",
@@ -67,7 +66,7 @@ export default function PricingPage() {
             description: "Full workspace optimization & cost control",
             features: [
                 "Cosavu Access in Slack, Notion, Docs & Teams",
-                "60% reduction in LLM credits costs",
+                "Significant reduction in LLM credits costs",
                 "Unlimited Access to Small, Medium & Large",
                 "Priority Technical Support"
             ],
@@ -79,52 +78,7 @@ export default function PricingPage() {
 
     return (
         <div className="min-h-screen bg-white text-black font-sans selection:bg-purple-100 selection:text-purple-900 overflow-x-hidden">
-            {/* Navigation (Mirroring landing page) */}
-            <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
-                <div className="bg-white/70 backdrop-blur-xl border border-neutral-200 rounded-full px-6 py-3 flex items-center justify-between shadow-none">
-                    <Link href="/" className="flex items-center gap-2">
-                        <Image src="/cosavu.svg" alt="Cosavu" width={32} height={32} />
-                        <span className="font-medium text-xl tracking-tight">Cosavu</span>
-                    </Link>
-
-                    <div className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-600">
-                        <Link href="/product" className="hover:text-black transition-colors">Product</Link>
-                        <Link href="/extension" className="hover:text-black transition-colors">Extension</Link>
-                        <Link href="/pricing" className="text-black transition-colors font-medium">Pricing</Link>
-                        <Link href="/developers" className="hover:text-black transition-colors">Developers</Link>
-                        <Link href="/enterprise" className="hover:text-black transition-colors">Enterprise</Link>
-                    </div>
-
-                    <div className="hidden md:flex items-center gap-3">
-                        <Button variant="ghost" className="text-neutral-600 hover:text-black hover:bg-neutral-100 rounded-full">
-                            Log In
-                        </Button>
-                        <Button className="bg-black text-white hover:bg-neutral-800 rounded-full px-5 shadow-none">
-                            Get Cosavu Free
-                        </Button>
-                    </div>
-
-                    <button className="md:hidden p-2" onClick={toggleMenu}>
-                        {isMenuOpen ? <X /> : <Menu />}
-                    </button>
-                </div>
-
-                {isMenuOpen && (
-                    <div className="md:hidden mt-2 bg-white/90 backdrop-blur-xl border border-neutral-200 rounded-3xl p-4 space-y-4 shadow-none">
-                        <div className="flex flex-col gap-4 text-sm font-medium text-neutral-600">
-                            <Link href="/product" onClick={toggleMenu}>Product</Link>
-                            <Link href="/extension" onClick={toggleMenu}>Extension</Link>
-                            <Link href="/pricing" onClick={toggleMenu}>Pricing</Link>
-                            <Link href="/developers" onClick={toggleMenu}>Developers</Link>
-                            <Link href="/enterprise" onClick={toggleMenu}>Enterprise</Link>
-                        </div>
-                        <div className="flex flex-col gap-3 pt-4 border-t border-neutral-100">
-                            <Button variant="ghost" className="w-full justify-start">Log In</Button>
-                            <Button className="w-full bg-black text-white rounded-full">Get Cosavu Free</Button>
-                        </div>
-                    </div>
-                )}
-            </nav>
+            <SiteHeader />
 
             {/* Pricing Header */}
             <section className="pt-40 pb-20 px-4">
@@ -144,24 +98,7 @@ export default function PricingPage() {
             {/* Pricing Tabs & Cards */}
             <section className="pb-32 px-4">
                 <div className="container mx-auto max-w-7xl">
-                    <div className="flex justify-center mb-12">
-                        <div className="bg-neutral-100 p-1 rounded-full inline-flex">
-                            <button
-                                onClick={() => setCurrency("USD")}
-                                className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${currency === "USD" ? "bg-white text-black shadow-sm" : "text-neutral-500 hover:text-black"
-                                    }`}
-                            >
-                                USD
-                            </button>
-                            <button
-                                onClick={() => setCurrency("INR")}
-                                className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${currency === "INR" ? "bg-white text-black shadow-sm" : "text-neutral-500 hover:text-black"
-                                    }`}
-                            >
-                                INR
-                            </button>
-                        </div>
-                    </div>
+
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {plans.map((plan, i) => {
@@ -182,16 +119,7 @@ export default function PricingPage() {
 
                                     <div className="mb-8">
                                         <h3 className="text-xl font-medium mb-2">{plan.name}</h3>
-                                        <div className="flex items-baseline gap-1">
-                                            {price === "Custom" ? (
-                                                <span className="text-4xl font-bold">Custom</span>
-                                            ) : (
-                                                <>
-                                                    <span className="text-4xl font-bold">{symbol}{price}</span>
-                                                    <span className="text-neutral-500 text-sm">/mo</span>
-                                                </>
-                                            )}
-                                        </div>
+
                                         <p className="text-neutral-500 text-sm mt-4 leading-relaxed">
                                             {plan.description}
                                         </p>
@@ -236,7 +164,7 @@ export default function PricingPage() {
 
 
             {/* Footer (Mirroring landing page) */}
-            <SiteFooter ctaTitle="Stop paying for credits noise." ctaButtonText="Start for Free" ctaHref="/#demo" />
+            <SiteFooter ctaTitle="Stop paying for credits noise." ctaButtonText="Join Waitlist" ctaHref="/waitlist" />
         </div>
     );
 }
