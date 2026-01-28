@@ -1,0 +1,130 @@
+diff --git a/node_modules/resend/dist/index.d.mts b/node_modules/resend/dist/index.d.mts
+index 50cd1cb..414cb24 100644
+--- a/node_modules/resend/dist/index.d.mts
++++ b/node_modules/resend/dist/index.d.mts
+@@ -190,7 +190,7 @@ interface CreateApiKeyOptions {
+   permission?: 'full_access' | 'sending_access';
+   domain_id?: string;
+ }
+-interface CreateApiKeyRequestOptions extends PostOptions {}
++interface CreateApiKeyRequestOptions extends PostOptions { }
+ interface CreateApiKeyResponseSuccess {
+   token: string;
+   id: string;
+@@ -217,7 +217,7 @@ interface EmailRenderOptions$1 {
+    *
+    * @link https://resend.com/docs/api-reference/emails/send-email#body-parameters
+    */
+-  react: void 0;
++  react?: any;
+   /**
+    * The HTML version of the message.
+    *
+@@ -317,7 +317,7 @@ type CreateEmailOptions = ((RequireAtLeastOne<EmailRenderOptions$1> & CreateEmai
+   html?: never;
+   text?: never;
+ });
+-interface CreateEmailRequestOptions extends PostOptions, IdempotentRequest {}
++interface CreateEmailRequestOptions extends PostOptions, IdempotentRequest { }
+ interface CreateEmailResponseSuccess {
+   /** The ID of the newly created email. */
+   id: string;
+@@ -404,7 +404,7 @@ interface EmailRenderOptions {
+    *
+    * @link https://resend.com/docs/api-reference/broadcasts/create#body-parameters
+    */
+-  react: void 0;
++  react?: any;
+   /**
+    * The HTML version of the message.
+    *
+@@ -502,7 +502,7 @@ interface CreateBroadcastBaseOptions {
+   topicId?: string | null;
+ }
+ type CreateBroadcastOptions = RequireAtLeastOne<EmailRenderOptions> & RequireAtLeastOne<SegmentOptions> & CreateBroadcastBaseOptions & SendBroadcastOnCreationOptions;
+-interface CreateBroadcastRequestOptions extends PostOptions {}
++interface CreateBroadcastRequestOptions extends PostOptions { }
+ interface CreateBroadcastResponseSuccess {
+   /** The ID of the newly sent broadcasts. */
+   id: string;
+@@ -543,7 +543,7 @@ interface SendBroadcastBaseOptions {
+   scheduledAt?: string;
+ }
+ type SendBroadcastOptions = SendBroadcastBaseOptions;
+-interface SendBroadcastRequestOptions extends PostOptions {}
++interface SendBroadcastRequestOptions extends PostOptions { }
+ interface SendBroadcastResponseSuccess {
+   /** The ID of the sent broadcast. */
+   id: string;
+@@ -735,7 +735,7 @@ interface CreateContactOptions {
+    */
+   audienceId?: never;
+ }
+-interface CreateContactRequestOptions extends PostOptions {}
++interface CreateContactRequestOptions extends PostOptions { }
+ interface CreateContactResponseSuccess extends Pick<Contact, 'id'> {
+   object: 'contact';
+ }
+@@ -855,7 +855,7 @@ interface ListContactTopicsBaseOptions {
+   email?: string;
+ }
+ type ListContactTopicsOptions = ListContactTopicsBaseOptions & PaginationOptions;
+-interface ListContactTopicsRequestOptions extends GetOptions {}
++interface ListContactTopicsRequestOptions extends GetOptions { }
+ interface ContactTopic {
+   id: string;
+   name: string;
+@@ -876,7 +876,7 @@ interface UpdateContactTopicsOptions extends UpdateContactTopicsBaseOptions {
+     subscription: 'opt_in' | 'opt_out';
+   }[];
+ }
+-interface UpdateContactTopicsRequestOptions extends PatchOptions {}
++interface UpdateContactTopicsRequestOptions extends PatchOptions { }
+ interface UpdateContactTopicsResponseSuccess {
+   id: string;
+ }
+@@ -892,7 +892,7 @@ interface CreateDomainOptions {
+   clickTracking?: boolean;
+   tls?: 'enforced' | 'opportunistic';
+ }
+-interface CreateDomainRequestOptions extends PostOptions {}
++interface CreateDomainRequestOptions extends PostOptions { }
+ interface CreateDomainResponseSuccess extends Pick<Domain, 'name' | 'id' | 'status' | 'created_at' | 'region'> {
+   records: DomainRecords[];
+   capabilities: DomainCapabilities;
+@@ -1224,7 +1224,7 @@ declare class Emails {
+ interface CreateSegmentOptions {
+   name: string;
+ }
+-interface CreateSegmentRequestOptions extends PostOptions {}
++interface CreateSegmentRequestOptions extends PostOptions { }
+ interface CreateSegmentResponseSuccess extends Pick<Segment, 'name' | 'id'> {
+   object: 'segment';
+ }
+@@ -1305,7 +1305,7 @@ type TemplateOptionalFieldsForCreation = Partial<Pick<Template, 'subject' | 'tex
+   variables?: TemplateVariableCreationOptions[];
+ };
+ type CreateTemplateOptions = Pick<Template, 'name'> & TemplateOptionalFieldsForCreation & TemplateContentCreationOptions;
+-interface CreateTemplateRequestOptions extends PostOptions {}
++interface CreateTemplateRequestOptions extends PostOptions { }
+ interface CreateTemplateResponseSuccess extends Pick<Template, 'id'> {
+   object: 'template';
+ }
+@@ -1340,7 +1340,7 @@ type GetTemplateResponse = Response<GetTemplateResponseSuccess>;
+ //#endregion
+ //#region src/templates/interfaces/list-templates.interface.d.ts
+ type ListTemplatesOptions = PaginationOptions;
+-interface TemplateListItem extends Pick<Template, 'id' | 'name' | 'created_at' | 'updated_at' | 'status' | 'published_at' | 'alias'> {}
++interface TemplateListItem extends Pick<Template, 'id' | 'name' | 'created_at' | 'updated_at' | 'status' | 'published_at' | 'alias'> { }
+ interface ListTemplatesResponseSuccess {
+   object: 'list';
+   data: TemplateListItem[];
+@@ -1622,7 +1622,7 @@ interface CreateWebhookOptions {
+   endpoint: string;
+   events: WebhookEvent[];
+ }
+-interface CreateWebhookRequestOptions extends PostOptions {}
++interface CreateWebhookRequestOptions extends PostOptions { }
+ interface CreateWebhookResponseSuccess {
+   object: 'webhook';
+   id: string;
