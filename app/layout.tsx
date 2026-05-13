@@ -2,6 +2,8 @@ import { Geist, Geist_Mono, JetBrains_Mono, IBM_Plex_Sans } from "next/font/goog
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 import { cn } from "@/lib/utils";
 
 const ibmPlexSansHeading = IBM_Plex_Sans({subsets:['latin'],variable:'--font-heading'});
@@ -25,7 +27,11 @@ export default function RootLayout({
       className={cn("antialiased", fontSans.variable, "font-mono", jetbrainsMono.variable, ibmPlexSansHeading.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Navbar />
+          <main className="pt-14">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )
