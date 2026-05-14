@@ -17,7 +17,7 @@ type Feature = {
 
 const features: Feature[] = [
   {
-    title: "Token optimisation",
+    title: "Token compression",
     subtitle: "STAN-1-Mini RL compression engine",
     product: "ContextAPI",
     ts: `import { Cosavu } from "@cosavu/sdk"
