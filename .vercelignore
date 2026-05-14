@@ -1,0 +1,13 @@
+# Monorepo siblings — not part of the Next.js website build
+backend
+backend-ts
+extension
+extensions
+website
+
+# Misc files from the merge that aren't needed for the web build
+ARCHITECTURE.md
+end_marker.txt
+verbose_prompt.txt
+paper.md
+patches
