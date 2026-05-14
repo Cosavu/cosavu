@@ -24,26 +24,15 @@ const principles = [
   },
 ]
 
-const team = [
-  { name: "Maya Iyer", role: "Co-founder, CEO", bio: "Previously infra at Stripe and Anthropic." },
-  { name: "Daniel Park", role: "Co-founder, CTO", bio: "Built the retrieval stack at a Series-C search company." },
-  { name: "Asha Krishnan", role: "Head of Research", bio: "PhD in RL from Stanford. Authored the STAN line of work." },
-  { name: "Tomás Reyes", role: "Head of Engineering", bio: "Twelve years across distributed systems and inference." },
-  { name: "Priya Naidu", role: "Head of Design", bio: "Design systems lead at two fintech unicorns." },
-  { name: "Ben Hartley", role: "Head of GTM", bio: "Sold AI infrastructure into Fortune 500 for a decade." },
-]
-
-const investors = ["Sequoia", "Index Ventures", "Lightspeed", "South Park Commons", "AI Grant"]
-
 export default function AboutPage() {
   return (
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-40 pb-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-40 pb-20 lg:pb-32">
         <div className="max-w-3xl space-y-12">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">About</p>
-          <h1 className="font-mono text-5xl sm:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
+          <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
             We&apos;re building the<br />
             <span className="bg-blue-600 text-white px-2 py-1">context layer</span><br />
             for every LLM.
@@ -55,11 +44,11 @@ export default function AboutPage() {
       </section>
 
       {/* ── Story ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-[1fr_1.6fr] items-start">
           <div className="space-y-5 lg:sticky lg:top-32">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Our story</p>
-            <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+            <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
               Three years before<br />we wrote a <span className="bg-blue-600 text-white px-2 py-1">single line</span>.
             </h2>
           </div>
@@ -81,16 +70,16 @@ export default function AboutPage() {
       </section>
 
       {/* ── Principles ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-20 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Principles</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             How we<br /><span className="bg-blue-600 text-white px-2 py-1">work</span>.
           </h2>
         </div>
         <div className="space-y-3">
           {principles.map((p) => (
-            <div key={p.n} className="border border-border p-10 lg:p-12 hover:bg-foreground/3 transition-colors duration-150">
+            <div key={p.n} className="border border-border p-6 sm:p-8 lg:p-10 xl:p-12 hover:bg-foreground/3 transition-colors duration-150">
               <div className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-6 lg:gap-12">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground/60">{p.n}</p>
                 <div className="space-y-5 max-w-2xl">
@@ -103,41 +92,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Team ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
-        <div className="mb-20 max-w-xl space-y-4">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Team</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
-            The people<br /><span className="bg-blue-600 text-white px-2 py-1">behind it</span>.
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {team.map((m) => (
-            <div key={m.name} className="border border-border p-8 hover:bg-foreground/3 transition-colors duration-150">
-              <div className="size-12 border border-border bg-foreground/5 mb-6" />
-              <p className="font-mono text-sm font-semibold text-foreground">{m.name}</p>
-              <p className="font-mono text-xs text-muted-foreground mt-1">{m.role}</p>
-              <p className="font-mono text-[11px] text-muted-foreground mt-4 leading-relaxed">{m.bio}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Backed by ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
-        <div className="border-y border-border py-16 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-10">Backed by</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-6">
-            {investors.map((inv) => (
-              <p key={inv} className="font-mono text-base text-foreground/70">{inv}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
-        <div className="border border-border p-16 lg:p-20 flex flex-col items-center gap-8 text-center">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col items-center gap-8 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Join us</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             Want to build the<br />
@@ -146,7 +103,7 @@ export default function AboutPage() {
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             We&apos;re hiring across research, engineering, and go-to-market. Remote-friendly with hubs in San Francisco and Bangalore.
           </p>
-          <div className="flex gap-3 mt-2">
+          <div className="flex flex-wrap gap-3 mt-2">
             <Button size="sm" asChild><Link href="/careers">See open roles</Link></Button>
             <Button size="sm" variant="outline" asChild><Link href="/contact">Get in touch</Link></Button>
           </div>

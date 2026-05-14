@@ -39,10 +39,10 @@ export default function PricingChooserPage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-32 pb-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-32 pb-24">
         <div className="max-w-2xl space-y-10">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Pricing</p>
-          <h1 className="font-mono text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
+          <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Pay for what you use.<br />
             Nothing <span className="bg-blue-600 text-white px-2 py-1">you don&apos;t</span>.
           </h1>
@@ -53,7 +53,7 @@ export default function PricingChooserPage() {
       </section>
 
       {/* ── Product cards ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-20 lg:pb-32">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {options.map((opt) => (
             <Link
@@ -94,8 +94,8 @@ export default function PricingChooserPage() {
       </section>
 
       {/* ── Enterprise CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-40">
-        <div className="border border-border p-16 lg:p-20 grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr] items-center">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-40">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr] items-center">
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Enterprise</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">

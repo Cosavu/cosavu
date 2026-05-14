@@ -43,7 +43,7 @@ export default function ProductsPage() {
     <div className="w-full bg-background">
 
       {/* ── Header ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="max-w-2xl space-y-5">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Products</p>
           <h1 className="font-mono text-4xl font-normal leading-tight tracking-tight text-foreground sm:text-5xl">
@@ -57,7 +57,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ── Product cards ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-24">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {products.map((p) => (
             <div key={p.slug}
@@ -106,7 +106,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ── Better together ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-24">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 items-center">
           <div className="space-y-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Better together</p>
