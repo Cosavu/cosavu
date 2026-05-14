@@ -25,12 +25,8 @@ const valueProps = [
 ]
 
 const compliance = [
-  { tag: "SOC 2 Type II", body: "Audited annually by a Big Four firm. Report available under NDA." },
-  { tag: "ISO 27001", body: "Certified information security management. Renewed yearly." },
-  { tag: "HIPAA-ready", body: "BAAs available for healthcare deployments. PHI never leaves your tenant." },
-  { tag: "GDPR + CCPA", body: "Data residency in EU, US, and APAC regions. DPA and SCCs included." },
-  { tag: "Penetration tested", body: "Quarterly third-party tests. Findings reviewed within 24 hours." },
-  { tag: "Bug bounty", body: "Public program. Critical findings triaged within one business day." },
+  { tag: "SOC 2 Type II", status: "In progress", body: "Audit underway with a Big Four firm. Type I report available under NDA; Type II expected Q3 2026." },
+  { tag: "ISO 27001", status: "In progress", body: "Information security management system implementation in progress. Certification expected Q4 2026." },
 ]
 
 const deployments = [
@@ -133,7 +129,12 @@ export default function EnterprisePage() {
           <div className="space-y-3">
             {compliance.map((c) => (
               <div key={c.tag} className="border border-border p-8 hover:bg-foreground/3 transition-colors duration-150">
-                <p className="font-mono text-sm font-semibold text-foreground">{c.tag}</p>
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <p className="font-mono text-sm font-semibold text-foreground">{c.tag}</p>
+                  <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-1 border border-yellow-300 text-yellow-700">
+                    {c.status}
+                  </span>
+                </div>
                 <p className="font-mono text-[12px] text-muted-foreground mt-3 leading-relaxed">{c.body}</p>
               </div>
             ))}

@@ -4,60 +4,68 @@ import { useState, useMemo } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
-const pricingRows = [
-  { name: "Per 1M tokens saved", price: "$0.75" },
-  { name: "Per 1,000 Context Units", price: "$0.60" },
-  { name: "Per 1 Context Unit", price: "$0.0006" },
+const tiers = [
+  { name: "Frontier", range: "Model input > $10 / M", rate: "$2.50", value: 2.5 },
+  { name: "Premium", range: "Model input $2 – $10 / M", rate: "$0.50", value: 0.5 },
+  { name: "Standard", range: "Model input $0.50 – $2 / M", rate: "$0.15", value: 0.15 },
+  { name: "Lite", range: "Model input ≤ $0.50 / M", rate: "$0.05", value: 0.05 },
 ]
+
+function getCompressionRate(inputPricePerM: number): number {
+  if (inputPricePerM > 10) return 2.5
+  if (inputPricePerM > 2) return 0.5
+  if (inputPricePerM > 0.5) return 0.15
+  return 0.05
+}
+
+function getTierName(inputPricePerM: number): string {
+  if (inputPricePerM > 10) return "Frontier"
+  if (inputPricePerM > 2) return "Premium"
+  if (inputPricePerM > 0.5) return "Standard"
+  return "Lite"
+}
 
 const modelGroups = [
   {
-    lab: "Anthropic",
+    lab: "OpenAI",
     models: [
-      { name: "Claude Opus 4.7", price: 15.0 },
-      { name: "Claude Sonnet 4.6", price: 3.0 },
-      { name: "Claude Haiku 4.5", price: 0.8 },
+      { name: "GPT-5.5 Pro", input: 30.0, output: 180.0 },
+      { name: "GPT-5.5", input: 5.0, output: 30.0 },
+      { name: "GPT-5.4", input: 2.5, output: 15.0 },
+      { name: "GPT-5.4 Mini", input: 0.75, output: 4.5 },
+      { name: "GPT-5.4 Nano", input: 0.2, output: 1.25 },
     ],
   },
   {
-    lab: "OpenAI",
+    lab: "Anthropic",
     models: [
-      { name: "GPT-5 Pro", price: 10.0 },
-      { name: "GPT-5", price: 5.0 },
-      { name: "o3-pro", price: 15.0 },
-      { name: "o4", price: 7.5 },
+      { name: "Opus 4.7 Fast", input: 30.0, output: 150.0 },
+      { name: "Claude Opus 4.7", input: 5.0, output: 25.0 },
+      { name: "Claude Sonnet 4.6", input: 3.0, output: 15.0 },
+      { name: "Claude Haiku 4.5", input: 1.0, output: 5.0 },
     ],
   },
   {
     lab: "Google",
     models: [
-      { name: "Gemini 2.5 Ultra", price: 6.0 },
-      { name: "Gemini 2.5 Pro", price: 2.5 },
+      { name: "Gemini 3.1 Pro", input: 2.0, output: 12.0 },
+      { name: "Gemini 3 Flash", input: 0.5, output: 3.0 },
+      { name: "Gemini 3.1 Flash-Lite", input: 0.25, output: 1.5 },
     ],
   },
   {
     lab: "xAI",
     models: [
-      { name: "Grok 4 Heavy", price: 6.0 },
-      { name: "Grok 4", price: 3.0 },
+      { name: "Grok 4.20", input: 2.0, output: 6.0 },
+      { name: "Grok 4.3", input: 1.25, output: 2.5 },
+      { name: "Grok 4.1 Fast", input: 0.2, output: 0.5 },
     ],
   },
   {
-    lab: "Meta",
-    models: [{ name: "Llama 4 405B", price: 1.8 }],
-  },
-  {
-    lab: "DeepSeek",
+    lab: "TNSA AI",
     models: [
-      { name: "DeepSeek R2 Pro", price: 4.0 },
-      { name: "DeepSeek R2", price: 0.5 },
-    ],
-  },
-  {
-    lab: "Mistral",
-    models: [
-      { name: "Mistral Ultra", price: 5.0 },
-      { name: "Mistral Large 3", price: 2.5 },
+      { name: "NGen-4", input: 0.57, output: 1.04 },
+      { name: "NGen-4 Mini", input: 0.38, output: 0.66 },
     ],
   },
 ]
@@ -87,10 +95,7 @@ const faqs = [
   },
 ]
 
-const RATE = {
-  tokens: 0.75 / 1_000_000,
-  contextUnits: 0.6 / 1_000,
-}
+const CU_RATE = 0.6 / 1_000  // $0.60 per 1,000 Context Units
 
 function formatUSD(n: number) {
   if (n === 0) return "$0"
@@ -143,20 +148,23 @@ export default function ContextApiPricingPage() {
   const [contextUnits, setContextUnits] = useState(50_000)
   const [selectedModel, setSelectedModel] = useState(models[0])
 
+  const currentRate = getCompressionRate(selectedModel.input)
+  const currentTier = getTierName(selectedModel.input)
+
   const tokensSaved = tokens
   const tokensIn = tokensSaved / 0.4
   const tokensOut = tokensIn - tokensSaved
-  const exWithout = (tokensIn / 1_000_000) * selectedModel.price
-  const exLlmSavings = (tokensSaved / 1_000_000) * selectedModel.price
-  const exCompressionCost = (tokensSaved / 1_000_000) * 0.75
+  const exWithout = (tokensIn / 1_000_000) * selectedModel.input
+  const exLlmSavings = (tokensSaved / 1_000_000) * selectedModel.input
+  const exCompressionCost = (tokensSaved / 1_000_000) * currentRate
   const exYouSave = exLlmSavings - exCompressionCost
 
   const costs = useMemo(
     () => ({
-      tokens: tokens * RATE.tokens,
-      contextUnits: contextUnits * RATE.contextUnits,
+      tokens: (tokens / 1_000_000) * currentRate,
+      contextUnits: contextUnits * CU_RATE,
     }),
-    [tokens, contextUnits],
+    [tokens, contextUnits, currentRate],
   )
 
   const total = costs.tokens + costs.contextUnits
@@ -164,7 +172,7 @@ export default function ContextApiPricingPage() {
   const rows: SliderRow[] = [
     {
       label: "Tokens saved",
-      rateLabel: "$0.75 / 1M",
+      rateLabel: `$${currentRate.toFixed(2)} / 1M`,
       value: tokens,
       setValue: setTokens,
       min: 0,
@@ -215,23 +223,53 @@ export default function ContextApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Rates</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Simple, <span className="bg-blue-600 text-white px-2 py-1">usage-based</span>.
+            Adaptive, <span className="bg-blue-600 text-white px-2 py-1">always net-positive</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
-            No tiers, no minimums, no commitments. Pay only for what you use.
+            Our rate scales with your model. Frontier models save you more — so we charge more.
+            On a Lite model, our cut is pennies. You always pay less than what you would have paid the LLM directly.
           </p>
         </div>
 
+        {/* Adaptive tiers */}
+        <div className="space-y-2 mb-3">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-4">
+            Tokens saved · adaptive by model tier
+          </p>
+        </div>
         <div className="border border-border">
-          {pricingRows.map((row, i) => (
+          {tiers.map((t, i) => (
             <div
-              key={row.name}
-              className={`flex items-center justify-between px-8 py-7 ${i !== pricingRows.length - 1 ? "border-b border-border" : ""}`}
+              key={t.name}
+              className={`flex items-center justify-between gap-6 px-8 py-7 ${i !== tiers.length - 1 ? "border-b border-border" : ""}`}
             >
-              <p className="font-mono text-sm text-foreground">{row.name}</p>
-              <p className="font-mono text-2xl text-foreground tabular-nums">{row.price}</p>
+              <div>
+                <p className="font-mono text-sm font-semibold text-foreground">{t.name}</p>
+                <p className="font-mono text-xs text-muted-foreground mt-1.5">{t.range}</p>
+              </div>
+              <p className="font-mono text-2xl text-foreground tabular-nums whitespace-nowrap">
+                {t.rate}
+                <span className="font-mono text-sm text-muted-foreground ml-2">/ 1M saved</span>
+              </p>
             </div>
           ))}
+        </div>
+
+        {/* Flat Context Unit rate */}
+        <div className="space-y-2 mt-12 mb-3">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-4">
+            Context Units · flat
+          </p>
+        </div>
+        <div className="border border-border">
+          <div className="flex items-center justify-between px-8 py-7 border-b border-border">
+            <p className="font-mono text-sm text-foreground">Per 1,000 Context Units</p>
+            <p className="font-mono text-2xl text-foreground tabular-nums">$0.60</p>
+          </div>
+          <div className="flex items-center justify-between px-8 py-7">
+            <p className="font-mono text-sm text-foreground">Per 1 Context Unit</p>
+            <p className="font-mono text-2xl text-foreground tabular-nums">$0.0006</p>
+          </div>
         </div>
       </section>
 
@@ -302,7 +340,7 @@ export default function ContextApiPricingPage() {
                 <optgroup key={group.lab} label={group.lab}>
                   {group.models.map((m) => (
                     <option key={m.name} value={m.name}>
-                      {m.name} — ${m.price.toFixed(2)}/M
+                      {m.name} — ${m.input.toFixed(2)} in / ${m.output.toFixed(2)} out per M
                     </option>
                   ))}
                 </optgroup>
@@ -319,7 +357,7 @@ export default function ContextApiPricingPage() {
               <span className="text-foreground">Without compression</span>
               <span className="flex items-baseline gap-8">
                 <span className="text-xs text-muted-foreground">
-                  ({formatCompact(tokensIn)} × ${selectedModel.price.toFixed(2)})
+                  ({formatCompact(tokensIn)} × ${selectedModel.input.toFixed(2)})
                 </span>
                 <span className="w-24 text-right text-foreground tabular-nums">{formatUSD(exWithout)}</span>
               </span>
@@ -329,17 +367,22 @@ export default function ContextApiPricingPage() {
               <span className="text-foreground">LLM savings</span>
               <span className="flex items-baseline gap-8">
                 <span className="text-xs text-muted-foreground">
-                  ({formatCompact(tokensSaved)} × ${selectedModel.price.toFixed(2)})
+                  ({formatCompact(tokensSaved)} × ${selectedModel.input.toFixed(2)})
                 </span>
                 <span className="w-24 text-right text-blue-600 tabular-nums">+{formatUSD(exLlmSavings)}</span>
               </span>
             </div>
 
             <div className="flex items-baseline justify-between gap-4 border-b border-border py-5">
-              <span className="text-foreground">Compression cost</span>
+              <span className="text-foreground">
+                Compression cost
+                <span className="ml-2 font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-blue-200 text-blue-600">
+                  {currentTier} tier
+                </span>
+              </span>
               <span className="flex items-baseline gap-8">
                 <span className="text-xs text-muted-foreground">
-                  ({formatCompact(tokensSaved)} × $0.75/M)
+                  ({formatCompact(tokensSaved)} × ${currentRate.toFixed(2)}/M)
                 </span>
                 <span className="w-24 text-right text-red-400/70 tabular-nums">−{formatUSD(exCompressionCost)}</span>
               </span>
@@ -352,7 +395,10 @@ export default function ContextApiPricingPage() {
           </div>
 
           <p className="font-mono text-xs text-muted-foreground leading-loose">
-            We charge <span className="text-foreground">$0.75 per 1M tokens saved</span>. Your bill is always less than what you would have paid the LLM directly. Drag the &quot;Tokens saved&quot; slider above to recalculate.
+            For <span className="text-foreground">{selectedModel.name}</span> ({currentTier} tier), we charge{" "}
+            <span className="text-foreground">${currentRate.toFixed(2)} per 1M tokens saved</span>.
+            Our rate adapts to your model — you always pay less than what you would have paid the LLM directly.
+            Drag the &quot;Tokens saved&quot; slider above to recalculate.
           </p>
         </div>
       </section>
