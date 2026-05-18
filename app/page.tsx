@@ -31,7 +31,7 @@ export default function Page() {
           </div>
           <div className="flex items-center gap-2.5">
             <span className="material-symbols-outlined text-foreground text-[18px] leading-none">psychiatry</span>
-            <span className="font-mono text-xs uppercase tracking-widest text-foreground">Reduce compute cost</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-foreground">Slash compute cost</span>
           </div>
           <div className="flex items-center gap-2.5">
             <span className="material-symbols-outlined text-foreground text-[18px] leading-none">psychology</span>
