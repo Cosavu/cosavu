@@ -5,6 +5,16 @@ import { DemoSection } from "@/components/demo-section"
 import { FeaturesSection } from "@/components/features-section"
 
 export default function Page() {
+  const marqueeItems = [
+    "Not a Wrapper",
+    "Not built using any open source",
+    "Engineered from First Principles",
+    "Context Native Mathematical Framework",
+  ]
+
+  const marqueeRepeat = Array.from({ length: 3 }, () => marqueeItems).flat()
+  const marqueeFinal = "Built on new Mathematical Framework"
+
   return (
     <>
       {/* Hero */}
@@ -73,21 +83,14 @@ export default function Page() {
       <section className="w-full bg-gradient-to-r from-yellow-300 to-yellow-400 py-6 overflow-hidden">
         <div className="relative whitespace-nowrap">
           <div className="flex gap-8 animate-scroll">
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT A WRAPPER</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">3 YEARS OF RESEARCH</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT BUILT ON OPENSOURCE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">BUILT FROM FIRST PRINCIPLES</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">INTELLIGENCE AT SCALE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT A WRAPPER</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">3 YEARS OF RESEARCH</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT BUILT ON OPENSOURCE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">BUILT FROM FIRST PRINCIPLES</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">INTELLIGENCE AT SCALE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT A WRAPPER</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">3 YEARS OF RESEARCH</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT BUILT ON OPENSOURCE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">BUILT FROM FIRST PRINCIPLES</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">INTELLIGENCE AT SCALE</div>
+            {marqueeRepeat.map((text, index) => (
+              <div key={index} className="text-black font-mono font-bold text-sm flex-shrink-0">
+                {text}
+              </div>
+            ))}
+            <div className="text-black font-mono font-bold text-sm flex-shrink-0">
+              {marqueeFinal}
+            </div>
           </div>
         </div>
       </section>
