@@ -26,7 +26,7 @@ export function Navbar() {
           onClick={() => setOpen(false)}
           className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
         >
-          <Image src="/cosavu.svg" alt="Cosavu" width={24} height={24} priority />
+          <Image src="/cosavu.svg" alt="Cosavu" width={24} height={24} priority className="dark:invert" />
           Cosavu
         </Link>
 

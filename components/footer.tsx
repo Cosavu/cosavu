@@ -38,7 +38,7 @@ export function Footer() {
         {/* Brand */}
         <div className="col-span-2 flex flex-col gap-3 md:col-span-2">
           <Link href="/" className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">
-            <Image src="/cosavu.svg" alt="Cosavu" width={28} height={28} />
+            <Image src="/cosavu.svg" alt="Cosavu" width={28} height={28} className="dark:invert" />
             Cosavu
           </Link>
           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()}</p>

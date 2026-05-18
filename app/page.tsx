@@ -50,7 +50,7 @@ export default function Page() {
 
         <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-lg">
           Cosavu is the context intelligence layer that sits between your application and any LLM. 
-          Engineered with Security, Scale, and Compliance.
+          Engineered with Security and Compliance at Scale.
         </p>
       </section>
 
