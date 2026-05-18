@@ -5,15 +5,25 @@ import { DemoSection } from "@/components/demo-section"
 import { FeaturesSection } from "@/components/features-section"
 
 export default function Page() {
+  const marqueeItems = [
+    "Not a Wrapper",
+    "Not built using any open source",
+    "Engineered from First Principles",
+    "Context Native Mathematical Framework",
+  ]
+
+  const marqueeRepeat = Array.from({ length: 3 }, () => marqueeItems).flat()
+  const marqueeFinal = "Built on new Mathematical Framework"
+
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto flex w-full max-w-7xl flex-col justify-center gap-8 px-12 py-24 lg:min-h-[calc(100svh-3.5rem)]">
-        <h1 className="font-mono text-4xl font-normal leading-tight tracking-tight text-foreground sm:text-5xl">
+      <section className="mx-auto flex w-full max-w-7xl flex-col justify-center gap-8 px-6 lg:px-12 py-24 lg:min-h-[calc(100svh-3.5rem)]">
+        <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight tracking-tight text-foreground">
           Give your LLM <br /> <span className="bg-blue-600 text-white px-2 py-1">Context Intelligence</span> <br /> not just tokens.
         </h1>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Button size="sm" asChild>
             <Link href="/products">Explore products</Link>
           </Button>
@@ -28,7 +38,7 @@ export default function Page() {
       </section>
 
       {/* ── Trusted by industry leaders ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-20">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-20">
         <div className="border-y border-border py-14">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground text-center mb-10">
             Trusted by industry leaders
@@ -73,44 +83,51 @@ export default function Page() {
       <section className="w-full bg-gradient-to-r from-yellow-300 to-yellow-400 py-6 overflow-hidden">
         <div className="relative whitespace-nowrap">
           <div className="flex gap-8 animate-scroll">
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT A WRAPPER</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">3 YEARS OF RESEARCH</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT BUILT ON OPENSOURCE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">BUILT FROM FIRST PRINCIPLES</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">INTELLIGENCE AT SCALE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT A WRAPPER</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">3 YEARS OF RESEARCH</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT BUILT ON OPENSOURCE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">BUILT FROM FIRST PRINCIPLES</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">INTELLIGENCE AT SCALE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT A WRAPPER</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">3 YEARS OF RESEARCH</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">NOT BUILT ON OPENSOURCE</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">BUILT FROM FIRST PRINCIPLES</div>
-            <div className="text-black font-mono font-bold text-sm flex-shrink-0">INTELLIGENCE AT SCALE</div>
+            {marqueeRepeat.map((text, index) => (
+              <div key={index} className="text-black font-mono font-bold text-sm flex-shrink-0">
+                {text}
+              </div>
+            ))}
+            <div className="text-black font-mono font-bold text-sm flex-shrink-0">
+              {marqueeFinal}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="font-mono text-xs leading-relaxed text-foreground">
-          <div className="flex items-center gap-4 flex-wrap justify-center">
+
+          {/* Mobile: vertical stack with ↓ arrows */}
+          <div className="flex flex-col items-stretch gap-3 max-w-xs mx-auto sm:hidden">
+            <div className="border border-foreground p-4 rounded text-center">
+              <div className="font-semibold">█ YOUR ENVIRONMENT</div>
+            </div>
+            <div className="text-foreground text-xl text-center leading-none">↓</div>
+            <div className="border border-foreground p-4 rounded text-center">
+              <div className="font-semibold">█ COSAVU CONTEXT LAYER</div>
+            </div>
+            <div className="text-foreground text-xl text-center leading-none">↓</div>
+            <div className="border border-foreground p-4 rounded text-center">
+              <div className="font-semibold">█ ANY LLM</div>
+            </div>
+          </div>
+
+          {/* Desktop: horizontal with → arrows */}
+          <div className="hidden sm:flex items-center gap-4 flex-wrap justify-center">
             <div className="border border-foreground p-4 rounded min-w-[150px] text-center">
               <div className="font-semibold">█ YOUR ENVIRONMENT</div>
             </div>
-
             <div className="text-foreground text-xl">→</div>
-
             <div className="border border-foreground p-4 rounded min-w-[150px] text-center">
               <div className="font-semibold">█ COSAVU CONTEXT LAYER</div>
             </div>
-
             <div className="text-foreground text-xl">→</div>
-
             <div className="border border-foreground p-4 rounded min-w-[150px] text-center">
               <div className="font-semibold">█ ANY LLM</div>
             </div>
           </div>
+
         </div>
       </section>
 
@@ -118,7 +135,7 @@ export default function Page() {
       <DemoSection />
 
       {/* Stats */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-12">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-12">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
@@ -165,7 +182,7 @@ export default function Page() {
       </section>
 
       {/* ── Enterprise ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_1.6fr] items-start">
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Enterprise</p>
@@ -201,7 +218,7 @@ export default function Page() {
       </section>
 
       {/* ── Performance ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="mb-12 max-w-lg space-y-3">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Performance</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
@@ -233,83 +250,29 @@ export default function Page() {
       <FeaturesSection />
 
       {/* ── Final CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-20 lg:pb-32">
         <div
-          className="relative overflow-hidden border border-border bg-cover bg-center p-8 md:p-16 lg:p-20"
+          className="relative overflow-hidden border border-border bg-cover bg-center p-6 sm:p-10 md:p-12 lg:p-16 xl:p-20"
           style={{ backgroundImage: "url(/bg2.png)" }}
         >
-          <div className="border border-border bg-background grid grid-cols-1 gap-12 p-10 md:p-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-16 items-center">
+          <div className="border border-border bg-background flex flex-col items-center gap-8 text-center p-10 md:p-14 lg:p-20">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Ship today</p>
 
-            {/* Left — copy + CTAs */}
-            <div className="space-y-8">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Ship today</p>
+            <h2 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal text-foreground leading-[1.1]">
+              Stop paying for<br />
+              tokens you don&apos;t need.<br />
+              <span className="bg-blue-600 text-white px-2 py-1">Start with Cosavu</span>.
+            </h2>
 
-              <h2 className="font-mono text-4xl lg:text-5xl font-normal text-foreground leading-[1.1]">
-                Stop paying for<br />
-                tokens you don&apos;t need.<br />
-                <span className="bg-blue-600 text-white px-2 py-1">Start with Cosavu</span>.
-              </h2>
+            <p className="font-mono text-sm text-muted-foreground leading-relaxed max-w-md">
+              Free tier covers your first 1M tokens saved. No credit card required. Drop in front of any LLM in three lines.
+            </p>
 
-              <p className="font-mono text-sm text-muted-foreground leading-relaxed max-w-md">
-                Free tier covers your first 1M tokens saved. No credit card required. Drop in front of any LLM in three lines.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <Button size="sm" asChild><a href="https://console.cosavu.com">Get API key</a></Button>
-                <Button size="sm" variant="outline" asChild><a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Talk to sales</a></Button>
-                <Button size="sm" variant="ghost" asChild><Link href="/docs">Read docs →</Link></Button>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Button size="sm" asChild><a href="https://console.cosavu.com">Get API key</a></Button>
+              <Button size="sm" variant="outline" asChild><a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Talk to sales</a></Button>
+              <Button size="sm" variant="ghost" asChild><Link href="/docs">Read docs →</Link></Button>
             </div>
-
-            {/* Right — terminal mock */}
-            <div className="border border-border bg-foreground text-background font-mono text-xs shadow-2xl">
-              <div className="flex items-center justify-between border-b border-background/10 px-4 py-2.5">
-                <span className="text-background/40">~ /your-app</span>
-                <div className="flex gap-1.5">
-                  <span className="size-2 rounded-full bg-background/15" />
-                  <span className="size-2 rounded-full bg-background/15" />
-                  <span className="size-2 rounded-full bg-background/15" />
-                </div>
-              </div>
-              <div className="p-5 space-y-2.5 leading-relaxed">
-                <div>
-                  <span className="text-background/40">$ </span>
-                  <span className="text-background">npm install @cosavu/sdk</span>
-                </div>
-                <div className="text-emerald-400/80">✓ added 1 package in 0.8s</div>
-
-                <div className="pt-3 text-background/40">// then, in three lines:</div>
-
-                <div>
-                  <span className="text-blue-400">import</span>{" "}
-                  <span className="text-background">{"{ Cosavu }"}</span>{" "}
-                  <span className="text-blue-400">from</span>{" "}
-                  <span className="text-green-400">&quot;@cosavu/sdk&quot;</span>
-                </div>
-
-                <div>
-                  <span className="text-blue-400">const</span>{" "}
-                  <span className="text-background">cosavu</span> ={" "}
-                  <span className="text-blue-400">new</span>{" "}
-                  <span className="text-violet-400">Cosavu</span>()
-                </div>
-
-                <div>
-                  <span className="text-blue-400">const</span>{" "}
-                  <span className="text-background">result</span> ={" "}
-                  <span className="text-blue-400">await</span>{" "}
-                  <span className="text-background">cosavu.context.optimize(prompt)</span>
-                </div>
-
-                <div className="pt-2 text-background/40">// → 58% smaller prompt, same intent</div>
-
-                <div className="pt-3 flex items-center gap-2 text-emerald-400/80">
-                  <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  ready to ship
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>

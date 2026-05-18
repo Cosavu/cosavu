@@ -162,7 +162,7 @@ function LiveDemo() {
     : "vexa-1 ready"
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-12 py-20">
+    <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20">
       <div className="mb-8 space-y-2">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Live demo</p>
         <h2 className="font-mono text-2xl font-normal text-foreground">
@@ -174,9 +174,9 @@ function LiveDemo() {
         className="relative overflow-hidden border border-border bg-cover bg-center"
         style={{ backgroundImage: "url(/bg2.png)" }}
       >
-        <div className="grid grid-cols-1 gap-4 p-8 md:grid-cols-2 md:p-16 lg:p-20">
+        <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 md:grid-cols-2 md:p-12 lg:p-16 xl:p-20">
           {/* Left: AI App */}
-          <div className="flex h-[600px] flex-col border border-border bg-background">
+          <div className="flex h-[460px] lg:h-[600px] flex-col border border-border bg-background">
             <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
               <span className="font-mono text-xs text-foreground">AI App</span>
               {hasChat && (
@@ -245,7 +245,7 @@ function LiveDemo() {
           </div>
 
           {/* Right: ContextAPI terminal */}
-          <div className="flex h-[600px] flex-col border border-border bg-foreground text-background">
+          <div className="flex h-[460px] lg:h-[600px] flex-col border border-border bg-foreground text-background">
             <div className="flex items-center justify-between border-b border-background/10 px-4 py-2.5">
               <span className="font-mono text-xs">ContextAPI</span>
               <span className="font-mono text-[10px] text-background/50">{panelMeta}</span>
@@ -343,7 +343,7 @@ export default function ContextAPIPage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-32 pb-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-32 pb-24">
         <div className="max-w-2xl space-y-10">
           <div className="space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -351,7 +351,7 @@ export default function ContextAPIPage() {
               <span className="mx-2 opacity-30">/</span>ContextAPI
             </p>
           </div>
-          <h1 className="font-mono text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
+          <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Every token is a cost.<br />
             <span className="bg-blue-600 text-white px-2 py-1">Cut the ones</span><br />
             that don&apos;t matter.
@@ -380,7 +380,7 @@ export default function ContextAPIPage() {
       <LiveDemo />
 
       {/* ── Token bloat ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-2 items-center">
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The problem</p>
@@ -396,7 +396,7 @@ export default function ContextAPIPage() {
       </section>
 
       {/* ── Pipeline ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-16 space-y-4 max-w-lg">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">How it works</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
@@ -410,7 +410,7 @@ export default function ContextAPIPage() {
       </section>
 
       {/* ── STAN ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-2 items-start">
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The intelligence behind every call</p>
@@ -441,7 +441,7 @@ export default function ContextAPIPage() {
       </section>
 
       {/* ── Capabilities ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-16 flex items-end justify-between">
           <div className="space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Capabilities</p>
@@ -462,7 +462,7 @@ export default function ContextAPIPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="border border-border p-16 flex flex-col items-center gap-6 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
@@ -471,7 +471,7 @@ export default function ContextAPIPage() {
           <p className="font-mono text-sm text-muted-foreground max-w-sm">
             Get an API key and start optimising in minutes. Drop in front of any LLM — no infrastructure to manage.
           </p>
-          <div className="flex gap-3 mt-2">
+          <div className="flex flex-wrap gap-3 mt-2">
             <Button size="sm" asChild><a href="https://console.cosavu.com">Get API key</a></Button>
             <Button size="sm" variant="outline" asChild><Link href="/pricing/contextapi">View pricing</Link></Button>
           </div>

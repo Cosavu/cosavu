@@ -123,10 +123,17 @@ type SliderRow = {
 
 function CalcRow({ row }: { row: SliderRow }) {
   return (
-    <div className="grid grid-cols-12 items-center gap-6 border-b border-border py-6 text-xs last:border-b-0">
-      <div className="col-span-2 font-mono text-foreground">{row.label}</div>
-      <div className="col-span-2 font-mono text-muted-foreground">{row.rateLabel}</div>
-      <div className="col-span-5">
+    <div className="border-b border-border py-5 text-xs last:border-b-0 lg:py-6">
+      {/* Mobile: stacked */}
+      <div className="flex flex-col gap-3 lg:hidden">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="font-mono font-semibold text-foreground">{row.label}</span>
+          <span className="font-mono text-foreground tabular-nums">{formatUSD(row.cost)}</span>
+        </div>
+        <div className="flex items-center justify-between gap-3 text-[11px]">
+          <span className="font-mono text-muted-foreground">{row.rateLabel}</span>
+          <span className="font-mono text-muted-foreground">{row.usageLabel}</span>
+        </div>
         <input
           type="range"
           min={row.min}
@@ -134,11 +141,28 @@ function CalcRow({ row }: { row: SliderRow }) {
           step={row.step}
           value={row.value}
           onChange={(e) => row.setValue(Number(e.target.value))}
-          className="cosavu-slider"
+          className="cosavu-slider w-full"
         />
       </div>
-      <div className="col-span-2 font-mono text-muted-foreground">{row.usageLabel}</div>
-      <div className="col-span-1 text-right font-mono text-foreground tabular-nums">{formatUSD(row.cost)}</div>
+
+      {/* Desktop: 12-col grid */}
+      <div className="hidden lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
+        <div className="col-span-2 font-mono text-foreground">{row.label}</div>
+        <div className="col-span-2 font-mono text-muted-foreground">{row.rateLabel}</div>
+        <div className="col-span-5">
+          <input
+            type="range"
+            min={row.min}
+            max={row.max}
+            step={row.step}
+            value={row.value}
+            onChange={(e) => row.setValue(Number(e.target.value))}
+            className="cosavu-slider w-full"
+          />
+        </div>
+        <div className="col-span-2 font-mono text-muted-foreground">{row.usageLabel}</div>
+        <div className="col-span-1 text-right font-mono text-foreground tabular-nums">{formatUSD(row.cost)}</div>
+      </div>
     </div>
   )
 }
@@ -198,13 +222,13 @@ export default function ContextApiPricingPage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-32 pb-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-32 pb-24">
         <div className="max-w-2xl space-y-10">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
             <Link href="/pricing" className="hover:text-foreground transition-colors">← Pricing</Link>
             <span className="mx-2 opacity-30">/</span>ContextAPI
           </p>
-          <h1 className="font-mono text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
+          <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Pay per token saved.<br />
             Save on <span className="bg-blue-600 text-white px-2 py-1">every prompt</span>.
           </h1>
@@ -219,7 +243,7 @@ export default function ContextApiPricingPage() {
       </section>
 
       {/* ── Rate card ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Rates</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
@@ -274,7 +298,7 @@ export default function ContextApiPricingPage() {
       </section>
 
       {/* ── Calculator ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Calculator</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
@@ -290,7 +314,7 @@ export default function ContextApiPricingPage() {
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Drag to experiment</p>
           </div>
           <div className="px-8 py-4">
-            <div className="grid grid-cols-12 gap-6 border-b border-border py-4 text-[10px] uppercase tracking-widest text-muted-foreground">
+            <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 border-b border-border py-4 text-[10px] uppercase tracking-widest text-muted-foreground">
               <div className="col-span-2">Metric</div>
               <div className="col-span-2">Rate</div>
               <div className="col-span-5">Adjust</div>
@@ -300,16 +324,16 @@ export default function ContextApiPricingPage() {
             {rows.map((row) => (
               <CalcRow key={row.label} row={row} />
             ))}
-            <div className="grid grid-cols-12 items-center gap-6 border-t-2 border-border py-6 text-sm">
-              <div className="col-span-11 font-mono font-semibold text-foreground">Estimated monthly total</div>
-              <div className="col-span-1 text-right font-mono text-xl font-semibold text-foreground tabular-nums">{formatUSD(total)}</div>
+            <div className="flex items-baseline justify-between gap-4 border-t-2 border-border py-6 text-sm">
+              <span className="font-mono font-semibold text-foreground">Estimated monthly total</span>
+              <span className="font-mono text-xl font-semibold text-foreground tabular-nums">{formatUSD(total)}</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Savings example ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Savings example</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
@@ -320,7 +344,7 @@ export default function ContextApiPricingPage() {
           </p>
         </div>
 
-        <div className="border border-border p-10 lg:p-12 space-y-10">
+        <div className="border border-border p-6 sm:p-8 lg:p-10 xl:p-12 space-y-10">
 
           {/* Model picker */}
           <div className="flex flex-wrap items-center gap-4">
@@ -404,7 +428,7 @@ export default function ContextApiPricingPage() {
       </section>
 
       {/* ── FAQs ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">FAQ</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
@@ -428,8 +452,8 @@ export default function ContextApiPricingPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
-        <div className="border border-border p-16 lg:p-20 flex flex-col items-center gap-8 text-center">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col items-center gap-8 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             Start saving with <span className="bg-blue-600 text-white px-2 py-1">ContextAPI</span> today.
@@ -437,7 +461,7 @@ export default function ContextApiPricingPage() {
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             No credit card required. Free tier covers your first 1M tokens saved per month.
           </p>
-          <div className="flex gap-3 mt-2">
+          <div className="flex flex-wrap gap-3 mt-2">
             <Button size="sm" asChild><a href="https://console.cosavu.com">Get API key</a></Button>
             <Button size="sm" variant="outline" asChild><a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Talk to sales</a></Button>
           </div>

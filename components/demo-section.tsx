@@ -195,7 +195,7 @@ export function DemoSection() {
   const hasConversation = messages.length > 0
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-12 py-20">
+    <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20">
       {/* Tabs */}
       <div className="flex items-center gap-1 border border-border bg-background p-1 w-fit">
         {(["contextapi", "dataapi"] as DemoKey[]).map((k) => {
@@ -223,9 +223,9 @@ export function DemoSection() {
         className="mt-4 relative overflow-hidden border border-border bg-cover bg-center"
         style={{ backgroundImage: "url(/bg1.png)" }}
       >
-        <div className="relative grid grid-cols-1 gap-6 p-8 md:grid-cols-2 md:p-16 lg:p-20">
+        <div className="relative grid grid-cols-1 gap-4 p-5 sm:gap-6 sm:p-8 md:grid-cols-2 md:p-12 lg:p-16 xl:p-20">
           {/* Left: AI App */}
-          <div className="flex h-[640px] flex-col border border-border bg-background">
+          <div className="flex h-[420px] sm:h-[480px] lg:h-[640px] flex-col border border-border bg-background">
             <div className="flex items-center justify-between border-b border-border px-3 py-2">
               <span className="font-mono text-xs text-foreground">AI App</span>
               {hasConversation ? (
@@ -333,7 +333,7 @@ export function DemoSection() {
           </div>
 
           {/* Right: terminal panel */}
-          <div className="flex h-[640px] flex-col border border-border bg-foreground text-background">
+          <div className="flex h-[420px] sm:h-[480px] lg:h-[640px] flex-col border border-border bg-foreground text-background">
             <div className="flex items-center justify-between border-b border-background/15 px-3 py-2">
               <span className="font-mono text-xs">{panelTitle}</span>
               <span className="font-mono text-[10px] text-background/60">{panelMeta}</span>

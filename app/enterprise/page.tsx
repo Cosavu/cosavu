@@ -64,17 +64,17 @@ export default function EnterprisePage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-40 pb-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-40 pb-20 lg:pb-32">
         <div className="max-w-3xl space-y-12">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Enterprise</p>
-          <h1 className="font-mono text-5xl sm:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
+          <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
             For the teams that<br />
             can&apos;t afford to <span className="bg-blue-600 text-white px-2 py-1">guess</span>.
           </h1>
           <p className="font-mono text-base leading-relaxed text-muted-foreground max-w-md">
             Cosavu Enterprise is the same platform you&apos;ve already tried — wrapped in the controls, support, and contracts your security and procurement teams require to sign.
           </p>
-          <div className="flex gap-3 pt-4">
+          <div className="flex flex-wrap gap-3 pt-4">
             <Button size="sm" asChild><a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Talk to sales</a></Button>
             <Button size="sm" variant="outline" asChild><Link href="#deploy">See deployment options</Link></Button>
           </div>
@@ -82,10 +82,10 @@ export default function EnterprisePage() {
       </section>
 
       {/* ── Value props ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-40">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24 lg:py-40">
         <div className="mb-24 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Why teams switch</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Four reasons we win<br />
             <span className="bg-blue-600 text-white px-2 py-1">enterprise reviews</span>.
           </h2>
@@ -93,7 +93,7 @@ export default function EnterprisePage() {
 
         <div className="space-y-2 lg:space-y-3">
           {valueProps.map((v) => (
-            <div key={v.n} className="border border-border p-10 lg:p-14 hover:bg-foreground/3 transition-colors duration-150">
+            <div key={v.n} className="border border-border p-6 sm:p-8 lg:p-10 xl:p-14 hover:bg-foreground/3 transition-colors duration-150">
               <div className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-8 lg:gap-16">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground/60">{v.n}</p>
@@ -109,12 +109,12 @@ export default function EnterprisePage() {
       </section>
 
       {/* ── Compliance ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-40">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24 lg:py-40">
         <div className="grid grid-cols-1 gap-24 lg:grid-cols-[1fr_1.4fr] items-start">
 
           <div className="space-y-8 lg:sticky lg:top-32">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Compliance</p>
-            <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+            <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
               Certified, audited,<br />
               <span className="bg-blue-600 text-white px-2 py-1">verifiable</span>.
             </h2>
@@ -144,10 +144,10 @@ export default function EnterprisePage() {
       </section>
 
       {/* ── Deployment ── */}
-      <section id="deploy" className="mx-auto w-full max-w-7xl px-12 py-40">
+      <section id="deploy" className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24 lg:py-40">
         <div className="mb-24 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Deployment</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Three ways to run it.<br />
             <span className="bg-blue-600 text-white px-2 py-1">Same API.</span>
           </h2>
@@ -178,10 +178,10 @@ export default function EnterprisePage() {
       </section>
 
       {/* ── What's included ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-40">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24 lg:py-40">
         <div className="mb-24 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">What&apos;s included</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Every Enterprise plan,<br />
             <span className="bg-blue-600 text-white px-2 py-1">no upsells</span>.
           </h2>
@@ -198,8 +198,8 @@ export default function EnterprisePage() {
       </section>
 
       {/* ── Quote ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-40">
-        <div className="border border-border p-16 lg:p-24 max-w-4xl mx-auto space-y-12">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24 lg:py-40">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 max-w-4xl mx-auto space-y-12">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Customer</p>
           <blockquote className="font-mono text-2xl lg:text-3xl text-foreground leading-snug">
             &ldquo;We replaced four separate vendors with Cosavu. The procurement review was the easiest one we&apos;ve ever done — they answered every question in our security questionnaire in under a week.&rdquo;
@@ -212,17 +212,17 @@ export default function EnterprisePage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-40">
-        <div className="border border-border p-16 lg:p-24 flex flex-col items-center gap-10 text-center">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24 lg:py-40">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col items-center gap-10 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Let&apos;s set up<br />
             a <span className="bg-blue-600 text-white px-2 py-1">technical review</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             Bring your security and architecture teams. We&apos;ll walk through deployment, isolation, and integration — and answer every question on the call.
           </p>
-          <div className="flex gap-3 mt-4">
+          <div className="flex flex-wrap gap-3 mt-4">
             <Button size="sm" asChild><a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Talk to sales</a></Button>
             <Button size="sm" variant="outline" asChild><Link href="/products">Explore products</Link></Button>
           </div>

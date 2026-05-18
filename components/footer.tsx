@@ -26,7 +26,6 @@ const sections = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Blog", href: "/blog" },
       { label: "Careers", href: "/careers" },
     ],
   },
@@ -35,7 +34,7 @@ const sections = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-10 px-12 py-16 md:grid-cols-5">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-10 px-6 lg:px-12 py-16 md:grid-cols-5">
         {/* Brand */}
         <div className="col-span-2 flex flex-col gap-3 md:col-span-2">
           <Link href="/" className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">

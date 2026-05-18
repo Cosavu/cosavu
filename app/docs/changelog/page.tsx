@@ -167,7 +167,7 @@ export default function ChangelogDocs() {
       </ul>
 
       <p className="text-sm leading-loose text-muted-foreground">
-        Subscribe to release notes from the <Link href="/blog" className="text-foreground underline underline-offset-4">blog</Link> or follow <Link href="#" className="text-foreground underline underline-offset-4">@cosavu</Link> on X.
+        Follow <Link href="#" className="text-foreground underline underline-offset-4">@cosavu</Link> on X for release notes and announcements.
       </p>
 
       {/* ── Footer nav ── */}

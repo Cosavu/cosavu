@@ -122,13 +122,13 @@ export default function VexaAgentPage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-32 pb-24">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-32 pb-24">
         <div className="max-w-2xl space-y-10">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
             <Link href="/products" className="hover:text-foreground transition-colors">← Products</Link>
             <span className="mx-2 opacity-30">/</span>VexaAgent
           </p>
-          <h1 className="font-mono text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
+          <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Agents that <span className="bg-blue-600 text-white px-2 py-1">don&apos;t hallucinate</span>.<br />
             Powered by your data.
           </h1>
@@ -157,7 +157,7 @@ export default function VexaAgentPage() {
       </section>
 
       {/* ── Stack ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-2 items-center">
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The full stack, orchestrated</p>
@@ -177,7 +177,7 @@ export default function VexaAgentPage() {
       </section>
 
       {/* ── Architecture ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-16 max-w-lg space-y-3">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">How it works</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
@@ -209,7 +209,7 @@ export default function VexaAgentPage() {
       </section>
 
       {/* ── Capabilities ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-16 space-y-3">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Capabilities</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">What VexaAgent does</h2>
@@ -228,7 +228,7 @@ export default function VexaAgentPage() {
       </section>
 
       {/* ── Use cases ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-2 items-start">
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Use cases</p>
@@ -261,7 +261,7 @@ export default function VexaAgentPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="border border-border p-16 flex flex-col items-center gap-6 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Early access</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
@@ -270,7 +270,7 @@ export default function VexaAgentPage() {
           <p className="font-mono text-sm text-muted-foreground max-w-sm">
             Join the early access list. We&apos;re onboarding teams shipping agents to production.
           </p>
-          <div className="flex gap-3 mt-2">
+          <div className="flex flex-wrap gap-3 mt-2">
             <Button size="sm" asChild><Link href="/contact">Request access</Link></Button>
             <Button size="sm" variant="outline" asChild><Link href="/products">Compare products</Link></Button>
           </div>

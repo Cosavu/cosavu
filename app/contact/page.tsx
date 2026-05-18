@@ -36,10 +36,10 @@ export default function ContactPage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-32 pb-16">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-32 pb-16">
         <div className="max-w-2xl space-y-8">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Contact</p>
-          <h1 className="font-mono text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
+          <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Let&apos;s talk about <span className="bg-blue-600 text-white px-2 py-1">your stack</span>.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-md">
@@ -49,7 +49,7 @@ export default function ContactPage() {
       </section>
 
       {/* ── Form + sidebar ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pb-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-20 lg:pb-32">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.6fr_1fr] items-start">
 
           {/* ── Form ── */}
@@ -61,7 +61,7 @@ export default function ContactPage() {
                 <p className="font-mono text-sm text-muted-foreground max-w-sm">
                   We&apos;ll get back to you within one business day. Until then — feel free to explore the docs.
                 </p>
-                <div className="flex gap-3 mt-4">
+                <div className="flex flex-wrap gap-3 mt-4">
                   <Button size="sm" variant="outline" asChild><Link href="/products">Browse products</Link></Button>
                   <Button size="sm" variant="ghost" onClick={() => { setSubmitted(false); setName(""); setEmail(""); setCompany(""); setMessage("") }}>
                     Send another

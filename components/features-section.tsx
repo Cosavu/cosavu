@@ -17,7 +17,7 @@ type Feature = {
 
 const features: Feature[] = [
   {
-    title: "Token optimisation",
+    title: "Token compression",
     subtitle: "STAN-1-Mini RL compression engine",
     product: "ContextAPI",
     ts: `import { Cosavu } from "@cosavu/sdk"
@@ -345,7 +345,7 @@ export function FeaturesSection() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-12 py-24">
+    <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
       <div className="mb-12 space-y-3">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Features</p>
         <h2 className="font-mono text-3xl font-normal text-foreground">

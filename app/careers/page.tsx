@@ -118,10 +118,10 @@ export default function CareersPage() {
     <div className="w-full bg-background">
 
       {/* ── Hero ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 pt-40 pb-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-40 pb-20 lg:pb-32">
         <div className="max-w-3xl space-y-12">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Careers</p>
-          <h1 className="font-mono text-5xl sm:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
+          <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
             Build the<br />
             <span className="bg-blue-600 text-white px-2 py-1">infrastructure</span><br />
             every AI app needs.
@@ -129,7 +129,7 @@ export default function CareersPage() {
           <p className="font-mono text-base leading-loose text-muted-foreground max-w-md">
             We&apos;re a small team building the context layer for every LLM. If you want to work on hard problems with people who care about shipping — we&apos;d like to hear from you.
           </p>
-          <div className="flex gap-3 pt-4">
+          <div className="flex flex-wrap gap-3 pt-4">
             <Button size="sm" asChild><Link href="#open-roles">See open roles</Link></Button>
             <Button size="sm" variant="outline" asChild><Link href="/about">Meet the team</Link></Button>
           </div>
@@ -137,11 +137,11 @@ export default function CareersPage() {
       </section>
 
       {/* ── Why work here ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-[1fr_1.6fr] items-start">
           <div className="space-y-5 lg:sticky lg:top-32">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Why Cosavu</p>
-            <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+            <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
               The kind of place<br />
               we wanted to <span className="bg-blue-600 text-white px-2 py-1">work at</span>.
             </h2>
@@ -166,10 +166,10 @@ export default function CareersPage() {
       </section>
 
       {/* ── Open roles ── */}
-      <section id="open-roles" className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section id="open-roles" className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-16 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Open roles</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Currently hiring<br />
             <span className="bg-blue-600 text-white px-2 py-1">{roles.length} roles</span>.
           </h2>
@@ -213,10 +213,10 @@ export default function CareersPage() {
       </section>
 
       {/* ── Process ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-16 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Process</p>
-          <h2 className="font-mono text-4xl font-normal text-foreground leading-[1.15]">
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             How we<br /><span className="bg-blue-600 text-white px-2 py-1">interview</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
@@ -236,8 +236,8 @@ export default function CareersPage() {
       </section>
 
       {/* ── Don't see your role ── */}
-      <section className="mx-auto w-full max-w-7xl px-12 py-32">
-        <div className="border border-border p-16 lg:p-20 flex flex-col items-center gap-8 text-center">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col items-center gap-8 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">No matching role?</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             We&apos;re always looking for<br />
@@ -246,7 +246,7 @@ export default function CareersPage() {
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             If you don&apos;t see your role listed but think you&apos;d be a great fit — write to us anyway. We hire ahead of need when the right person turns up.
           </p>
-          <div className="flex gap-3 mt-2">
+          <div className="flex flex-wrap gap-3 mt-2">
             <Button size="sm" asChild><Link href="/contact">Send a note</Link></Button>
             <Button size="sm" variant="outline" asChild><Link href="/about">Learn about us</Link></Button>
           </div>
