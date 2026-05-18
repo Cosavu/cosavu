@@ -8,8 +8,8 @@ export default function Page() {
   const marqueeItems = [
     "Not a Wrapper",
     "Not built using any open source",
-    "Engineered from First Principles",
-    "Context Native Mathematical Framework",
+    "Built on Context Mathematical Framework",
+    
   ]
 
   const marqueeRepeat = Array.from({ length: 3 }, () => marqueeItems).flat()
