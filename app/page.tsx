@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Zap, TrendingDown, Target, BarChart3 } from "lucide-react"
+import { Zap, TrendingDown, TrendingUp, Target, BarChart3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DemoSection } from "@/components/demo-section"
 import { FeaturesSection } from "@/components/features-section"
@@ -23,6 +23,22 @@ export default function Page() {
           Give your LLM <br /> <span className="bg-blue-600 text-white px-2 py-1">Context Intelligence</span> <br /> not just tokens.
         </h1>
 
+        {/* 3 pillars */}
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
+          <div className="flex items-center gap-2.5">
+            <span className="material-symbols-outlined text-foreground text-[18px] leading-none">arrow_downward</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-foreground">Reduce latency</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="material-symbols-outlined text-foreground text-[18px] leading-none">psychiatry</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-foreground">Reduce compute cost</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="material-symbols-outlined text-foreground text-[18px] leading-none">psychology</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-foreground">Deliver deep context</span>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm" asChild>
             <Link href="/products">Explore products</Link>
@@ -32,8 +48,9 @@ export default function Page() {
           </Button>
         </div>
 
-        <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-md">
-          Cosavu sits between your application and any LLM. It slashes latency, collapses compute cost, and delivers deep context — at any scale.
+        <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-lg">
+          Cosavu is the context intelligence layer that sits between your application and any LLM. 
+          Engineered with Security, Scale, and Compliance.
         </p>
       </section>
 
@@ -131,10 +148,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Demo section — moved above stats */}
-      <DemoSection />
-
-      {/* Stats */}
+      {/* Stats — above the demo */}
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-12">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -168,7 +182,7 @@ export default function Page() {
                 <Icon className="size-5" strokeWidth={1.5} />
               </div>
               <div className="space-y-2">
-                <div className="font-mono text-3xl font-normal tracking-tight text-foreground">
+                <div className="font-mono text-5xl sm:text-3xl font-normal tracking-tight text-foreground">
                   {value}
                 </div>
                 <div className="font-mono text-sm font-semibold text-foreground">{label}</div>
@@ -180,6 +194,9 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      {/* Demo section */}
+      <DemoSection />
 
       {/* ── Enterprise ── */}
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-24">
@@ -246,6 +263,8 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      {/* (Security showcase removed — moved to a one-line mention in the hero paragraph.) */}
 
       <FeaturesSection />
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, JetBrains_Mono, IBM_Plex_Sans } from "next/font/google"
+import { Geist, Geist_Mono, JetBrains_Mono, IBM_Plex_Sans, Instrument_Serif } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 const ibmPlexSansHeading = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-heading" })
 const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font-serif", weight: "400" })
 
 const SITE_URL = "https://cosavu.com"
 const SITE_NAME = "Cosavu"
@@ -90,8 +91,16 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontSans.variable, "font-mono", jetbrainsMono.variable, ibmPlexSansHeading.variable)}
+      className={cn("antialiased", fontSans.variable, "font-mono", jetbrainsMono.variable, ibmPlexSansHeading.variable, instrumentSerif.variable)}
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_downward,psychiatry,psychology"
+        />
+      </head>
       <body>
         <ThemeProvider>
           <Navbar />

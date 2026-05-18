@@ -362,6 +362,7 @@ export function FeaturesSection() {
             <button
               key={f.title}
               onClick={() => setActive(i)}
+              suppressHydrationWarning
               className={`relative w-full text-left flex items-start gap-4 px-5 py-5 transition-colors duration-150 ${
                 active === i
                   ? "bg-background"
@@ -404,6 +405,7 @@ export function FeaturesSection() {
               <button
                 key={l}
                 onClick={() => setLang(l)}
+                suppressHydrationWarning
                 className={`px-4 py-2.5 font-mono text-xs transition-colors ${
                   lang === l
                     ? "text-foreground border-b-2 border-foreground -mb-px bg-background"
@@ -415,6 +417,7 @@ export function FeaturesSection() {
             ))}
             <button
               onClick={copy}
+              suppressHydrationWarning
               className="ml-auto px-4 py-2.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground hover:text-foreground transition-colors"
             >
               {copied ? "Copied!" : "Copy"}
