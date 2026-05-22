@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { Zap, TrendingDown, TrendingUp, Target, BarChart3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DemoSection } from "@/components/demo-section"
@@ -20,7 +20,7 @@ export default function Page() {
       {/* Hero */}
       <section className="mx-auto flex w-full max-w-7xl flex-col justify-center gap-8 px-6 lg:px-12 py-24 lg:min-h-[calc(100svh-3.5rem)]">
         <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight tracking-tight text-foreground">
-          Give your LLM <br /> <span className="bg-blue-600 text-white px-2 py-1">Context Intelligence</span> <br /> not just tokens.
+          Give your LLM <br /> <span className="bg-[#3EFFFC] text-black px-2 py-1">Context Intelligence</span> <br /> not just tokens.
         </h1>
 
         {/* 3 pillars */}
@@ -204,7 +204,7 @@ export default function Page() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Enterprise</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
-              Built for <span className="bg-blue-600 text-white px-2 py-1">production scale</span>.<br />
+              Built for <span className="bg-[#3EFFFC] text-black px-2 py-1">production scale</span>.<br />
               Trusted on day one.
             </h2>
             <p className="font-mono text-sm text-muted-foreground leading-relaxed max-w-sm">
@@ -239,7 +239,7 @@ export default function Page() {
         <div className="mb-12 max-w-lg space-y-3">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Performance</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            Numbers that <span className="bg-blue-600 text-white px-2 py-1">actually matter</span>.
+            Numbers that <span className="bg-[#3EFFFC] text-black px-2 py-1">actually matter</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-relaxed">
             Measured under real production load — not synthetic benchmarks. Every metric reported at p99.
@@ -256,7 +256,7 @@ export default function Page() {
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-3">{m.label}</p>
               <p className="font-mono text-3xl text-foreground tabular-nums">{m.value}</p>
               <div className="mt-4 h-[3px] bg-foreground/8 overflow-hidden">
-                <div className="h-full bg-blue-600 transition-all duration-700" style={{ width: `${m.fill}%` }} />
+                <div className="h-full bg-[#3EFFFC] transition-all duration-700" style={{ width: `${m.fill}%` }} />
               </div>
               <p className="font-mono text-[11px] text-muted-foreground mt-4 leading-relaxed">{m.detail}</p>
             </div>
@@ -280,7 +280,7 @@ export default function Page() {
             <h2 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal text-foreground leading-[1.1]">
               Stop paying for<br />
               tokens you don&apos;t need.<br />
-              <span className="bg-blue-600 text-white px-2 py-1">Start with Cosavu</span>.
+              <span className="bg-[#3EFFFC] text-black px-2 py-1">Start with Cosavu</span>.
             </h2>
 
             <p className="font-mono text-sm text-muted-foreground leading-relaxed max-w-md">

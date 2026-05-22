@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { CodeBlock, CodeTabs } from "@/components/docs-code"
 
 export default function InstallationDocs() {
@@ -159,8 +159,8 @@ asyncio.run(main())`}
         ]}
       />
 
-      <div className="border-l-2 border-blue-600 bg-blue-600/5 px-5 py-4 my-12">
-        <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-2">Self-hosted deployments</p>
+      <div className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/10 px-5 py-4 my-12">
+        <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-2">Self-hosted deployments</p>
         <p className="text-xs text-foreground leading-relaxed">
           If you&apos;re running Cosavu in your own VPC or on-prem, set <code className="px-1.5 py-0.5 bg-foreground/5 border border-border text-foreground text-[11px]">baseUrl</code> to your private endpoint. The SDK is identical otherwise.
         </p>

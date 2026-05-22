@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Image from "next/image";
@@ -34,7 +34,7 @@ export default function DevelopersPage() {
             <section className="pt-40 pb-20 px-4">
                 <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
                     <div>
-                        <Badge variant="outline" className="mb-6 bg-blue-50 border-blue-200 text-blue-700 px-3 py-1 rounded-full text-sm">
+                        <Badge variant="outline" className="mb-6 bg-[#3EFFFC]/10 border-[#3EFFFC]/30 text-[#3EFFFC] px-3 py-1 rounded-full text-sm">
                             For Engineers
                         </Badge>
                         <h1 className="text-4xl md:text-7xl font-medium tracking-tight mb-6 leading-[1.1]">
@@ -51,7 +51,7 @@ export default function DevelopersPage() {
                                 { icon: Shield, name: "Secure Context" }
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-3">
-                                    <item.icon className="w-5 h-5 text-blue-600" />
+                                    <item.icon className="w-5 h-5 text-[#3EFFFC]" />
                                     <span className="text-sm font-medium">{item.name}</span>
                                 </div>
                             ))}

@@ -33,7 +33,7 @@ export default async function BlogPostPage({
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
             <Link href="/blog" className="hover:text-foreground transition-colors">← Blog</Link>
             <span className="mx-2 opacity-30">/</span>
-            <span className="text-blue-600">{post.category}</span>
+            <span className="text-[#3EFFFC]">{post.category}</span>
           </p>
 
           <h1 className="font-mono text-4xl sm:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
@@ -109,7 +109,7 @@ export default async function BlogPostPage({
               <em className="text-foreground italic">{children}</em>
             ),
             a: ({ href, children }) => (
-              <a href={href ?? "#"} className="text-foreground underline underline-offset-4 hover:text-blue-600 transition-colors">
+              <a href={href ?? "#"} className="text-foreground underline underline-offset-4 hover:text-[#3EFFFC] transition-colors">
                 {children}
               </a>
             ),
@@ -131,7 +131,7 @@ export default async function BlogPostPage({
               </pre>
             ),
             blockquote: ({ children }) => (
-              <blockquote className="border-l-2 border-blue-600 bg-blue-600/5 px-6 py-4 my-6 font-mono text-sm leading-loose text-foreground">
+              <blockquote className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/10 px-6 py-4 my-6 font-mono text-sm leading-loose text-foreground">
                 {children}
               </blockquote>
             ),
@@ -169,7 +169,7 @@ export default async function BlogPostPage({
                 href={`/blog/${p.slug}`}
                 className="group flex flex-col border border-border bg-background p-8 hover:bg-foreground/3 transition-colors duration-150"
               >
-                <span className="font-mono text-[9px] uppercase tracking-widest text-blue-600 mb-3">{p.category}</span>
+                <span className="font-mono text-[9px] uppercase tracking-widest text-[#3EFFFC] mb-3">{p.category}</span>
                 <h3 className="font-mono text-base font-normal text-foreground leading-snug mb-4">{p.title}</h3>
                 <p className="font-mono text-[12px] text-muted-foreground leading-relaxed mb-6 line-clamp-3">{p.excerpt}</p>
                 <div className="mt-auto flex items-center justify-between font-mono text-[11px] text-muted-foreground">

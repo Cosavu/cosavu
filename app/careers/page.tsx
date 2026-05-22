@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 const benefits = [
@@ -123,7 +123,7 @@ export default function CareersPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Careers</p>
           <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
             Build the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">infrastructure</span><br />
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">infrastructure</span><br />
             every AI app needs.
           </h1>
           <p className="font-mono text-base leading-loose text-muted-foreground max-w-md">
@@ -143,7 +143,7 @@ export default function CareersPage() {
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Why Cosavu</p>
             <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
               The kind of place<br />
-              we wanted to <span className="bg-blue-600 text-white px-2 py-1">work at</span>.
+              we wanted to <span className="bg-[#3EFFFC] text-black px-2 py-1">work at</span>.
             </h2>
             <p className="font-mono text-sm leading-loose text-muted-foreground max-w-sm">
               Small team. Big problems. No politics. Strong engineering culture that values judgment over process.
@@ -171,7 +171,7 @@ export default function CareersPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Open roles</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Currently hiring<br />
-            <span className="bg-blue-600 text-white px-2 py-1">{roles.length} roles</span>.
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">{roles.length} roles</span>.
           </h2>
         </div>
 
@@ -217,7 +217,7 @@ export default function CareersPage() {
         <div className="mb-16 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Process</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
-            How we<br /><span className="bg-blue-600 text-white px-2 py-1">interview</span>.
+            How we<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">interview</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
             Five steps. Two to three weeks total. No surprise stages. We tell you the whole loop on the first call.
@@ -227,7 +227,7 @@ export default function CareersPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {process.map((p) => (
             <div key={p.n} className="border border-border p-6 hover:bg-foreground/3 transition-colors duration-150">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600 mb-4">{p.n}</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-4">{p.n}</p>
               <p className="font-mono text-sm font-semibold text-foreground">{p.label}</p>
               <p className="font-mono text-[11px] text-muted-foreground mt-3 leading-relaxed">{p.desc}</p>
             </div>
@@ -241,7 +241,7 @@ export default function CareersPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">No matching role?</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             We&apos;re always looking for<br />
-            <span className="bg-blue-600 text-white px-2 py-1">exceptional people</span>.
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">exceptional people</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             If you don&apos;t see your role listed but think you&apos;d be a great fit — write to us anyway. We hire ahead of need when the right person turns up.

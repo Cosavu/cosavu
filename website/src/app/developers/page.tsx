@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -133,7 +133,7 @@ export default function DevelopersPage() {
                                 </div>
                                 <div className="text-black">
                                     <span className="text-neutral-400">{'{'}</span>
-                                    <span className="text-green-600"> "prompt"</span>: <span className="text-blue-600">"Your messy idea..."</span>
+                                    <span className="text-green-600"> "prompt"</span>: <span className="text-[#3EFFFC]">"Your messy idea..."</span>
                                     <span className="text-neutral-400">, ... {'}'}</span>
                                 </div>
                             </div>

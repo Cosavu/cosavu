@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -69,7 +69,7 @@ export function DocsSidebar() {
                       href={link.href}
                       className={`block py-1.5 pl-4 -ml-px border-l transition-colors ${
                         isActive
-                          ? "border-blue-600 text-foreground font-medium"
+                          ? "border-[#3EFFFC] text-foreground font-medium"
                           : "border-transparent text-muted-foreground hover:text-foreground hover:border-foreground/30"
                       }`}
                     >

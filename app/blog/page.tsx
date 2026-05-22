@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -23,7 +23,7 @@ export default function BlogPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Blog</p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Notes from the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context layer</span>.
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">context layer</span>.
           </h1>
           <p className="font-mono text-sm leading-loose text-muted-foreground max-w-md">
             Engineering posts, research notes, and customer stories. Published when there&apos;s something worth saying — never on a content calendar.
@@ -59,7 +59,7 @@ export default function BlogPage() {
             </div>
             <div className="p-6 sm:p-8 lg:p-12 xl:p-16 flex flex-col gap-8">
               <div className="flex items-center gap-4">
-                <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600">{featured.category}</span>
+                <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/30 text-[#3EFFFC]">{featured.category}</span>
                 <span className="font-mono text-[11px] text-muted-foreground">Featured</span>
               </div>
               <h2 className="font-mono text-2xl lg:text-3xl font-normal text-foreground leading-snug group-hover:text-foreground">
@@ -92,7 +92,7 @@ export default function BlogPage() {
                 <span className="font-mono text-[10px] text-muted-foreground/40">[ cover ]</span>
               </div>
 
-              <span className="font-mono text-[9px] uppercase tracking-widest text-blue-600 mb-3">{p.category}</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-[#3EFFFC] mb-3">{p.category}</span>
 
               <h3 className="font-mono text-base font-normal text-foreground leading-snug group-hover:text-foreground mb-4">
                 {p.title}
@@ -115,7 +115,7 @@ export default function BlogPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Newsletter</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-              Get new posts<br /><span className="bg-blue-600 text-white px-2 py-1">in your inbox</span>.
+              Get new posts<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">in your inbox</span>.
             </h2>
             <p className="font-mono text-sm text-muted-foreground leading-loose max-w-md">
               One email per month. Engineering deep-dives, new product announcements, the occasional research note. Never marketing.

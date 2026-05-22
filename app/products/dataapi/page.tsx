@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
@@ -85,14 +85,14 @@ function RetrievalScanAnim() {
     <div className="border border-border bg-background p-6 font-mono text-xs leading-relaxed">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-[10px] uppercase tracking-widest text-muted-foreground">retrieval engine</span>
-        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-blue-500" : "bg-emerald-400 animate-pulse"}`} />
+        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-[#3EFFFC]/100" : "bg-emerald-400 animate-pulse"}`} />
       </div>
       {lines.map((l, i) => (
         <div key={i} className={`whitespace-pre h-[1.4em] ${
           l.trimStart().startsWith(">") ? "text-foreground font-semibold" :
-          l.includes("✓") && l.includes("chunk") ? "text-blue-600" :
+          l.includes("✓") && l.includes("chunk") ? "text-[#3EFFFC]" :
           l.includes("✗") ? "text-red-400/60" :
-          l.includes("✓") && !l.includes("chunk") ? "text-blue-600" :
+          l.includes("✓") && !l.includes("chunk") ? "text-[#3EFFFC]" :
           "text-muted-foreground"
         }`}>{l || " "}</div>
       ))}
@@ -173,7 +173,7 @@ function LiveDemo() {
       <div className="mb-8 space-y-2">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Live demo</p>
         <h2 className="font-mono text-2xl font-normal text-foreground">
-          Ask the knowledge base. Get <span className="bg-blue-600 text-white px-2 py-1">distilled context</span>, not fragments.
+          Ask the knowledge base. Get <span className="bg-[#3EFFFC] text-black px-2 py-1">distilled context</span>, not fragments.
         </h2>
       </div>
 
@@ -339,16 +339,16 @@ function RetrievalTiers() {
         {tiers.map((t, i) => (
           <button key={t.id} onClick={() => setActive(i)}
             className={`group w-full text-left flex items-center gap-5 px-5 py-5 border-l-2 transition-all duration-200 ${
-              active === i ? "border-blue-600 bg-blue-600/5" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
+              active === i ? "border-[#3EFFFC] bg-[#3EFFFC]/10" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
             }`}>
-            <span className={`font-mono text-xs font-semibold w-14 shrink-0 transition-colors ${active === i ? "text-blue-600" : "text-muted-foreground/60 group-hover:text-foreground"}`}>{t.id}</span>
+            <span className={`font-mono text-xs font-semibold w-14 shrink-0 transition-colors ${active === i ? "text-[#3EFFFC]" : "text-muted-foreground/60 group-hover:text-foreground"}`}>{t.id}</span>
             <span className={`font-mono text-sm transition-colors ${active === i ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>{t.tagline}</span>
           </button>
         ))}
       </div>
       <div className="lg:pt-1 space-y-5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600 mb-3">{tiers[active].id} — {tiers[active].tagline}</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-3">{tiers[active].id} — {tiers[active].tagline}</p>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground">{tiers[active].desc}</p>
         </div>
         <ul className="space-y-2">
@@ -396,7 +396,7 @@ export default function DataAPIPage() {
           </p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Your model gets<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context</span>,<br />
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">context</span>,<br />
             not fragments.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-sm">
@@ -428,7 +428,7 @@ export default function DataAPIPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The problem with RAG</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
-              RAG returns chunks.<br />DataAPI returns <span className="bg-blue-600 text-white px-2 py-1">context</span>.
+              RAG returns chunks.<br />DataAPI returns <span className="bg-[#3EFFFC] text-black px-2 py-1">context</span>.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               Traditional RAG hands your model a bag of raw text fragments — similar-looking but unrelated, often redundant — and hopes it figures out the rest.
@@ -449,13 +449,13 @@ export default function DataAPIPage() {
             </div>
             <div className="space-y-2">
               <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-3">DataAPI CAR-1.5</p>
-              <div className="text-[11px] px-3 py-2 border border-blue-200 bg-blue-600/5 text-foreground">
+              <div className="text-[11px] px-3 py-2 border border-[#3EFFFC]/30 bg-[#3EFFFC]/10 text-foreground">
                 Distilled context — coherent, deduplicated, targeted.
               </div>
-              <div className="text-[11px] px-3 py-2 border border-blue-200 bg-blue-600/5 text-foreground">
+              <div className="text-[11px] px-3 py-2 border border-[#3EFFFC]/30 bg-[#3EFFFC]/10 text-foreground">
                 Direct answer synthesised from evidence.
               </div>
-              <p className="text-[10px] text-blue-600 mt-1">model receives signal</p>
+              <p className="text-[10px] text-[#3EFFFC] mt-1">model receives signal</p>
             </div>
           </div>
         </div>
@@ -466,7 +466,7 @@ export default function DataAPIPage() {
         <div className="mb-16 space-y-4 max-w-lg">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Retrieval systems</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            Three tiers.<br /><span className="bg-blue-600 text-white px-2 py-1">One endpoint.</span>
+            Three tiers.<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">One endpoint.</span>
           </h2>
           <p className="font-mono text-xs text-muted-foreground leading-relaxed">
             Pass <code className="text-foreground font-semibold">system: &quot;car-0&quot; | &quot;car-1&quot; | &quot;car-1.5&quot;</code> per query. Upgrade a single call without changing your integration.
@@ -484,7 +484,7 @@ export default function DataAPIPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Inside CAR-1</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-snug">
-              The Engram filter —<br /><span className="bg-blue-600 text-white px-2 py-1">seven signals</span>, one score.
+              The Engram filter —<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">seven signals</span>, one score.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               Every candidate chunk is scored across semantic similarity, lexical recall, IDF weighting, bigram overlap, exact match, and rank prior. Diversity-aware gating then removes near-duplicate passages before they consume your context budget.
@@ -528,7 +528,7 @@ export default function DataAPIPage() {
         <div className="border border-border p-16 flex flex-col items-center gap-6 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            Start retrieving with <span className="bg-blue-600 text-white px-2 py-1">DataAPI</span>.
+            Start retrieving with <span className="bg-[#3EFFFC] text-black px-2 py-1">DataAPI</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm">
             Get a tenant key and connect your knowledge base in minutes. No infrastructure to manage.

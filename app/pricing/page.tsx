@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 const options = [
@@ -44,7 +44,7 @@ export default function PricingChooserPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Pricing</p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Pay for what you use.<br />
-            Nothing <span className="bg-blue-600 text-white px-2 py-1">you don&apos;t</span>.
+            Nothing <span className="bg-[#3EFFFC] text-black px-2 py-1">you don&apos;t</span>.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-md">
             Cosavu ships three products with three pricing models. Pick the one that matches what you&apos;re building — combine them later without changing your contract.
@@ -99,7 +99,7 @@ export default function PricingChooserPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Enterprise</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-              Need a <span className="bg-blue-600 text-white px-2 py-1">custom contract</span>?
+              Need a <span className="bg-[#3EFFFC] text-black px-2 py-1">custom contract</span>?
             </h2>
             <p className="font-mono text-sm text-muted-foreground leading-loose max-w-md">
               Annual contracts, capacity-based pricing, self-hosted deployment, and dedicated support. Built for procurement and finance teams who don&apos;t love per-token bills.

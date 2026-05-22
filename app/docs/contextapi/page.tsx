@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { CodeBlock, CodeTabs } from "@/components/docs-code"
 
 export default function ContextAPIDocs() {
@@ -27,7 +27,7 @@ export default function ContextAPIDocs() {
         Optimize
       </h2>
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600">POST</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/30 text-[#3EFFFC]">POST</span>
         <code className="text-sm text-foreground">/v1/context/optimize</code>
       </div>
       <p className="text-sm leading-loose text-muted-foreground mb-8">
@@ -126,7 +126,7 @@ print(result.tokens_saved)`,
         Parse
       </h2>
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600">POST</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/30 text-[#3EFFFC]">POST</span>
         <code className="text-sm text-foreground">/v1/context/parse</code>
       </div>
       <p className="text-sm leading-loose text-muted-foreground mb-8">
@@ -188,8 +188,8 @@ for block in ir.blocks:
       </div>
 
       {/* ── Errors callout ── */}
-      <div className="border-l-2 border-blue-600 bg-blue-600/5 px-5 py-4 my-12">
-        <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-2">See also</p>
+      <div className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/10 px-5 py-4 my-12">
+        <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-2">See also</p>
         <p className="text-xs text-foreground leading-relaxed">
           For error response shapes, status codes, and retry logic, see <Link href="/docs/errors" className="text-foreground underline underline-offset-4">Errors</Link>.
         </p>

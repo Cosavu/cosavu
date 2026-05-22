@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 
@@ -350,7 +350,7 @@ export function FeaturesSection() {
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Features</p>
         <h2 className="font-mono text-3xl font-normal text-foreground">
           Everything you need to build<br />
-          <span className="bg-blue-600 text-white px-2 py-1">context-intelligent</span> LLM apps.
+          <span className="bg-[#3EFFFC] text-black px-2 py-1">context-intelligent</span> LLM apps.
         </h2>
       </div>
 
@@ -381,7 +381,7 @@ export function FeaturesSection() {
                 <p className="font-mono text-xs text-muted-foreground mt-1 leading-snug">{f.subtitle}</p>
                 <span className={`inline-block mt-2 font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border ${
                   f.product === "ContextAPI"
-                    ? "border-blue-200 text-blue-600"
+                    ? "border-[#3EFFFC]/30 text-[#3EFFFC]"
                     : "border-border text-muted-foreground"
                 }`}>
                   {f.product}

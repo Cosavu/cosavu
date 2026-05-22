@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 const products = [
@@ -48,7 +48,7 @@ export default function ProductsPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Products</p>
           <h1 className="font-mono text-4xl font-normal leading-tight tracking-tight text-foreground sm:text-5xl">
             Two products.<br />
-            <span className="bg-blue-600 text-white px-2 py-1">One intelligence</span> layer.
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">One intelligence</span> layer.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground">
             Cosavu ships two composable APIs. Use one or both — they&apos;re designed to work together as the context layer in front of any LLM deployment.
@@ -111,7 +111,7 @@ export default function ProductsPage() {
           <div className="space-y-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Better together</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
-              ContextAPI + DataAPI —<br /><span className="bg-blue-600 text-white px-2 py-1">full stack</span> context intelligence.
+              ContextAPI + DataAPI —<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">full stack</span> context intelligence.
             </h2>
           </div>
           <div className="space-y-4 font-mono text-sm leading-relaxed text-muted-foreground">

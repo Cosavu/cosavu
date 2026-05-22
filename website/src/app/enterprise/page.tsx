@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -35,7 +35,7 @@ export default function EnterprisePage() {
             title: "Cost Control",
             description: "Cut your LLM spend by 60-80% by stripping token noise before it hits your production models.",
             icon: BarChart3,
-            color: "text-blue-500"
+            color: "text-[#3EFFFC]"
         },
         {
             title: "Enterprise Governance",

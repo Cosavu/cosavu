@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
@@ -85,13 +85,13 @@ function TokenCompressionAnim() {
     <div className="border border-border bg-background p-6 font-mono text-xs leading-relaxed">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-[10px] uppercase tracking-widest text-muted-foreground">token engine</span>
-        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-blue-500" : "bg-emerald-400 animate-pulse"}`} />
+        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-[#3EFFFC]/100" : "bg-emerald-400 animate-pulse"}`} />
       </div>
       {lines.map((l, i) => (
         <div key={i} className={`whitespace-pre h-[1.4em] ${
           l.trimStart().startsWith(">") ? "text-foreground font-semibold" :
           l.includes("──") && l.includes("'") ? "text-red-400/70" :
-          l.includes("✓") ? "text-blue-600" :
+          l.includes("✓") ? "text-[#3EFFFC]" :
           "text-muted-foreground"
         }`}>{l || " "}</div>
       ))}
@@ -166,7 +166,7 @@ function LiveDemo() {
       <div className="mb-8 space-y-2">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Live demo</p>
         <h2 className="font-mono text-2xl font-normal text-foreground">
-          Paste a bloated prompt. Get it back <span className="bg-blue-600 text-white px-2 py-1">optimised</span>.
+          Paste a bloated prompt. Get it back <span className="bg-[#3EFFFC] text-black px-2 py-1">optimised</span>.
         </h2>
       </div>
 
@@ -310,9 +310,9 @@ function PipelineSteps() {
         {steps.map((s, i) => (
           <button key={s.label} onClick={() => setActive(i)}
             className={`group w-full text-left flex items-center gap-5 px-5 py-4 border-l-2 transition-all duration-200 ${
-              active === i ? "border-blue-600 bg-blue-600/5" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
+              active === i ? "border-[#3EFFFC] bg-[#3EFFFC]/10" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
             }`}>
-            <span className={`font-mono text-[10px] tabular-nums w-5 shrink-0 transition-colors ${active === i ? "text-blue-600" : "text-muted-foreground/50"}`}>
+            <span className={`font-mono text-[10px] tabular-nums w-5 shrink-0 transition-colors ${active === i ? "text-[#3EFFFC]" : "text-muted-foreground/50"}`}>
               {s.id}
             </span>
             <span className={`font-mono text-sm font-medium transition-colors ${active === i ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>
@@ -322,7 +322,7 @@ function PipelineSteps() {
         ))}
       </div>
       <div className="lg:pt-2">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600 mb-3">{steps[active].id} — {steps[active].label}</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-3">{steps[active].id} — {steps[active].label}</p>
         <p className="font-mono text-sm leading-relaxed text-muted-foreground">{steps[active].desc}</p>
       </div>
     </div>
@@ -353,7 +353,7 @@ export default function ContextAPIPage() {
           </div>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Every token is a cost.<br />
-            <span className="bg-blue-600 text-white px-2 py-1">Cut the ones</span><br />
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">Cut the ones</span><br />
             that don&apos;t matter.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-sm">
@@ -385,7 +385,7 @@ export default function ContextAPIPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The problem</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
-              Token bloat is<br /><span className="bg-blue-600 text-white px-2 py-1">invisible overhead</span><br />on every call.
+              Token bloat is<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">invisible overhead</span><br />on every call.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               Most prompts sent to production LLMs contain 30–60% unnecessary content — filler phrases, redundant context, passive voice. You pay for every token whether it helps the model or not.
@@ -400,7 +400,7 @@ export default function ContextAPIPage() {
         <div className="mb-16 space-y-4 max-w-lg">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">How it works</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            One round trip.<br /><span className="bg-blue-600 text-white px-2 py-1">Four stages.</span>
+            One round trip.<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">Four stages.</span>
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-relaxed">
             Every prompt passes through the same deterministic pipeline — parse, analyse, optimise, govern — before it reaches your LLM.
@@ -415,7 +415,7 @@ export default function ContextAPIPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The intelligence behind every call</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-snug">
-              STAN-1-Mini —<br /><span className="bg-blue-600 text-white px-2 py-1">trained RL</span>, not heuristics.
+              STAN-1-Mini —<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">trained RL</span>, not heuristics.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               STAN-1-Mini is a production-trained reinforcement learning policy. It reads every incoming prompt, extracts structural signals, and decides how aggressively to compress — in under 5 ms on CPU.
@@ -466,7 +466,7 @@ export default function ContextAPIPage() {
         <div className="border border-border p-16 flex flex-col items-center gap-6 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            Start cutting costs with <span className="bg-blue-600 text-white px-2 py-1">ContextAPI</span>.
+            Start cutting costs with <span className="bg-[#3EFFFC] text-black px-2 py-1">ContextAPI</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm">
             Get an API key and start optimising in minutes. Drop in front of any LLM — no infrastructure to manage.

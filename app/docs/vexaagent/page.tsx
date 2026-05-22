@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { CodeBlock, CodeTabs } from "@/components/docs-code"
 
 export default function VexaAgentDocs() {
@@ -38,7 +38,7 @@ export default function VexaAgentDocs() {
           { n: "04", t: "Verify", d: "Check output, cite sources, retry on failure." },
         ].map((s) => (
           <div key={s.n} className="border border-border p-5">
-            <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-3">{s.n}</p>
+            <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-3">{s.n}</p>
             <p className="text-sm font-semibold text-foreground">{s.t}</p>
             <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">{s.d}</p>
           </div>
@@ -50,7 +50,7 @@ export default function VexaAgentDocs() {
         Run an agent
       </h2>
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600">POST</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/30 text-[#3EFFFC]">POST</span>
         <code className="text-sm text-foreground">/v1/agents/run</code>
       </div>
       <p className="text-sm leading-loose text-muted-foreground mb-6">

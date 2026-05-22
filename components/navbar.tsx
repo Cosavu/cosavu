@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -88,7 +88,7 @@ export function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 font-mono text-sm text-foreground hover:text-blue-600 transition-colors border-b border-border last:border-b-0"
+                className="py-3 font-mono text-sm text-foreground hover:text-[#3EFFFC] transition-colors border-b border-border last:border-b-0"
               >
                 {link.label}
               </Link>

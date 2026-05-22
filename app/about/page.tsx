@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 const principles = [
@@ -34,7 +34,7 @@ export default function AboutPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">About</p>
           <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
             We&apos;re building the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context layer</span><br />
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">context layer</span><br />
             for every LLM.
           </h1>
           <p className="font-mono text-base leading-loose text-muted-foreground max-w-md">
@@ -49,7 +49,7 @@ export default function AboutPage() {
           <div className="space-y-5 lg:sticky lg:top-32">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Our story</p>
             <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
-              Three years before<br />we wrote a <span className="bg-blue-600 text-white px-2 py-1">single line</span>.
+              Three years before<br />we wrote a <span className="bg-[#3EFFFC] text-black px-2 py-1">single line</span>.
             </h2>
           </div>
           <div className="space-y-8 font-mono text-sm leading-loose text-muted-foreground max-w-2xl">
@@ -74,7 +74,7 @@ export default function AboutPage() {
         <div className="mb-20 max-w-xl space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Principles</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
-            How we<br /><span className="bg-blue-600 text-white px-2 py-1">work</span>.
+            How we<br /><span className="bg-[#3EFFFC] text-black px-2 py-1">work</span>.
           </h2>
         </div>
         <div className="space-y-3">
@@ -98,7 +98,7 @@ export default function AboutPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Join us</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             Want to build the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context layer</span> with us?
+            <span className="bg-[#3EFFFC] text-black px-2 py-1">context layer</span> with us?
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             We&apos;re hiring across research, engineering, and go-to-market. Remote-friendly with hubs in San Francisco and Bangalore.
