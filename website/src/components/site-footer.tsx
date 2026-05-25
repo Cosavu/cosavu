@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Linkedin, Twitter, Instagram, Facebook } from "lucide-react";
+import { Linkedin, Twitter } from "lucide-react";
 
 export function SiteFooter({
     ctaTitle = <span className="block">AI that works <br />everywhere <br />you work</span>,
@@ -67,10 +67,8 @@ export function SiteFooter({
                         <div className="space-y-6">
                             <h4 className="font-medium text-sm text-neutral-400 uppercase tracking-widest">Connect</h4>
                             <ul className="space-y-4 text-sm font-medium text-neutral-600">
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Linkedin className="w-4 h-4" /> LinkedIn</Link></li>
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Twitter className="w-4 h-4" /> X / Twitter</Link></li>
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Instagram className="w-4 h-4" /> Instagram</Link></li>
-                                <li><Link href="#" className="flex items-center gap-2 hover:text-black transition-colors"><Facebook className="w-4 h-4" /> Facebook</Link></li>
+                                <li><Link href="https://www.linkedin.com/company/cosavu/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-black transition-colors"><Linkedin className="w-4 h-4" /> LinkedIn</Link></li>
+                                <li><Link href="https://x.com/cosavu_com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-black transition-colors"><Twitter className="w-4 h-4" /> X / Twitter</Link></li>
                             </ul>
                         </div>
                     </div>
