@@ -17,9 +17,8 @@ const sections = [
   {
     title: "Follow",
     links: [
-      { label: "GitHub", href: "#" },
-      { label: "X", href: "#" },
-      { label: "YouTube", href: "#" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/cosavu/" },
+      { label: "X", href: "https://x.com/cosavu_com" },
     ],
   },
   {
