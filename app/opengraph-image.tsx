@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 
 export const runtime = "edge"
-export const alt = "Cosavu — Context Intelligence for LLMs"
+export const alt = "Cosavu — The Context Intelligence Infrastructure Company for LLMs"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -109,7 +109,7 @@ export default async function OpengraphImage() {
               maxWidth: 700,
             }}
           >
-            ContextAPI · DataAPI · VexaAgent — the context layer for any LLM.
+            ContextAPI · DataAPI · VexaAgent — the context intelligence infrastructure for any LLM.
           </div>
           <div
             style={{

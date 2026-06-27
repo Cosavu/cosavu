@@ -14,9 +14,9 @@ const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font
 
 const SITE_URL = "https://cosavu.com"
 const SITE_NAME = "Cosavu"
-const TITLE = "Cosavu — The Context Intelligence Layer for LLMs"
+const TITLE = "Cosavu — The Context Intelligence Infrastructure Company for LLMs"
 const DESCRIPTION =
-  "Cosavu sits between your application and any LLM. Cut compute cost in half, slash latency, and deliver grounded context — at any scale. ContextAPI, DataAPI, and VexaAgent in one platform."
+  "Cosavu is the context intelligence infrastructure company powering production LLM workloads. Cut compute cost in half, slash latency, and deliver grounded context — at any scale. ContextAPI, DataAPI, and VexaAgent in one platform."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

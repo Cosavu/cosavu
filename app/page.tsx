@@ -49,7 +49,7 @@ export default function Page() {
         </div>
 
         <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-lg">
-          Cosavu is the context intelligence layer that sits between your application and any LLM. 
+          Cosavu is the context intelligence infrastructure company powering every LLM in production.
           Engineered with Security and Compliance at Scale.
         </p>
       </section>
@@ -58,7 +58,7 @@ export default function Page() {
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pb-20">
         <div className="border-y border-border py-14">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground text-center mb-10">
-            Trusted by industry leaders
+            Officially selected in
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-20 gap-y-10">
@@ -122,7 +122,7 @@ export default function Page() {
             </div>
             <div className="text-foreground text-xl text-center leading-none">↓</div>
             <div className="border border-foreground p-4 rounded text-center">
-              <div className="font-semibold">█ COSAVU CONTEXT LAYER</div>
+              <div className="font-semibold">█ COSAVU INFRASTRUCTURE</div>
             </div>
             <div className="text-foreground text-xl text-center leading-none">↓</div>
             <div className="border border-foreground p-4 rounded text-center">
@@ -137,7 +137,7 @@ export default function Page() {
             </div>
             <div className="text-foreground text-xl">→</div>
             <div className="border border-foreground p-4 rounded min-w-[150px] text-center">
-              <div className="font-semibold">█ COSAVU CONTEXT LAYER</div>
+              <div className="font-semibold">█ COSAVU INFRASTRUCTURE</div>
             </div>
             <div className="text-foreground text-xl">→</div>
             <div className="border border-foreground p-4 rounded min-w-[150px] text-center">

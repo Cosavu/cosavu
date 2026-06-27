@@ -23,7 +23,7 @@ export default function BlogPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Blog</p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Notes from the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context layer</span>.
+            <span className="bg-blue-600 text-white px-2 py-1">infrastructure</span>.
           </h1>
           <p className="font-mono text-sm leading-loose text-muted-foreground max-w-md">
             Engineering posts, research notes, and customer stories. Published when there&apos;s something worth saying — never on a content calendar.

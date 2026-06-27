@@ -33,12 +33,12 @@ export default function AboutPage() {
         <div className="max-w-3xl space-y-12">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">About</p>
           <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
-            We&apos;re building the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context layer</span><br />
-            for every LLM.
+            We&apos;re the<br />
+            <span className="bg-blue-600 text-white px-2 py-1">infrastructure company</span><br />
+            behind every LLM.
           </h1>
           <p className="font-mono text-base leading-loose text-muted-foreground max-w-md">
-            Cosavu is a small, opinionated team building the infrastructure that sits between your application and any large language model — so the model gets exactly what it needs and nothing more.
+            Cosavu is a small, opinionated team building the context intelligence infrastructure that powers production LLM workloads — so the model gets exactly what it needs and nothing more.
           </p>
         </div>
       </section>
@@ -60,10 +60,10 @@ export default function AboutPage() {
               We tried every off-the-shelf RAG library. Every prompt-compression hack. Every framework promising to make agents reliable. They worked in demos. They fell apart at 10× scale.
             </p>
             <p>
-              So we spent three years building the missing layer. Not a wrapper. Not a framework. The actual infrastructure: a trained RL compression engine, a hybrid retrieval system, a typed prompt compiler, a production agent runtime.
+              So we spent three years building the missing infrastructure. Not a wrapper. Not a framework. An actual infrastructure company: a trained RL compression engine, a hybrid retrieval system, a typed prompt compiler, a production agent runtime.
             </p>
             <p className="text-foreground">
-              That&apos;s Cosavu. Three products. One intelligence layer. Built so you never have to.
+              That&apos;s Cosavu. Three products. One infrastructure company. Built so you never have to.
             </p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function AboutPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Join us</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             Want to build the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">context layer</span> with us?
+            <span className="bg-blue-600 text-white px-2 py-1">infrastructure</span> with us?
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             We&apos;re hiring across research, engineering, and go-to-market. Remote-friendly with hubs in San Francisco and Bangalore.

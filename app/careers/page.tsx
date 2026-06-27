@@ -127,7 +127,7 @@ export default function CareersPage() {
             every AI app needs.
           </h1>
           <p className="font-mono text-base leading-loose text-muted-foreground max-w-md">
-            We&apos;re a small team building the context layer for every LLM. If you want to work on hard problems with people who care about shipping — we&apos;d like to hear from you.
+            We&apos;re a small team building the context intelligence infrastructure that powers every production LLM. If you want to work on hard problems with people who care about shipping — we&apos;d like to hear from you.
           </p>
           <div className="flex flex-wrap gap-3 pt-4">
             <Button size="sm" asChild><Link href="#open-roles">See open roles</Link></Button>

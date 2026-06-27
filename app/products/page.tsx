@@ -7,7 +7,7 @@ const products = [
     name: "ContextAPI",
     tagline: "Every token is a cost. Cut the ones that don't matter.",
     description:
-      "ContextAPI sits between your application and any LLM. It parses every prompt into typed blocks, runs them through the STAN-1-Mini RL meta-controller, and emits an optimised package — fewer tokens, same intent.",
+      "ContextAPI is the optimisation surface of the Cosavu infrastructure. It parses every prompt into typed blocks, runs them through the STAN-1-Mini RL meta-controller, and emits an optimised package — fewer tokens, same intent.",
     bullets: [
       "STAN-1-Mini RL optimisation engine",
       "5-stage prompt compilation pipeline",
@@ -48,10 +48,10 @@ export default function ProductsPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Products</p>
           <h1 className="font-mono text-4xl font-normal leading-tight tracking-tight text-foreground sm:text-5xl">
             Two products.<br />
-            <span className="bg-blue-600 text-white px-2 py-1">One intelligence</span> layer.
+            <span className="bg-blue-600 text-white px-2 py-1">One infrastructure</span> company.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground">
-            Cosavu ships two composable APIs. Use one or both — they&apos;re designed to work together as the context layer in front of any LLM deployment.
+            Cosavu ships two composable APIs. Use one or both — they&apos;re designed to work together as the context intelligence infrastructure in front of any LLM deployment.
           </p>
         </div>
       </section>

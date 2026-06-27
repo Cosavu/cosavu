@@ -46,7 +46,7 @@ export function Navbar() {
         {/* Desktop CTAs + theme toggle */}
         <div className="hidden items-center gap-2 md:flex">
           <Button variant="ghost" size="sm" asChild>
-            <a href="https://console.cosavu.com">Try ContextAPI</a>
+            <a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Try ContextAPI</a>
           </Button>
           <Button size="sm" asChild>
             <a href="https://calendly.com/cosavu/30min" target="_blank" rel="noopener noreferrer">Book demo</a>
@@ -96,7 +96,14 @@ export function Navbar() {
           </nav>
           <div className="flex flex-col gap-2 px-6 pb-6 pt-2">
             <Button size="sm" variant="outline" asChild>
-              <a href="https://console.cosavu.com" onClick={() => setOpen(false)}>Try ContextAPI</a>
+              <a
+                href="https://calendly.com/cosavu/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+              >
+                Try ContextAPI
+              </a>
             </Button>
             <Button size="sm" asChild>
               <a
