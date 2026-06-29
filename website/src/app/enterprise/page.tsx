@@ -416,7 +416,7 @@ export default function EnterprisePage() {
                                     "LLMs don’t need more context.<br />They need the right context."
                                 </p>
                                 <p className="text-neutral-500 leading-relaxed">
-                                    Enterprise apps fail because they resend everything. Save Energy Bot fixes that by inserting an intelligent optimization layer between your apps and the LLM.
+                                    Enterprise apps fail because they resend everything. Save Energy Bot fixes that by providing intelligent prompt optimization infrastructure between your apps and the LLM.
                                 </p>
                             </div>
                         </div>

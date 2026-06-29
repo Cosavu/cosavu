@@ -72,7 +72,7 @@ export default function AboutPage() {
                         We help humans <br /> speak AI.
                     </h1>
                     <p className="text-xl text-neutral-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-                        LLMs are powerful, but they need clear instructions. We build the layer that translates human intent into machine-perfect prompts.
+                        LLMs are powerful, but they need clear instructions. We build the infrastructure that translates human intent into machine-perfect prompts.
                     </p>
                 </div>
             </section>
