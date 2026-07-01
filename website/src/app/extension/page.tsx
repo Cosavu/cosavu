@@ -24,7 +24,7 @@ export default function ExtensionPage() {
             title: "Native Integration",
             description: "Deep support for ChatGPT, Claude, Gemini, and Grok with custom UI overlays.",
             icon: Cpu,
-            color: "text-blue-500"
+            color: "text-cyan-500"
         },
         {
             title: "Privacy First",

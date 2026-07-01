@@ -39,7 +39,7 @@ export default function LandingPage() {
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
     return (
-        <div className="min-h-screen bg-white text-black font-sans selection:bg-purple-100 selection:text-purple-900 overflow-x-hidden">
+        <div className="min-h-screen bg-white text-black font-sans selection:bg-cyan-100 selection:text-cyan-900 overflow-x-hidden">
 
             {/* Navigation */}
             <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">

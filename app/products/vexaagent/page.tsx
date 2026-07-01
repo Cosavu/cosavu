@@ -129,7 +129,7 @@ export default function VexaAgentPage() {
             <span className="mx-2 opacity-30">/</span>VexaAgent
           </p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
-            Agents that <span className="bg-blue-600 text-white px-2 py-1">don&apos;t hallucinate</span>.<br />
+            Agents that <span className="bg-[#3EFFFC] text-black px-2 py-0.5">don&apos;t hallucinate</span>.<br />
             Powered by your data.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-sm">
@@ -163,7 +163,7 @@ export default function VexaAgentPage() {
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The full stack, orchestrated</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
               Three APIs.<br />
-              <span className="bg-blue-600 text-white px-2 py-1">One agent loop</span>.
+              <span className="bg-[#3EFFFC] text-black px-2 py-0.5">One agent loop</span>.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               VexaAgent orchestrates ContextAPI for prompt optimisation, DataAPI for grounded retrieval, and Vexa-1 for reasoning — every loop, every turn.
@@ -181,7 +181,7 @@ export default function VexaAgentPage() {
         <div className="mb-16 max-w-lg space-y-3">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">How it works</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            One loop.<br /><span className="bg-blue-600 text-white px-2 py-1">Four primitives.</span>
+            One loop.<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">Four primitives.</span>
           </h2>
         </div>
         <div className="font-mono text-xs">
@@ -233,7 +233,7 @@ export default function VexaAgentPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Use cases</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
-              Built for the agents<br />you actually <span className="bg-blue-600 text-white px-2 py-1">ship</span>.
+              Built for the agents<br />you actually <span className="bg-[#3EFFFC] text-black px-2 py-0.5">ship</span>.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               Customer ops, internal copilots, research assistants, ticket triage, code review — workflows where hallucinations cost real money.
@@ -265,7 +265,7 @@ export default function VexaAgentPage() {
         <div className="border border-border p-16 flex flex-col items-center gap-6 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Early access</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            VexaAgent is in <span className="bg-blue-600 text-white px-2 py-1">private beta</span>.
+            VexaAgent is in <span className="bg-[#3EFFFC] text-black px-2 py-0.5">private beta</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm">
             Join the early access list. We&apos;re onboarding teams shipping agents to production.

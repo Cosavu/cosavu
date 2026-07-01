@@ -133,7 +133,7 @@ export default function DevelopersPage() {
                                 </div>
                                 <div className="text-black">
                                     <span className="text-neutral-400">{'{'}</span>
-                                    <span className="text-green-600"> "prompt"</span>: <span className="text-blue-600">"Your messy idea..."</span>
+                                    <span className="text-green-600"> "prompt"</span>: <span className="text-cyan-600">"Your messy idea..."</span>
                                     <span className="text-neutral-400">, ... {'}'}</span>
                                 </div>
                             </div>

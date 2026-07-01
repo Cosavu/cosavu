@@ -30,7 +30,7 @@ export default function ProductsPage() {
             tagline: "Built for engineers and complex LLM workflows.",
             description: "Advanced debugging, context-aware code generation, and team-wide prompt standardization. Includes seamless integration for IDEs and CLI.",
             icon: Code2,
-            color: "text-blue-500",
+            color: "text-cyan-500",
             image: "/pexels-kseniya-lapteva-93670191-9175415.jpg",
             href: "/developers"
         },

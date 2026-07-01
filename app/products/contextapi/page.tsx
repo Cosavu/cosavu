@@ -166,7 +166,7 @@ function LiveDemo() {
       <div className="mb-8 space-y-2">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Live demo</p>
         <h2 className="font-mono text-2xl font-normal text-foreground">
-          Paste a bloated prompt. Get it back <span className="bg-blue-600 text-white px-2 py-1">optimised</span>.
+          Paste a bloated prompt. Get it back <span className="bg-[#3EFFFC] text-black px-2 py-0.5">optimised</span>.
         </h2>
       </div>
 
@@ -353,7 +353,7 @@ export default function ContextAPIPage() {
           </div>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Every token is a cost.<br />
-            <span className="bg-blue-600 text-white px-2 py-1">Cut the ones</span><br />
+            <span className="bg-[#3EFFFC] text-black px-2 py-0.5">Cut the ones</span><br />
             that don&apos;t matter.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-sm">
@@ -385,7 +385,7 @@ export default function ContextAPIPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The problem</p>
             <h2 className="font-mono text-3xl font-normal leading-tight text-foreground">
-              Token bloat is<br /><span className="bg-blue-600 text-white px-2 py-1">invisible overhead</span><br />on every call.
+              Token bloat is<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">invisible overhead</span><br />on every call.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               Most prompts sent to production LLMs contain 30–60% unnecessary content — filler phrases, redundant context, passive voice. You pay for every token whether it helps the model or not.
@@ -400,7 +400,7 @@ export default function ContextAPIPage() {
         <div className="mb-16 space-y-4 max-w-lg">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">How it works</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            One round trip.<br /><span className="bg-blue-600 text-white px-2 py-1">Four stages.</span>
+            One round trip.<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">Four stages.</span>
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-relaxed">
             Every prompt passes through the same deterministic pipeline — parse, analyse, optimise, govern — before it reaches your LLM.
@@ -415,7 +415,7 @@ export default function ContextAPIPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The intelligence behind every call</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-snug">
-              STAN-1-Mini —<br /><span className="bg-blue-600 text-white px-2 py-1">trained RL</span>, not heuristics.
+              STAN-1-Mini —<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">trained RL</span>, not heuristics.
             </h2>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
               STAN-1-Mini is a production-trained reinforcement learning policy. It reads every incoming prompt, extracts structural signals, and decides how aggressively to compress — in under 5 ms on CPU.
@@ -466,7 +466,7 @@ export default function ContextAPIPage() {
         <div className="border border-border p-16 flex flex-col items-center gap-6 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground">
-            Start cutting costs with <span className="bg-blue-600 text-white px-2 py-1">ContextAPI</span>.
+            Start cutting costs with <span className="bg-[#3EFFFC] text-black px-2 py-0.5">ContextAPI</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm">
             Get an API key and start optimising in minutes. Drop in front of any LLM — no infrastructure to manage.

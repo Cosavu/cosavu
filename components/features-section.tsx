@@ -350,7 +350,7 @@ export function FeaturesSection() {
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Features</p>
         <h2 className="font-mono text-3xl font-normal text-foreground">
           Everything you need to build<br />
-          <span className="bg-blue-600 text-white px-2 py-1">context-intelligent</span> LLM apps.
+          <span className="bg-[#3EFFFC] text-black px-2 py-0.5">context-intelligent</span> LLM apps.
         </h2>
       </div>
 

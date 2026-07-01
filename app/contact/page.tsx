@@ -40,7 +40,7 @@ export default function ContactPage() {
         <div className="max-w-2xl space-y-8">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Contact</p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
-            Let&apos;s talk about <span className="bg-blue-600 text-white px-2 py-1">your stack</span>.
+            Let&apos;s talk about <span className="bg-[#3EFFFC] text-black px-2 py-0.5">your stack</span>.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-md">
             Real humans respond — usually within a business day. Pick a topic below or email us directly.

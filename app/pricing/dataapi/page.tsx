@@ -174,7 +174,7 @@ export default function DataApiPricingPage() {
           </p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Pay only for what<br />
-            you <span className="bg-blue-600 text-white px-2 py-1">query</span>.
+            you <span className="bg-[#3EFFFC] text-black px-2 py-0.5">query</span>.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-md">
             Storage + query-based pricing across three retrieval tiers. Free ingestion, predictable monthly bills, no infrastructure to manage.
@@ -191,7 +191,7 @@ export default function DataApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Rates</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Four lines, <span className="bg-blue-600 text-white px-2 py-1">no surprises</span>.
+            Four lines, <span className="bg-[#3EFFFC] text-black px-2 py-0.5">no surprises</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
             Ingestion is always free. You only pay for storage, queries, and bandwidth.
@@ -221,7 +221,7 @@ export default function DataApiPricingPage() {
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Not RAG</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
               Doesn&apos;t return chunks.<br />
-              Returns <span className="bg-blue-600 text-white px-2 py-1">context</span>.
+              Returns <span className="bg-[#3EFFFC] text-black px-2 py-0.5">context</span>.
             </h2>
           </div>
           <div className="space-y-5 font-mono text-sm leading-loose text-muted-foreground">
@@ -243,7 +243,7 @@ export default function DataApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Calculator</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Estimate your <span className="bg-blue-600 text-white px-2 py-1">monthly bill</span>.
+            Estimate your <span className="bg-[#3EFFFC] text-black px-2 py-0.5">monthly bill</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
             Drag the sliders to model your usage. Numbers update in real time.
@@ -278,7 +278,7 @@ export default function DataApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">FAQ</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Pricing <span className="bg-blue-600 text-white px-2 py-1">questions</span>.
+            Pricing <span className="bg-[#3EFFFC] text-black px-2 py-0.5">questions</span>.
           </h2>
         </div>
 
@@ -302,7 +302,7 @@ export default function DataApiPricingPage() {
         <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col items-center gap-8 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Start retrieving with <span className="bg-blue-600 text-white px-2 py-1">DataAPI</span> today.
+            Start retrieving with <span className="bg-[#3EFFFC] text-black px-2 py-0.5">DataAPI</span> today.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             No credit card required. Free tier includes 5 GiB storage and 100 GiB queries per month.

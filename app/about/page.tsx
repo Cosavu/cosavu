@@ -1,26 +1,21 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
-const principles = [
+const profiles = [
   {
-    n: "01",
-    title: "First principles, not wrappers",
-    body: "We don't repackage someone else's models with a clever UI. STAN-1-Mini, the Engram filter, the PromptIR compiler — every piece is built from scratch, in-house, for production.",
+    name: "Arun Teja",
+    role: "Co-founder",
+    body: "Arun brings enterprise sales and GTM experience across security SaaS and BFSI. He has sold security products to Fortune 500 clients and helped scale revenue in the US market to a million within the first two quarters. At Cosavu, Arun shaped the original problem statement after seeing production AI bottlenecks across customer workflows, especially around context, cost, security, and latency.",
   },
   {
-    n: "02",
-    title: "Measure what ships",
-    body: "Benchmarks are interesting. Production p99s are real. We optimise for the latter even when it makes the former look worse.",
+    name: "Thishyaketh",
+    role: "Co-founder",
+    body: "Thishyaketh founded TNSA and has worked deeply on pretraining LLMs, attention mechanisms, foundational models, and open-source AI systems. He is also a quantum researcher working across AI and mathematics. He built and open-sourced foundational LLM work, created the OpenArchX ML framework which received contributions from Google, and published research on attention mechanisms at NeurIPS and PNAS. After Arun shared the problem statement and the team validated it through multiple client conversations, Thishyaketh started the research and built STAN.",
   },
   {
-    n: "03",
-    title: "Cost is a feature",
-    body: "If we can't make it cheaper than what you'd build yourself, we haven't done our job. Predictable bills are a design constraint, not an afterthought.",
-  },
-  {
-    n: "04",
-    title: "Boring infrastructure",
-    body: "Customers shouldn't have to think about us. Multi-region failover, signed update bundles, transparent status pages. The least interesting kind of vendor to operate.",
+    name: "Satya Komal",
+    role: "Investor and Co-founder",
+    body: "Satya Komal brings 20+ years of experience as an investor and entrepreneur. He has backed 15+ startups, including one unicorn, and has a deep network across the IIT and Silicon Valley ecosystems. Satya helped connect the team with enterprise clients and gave them the opportunity to work on production AI workflows through TNSA. He invested in the early research, which later became Cosavu.",
   },
 ]
 
@@ -28,67 +23,121 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-background">
 
-      {/* ── Hero ── */}
+      {/* ── Hero: Vision ── */}
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 pt-24 lg:pt-40 pb-20 lg:pb-32">
         <div className="max-w-3xl space-y-12">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">About</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">About Cosavu</p>
           <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
-            We&apos;re the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">infrastructure company</span><br />
-            behind every LLM.
+            Making AI more efficient<br />for companies,<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">sustainable</span> for the world.
           </h1>
-          <p className="font-mono text-base leading-loose text-muted-foreground max-w-md">
-            Cosavu is a small, opinionated team building the context intelligence infrastructure that powers production LLM workloads — so the model gets exactly what it needs and nothing more.
-          </p>
         </div>
       </section>
 
-      {/* ── Story ── */}
+      {/* ── Vision ── */}
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-[1fr_1.6fr] items-start">
           <div className="space-y-5 lg:sticky lg:top-32">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Our story</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Vision</p>
             <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
-              Three years before<br />we wrote a <span className="bg-blue-600 text-white px-2 py-1">single line</span>.
+              The cost of<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">scale</span>.
             </h2>
           </div>
           <div className="space-y-8 font-mono text-sm leading-loose text-muted-foreground max-w-2xl">
             <p>
-              In 2022 we kept hitting the same wall on every AI project. The model wasn&apos;t the bottleneck. The retrieval was. The prompt was. The cost was. The latency was. Everything <em>around</em> the model.
+              One AI query — from prompt to output — can cost around $0.18 on average in enterprise workflows. ChatGPT alone is estimated to run over 2.5 billion queries per day. Even if each query uses only about 0.3 ml of water and a small amount of compute behind the scenes, at global scale the impact becomes massive.
             </p>
             <p>
-              We tried every off-the-shelf RAG library. Every prompt-compression hack. Every framework promising to make agents reliable. They worked in demos. They fell apart at 10× scale.
+              A daily AI conversation may look simple to the user, but underneath it, data centers are using electricity, compute, and fresh water to keep the system running.
             </p>
             <p>
-              So we spent three years building the missing infrastructure. Not a wrapper. Not a framework. An actual infrastructure company: a trained RL compression engine, a hybrid retrieval system, a typed prompt compiler, a production agent runtime.
+              AI adoption is still early. If adoption grows from where it is today to much wider usage across enterprises, consumers, and governments, the world will need more data centers, more compute, more energy, and more water.
             </p>
             <p className="text-foreground">
-              That&apos;s Cosavu. Three products. One infrastructure company. Built so you never have to.
+              Cosavu was built with this problem in mind. Our vision is to make AI adoption more efficient at scale — by reducing unnecessary tokens, wasted inference, and repeated compute, we help companies use AI with less cost, less infrastructure pressure, and lower resource waste.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ── Principles ── */}
+      {/* ── Mission: Our Story ── */}
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
+        <div className="grid grid-cols-1 gap-20 lg:grid-cols-[1fr_1.6fr] items-start">
+          <div className="space-y-5 lg:sticky lg:top-32">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Mission</p>
+            <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
+              From problem<br />to <span className="bg-[#3EFFFC] text-black px-2 py-0.5">infrastructure</span>.
+            </h2>
+          </div>
+          <div className="space-y-8 font-mono text-sm leading-loose text-muted-foreground max-w-2xl">
+            <p>
+              The idea for Cosavu was introduced by Arun Teja in 2025. Arun met Thishyaketh in 2024 and was inspired by his journey — starting TNSA at the age of 13, building foundational LLMs, and working on AI service development. Arun later introduced Thishyaketh to Satya Komal, who had a strong enterprise client network and helped bring real AI development opportunities to TNSA.
+            </p>
+            <p>
+              Arun and Thishyaketh started managing operations and working closely with enterprise AI projects. During this time, Arun was involved in customer success engineering and started noticing the same bottlenecks again and again in production AI workflows: context, data security, cost, and latency.
+            </p>
+            <p className="text-foreground">
+              The demos worked. But production was different.
+            </p>
+            <p>
+              When AI workflows touched real enterprise data, changing user needs, permissions, and business context, the systems became harder to scale. The problem was not just the model. It was the context around the model.
+            </p>
+            <p>
+              Satya Komal then invested in starting deeper research around this problem. Arun and Thishyaketh began working on a solution at the architecture level, which eventually became STAN.
+            </p>
+            <p>
+              After building STAN, the team continued validating it with enterprise workflows and customer conversations. The conclusion became clear: context control was not just a feature. It was infrastructure needed for enterprise AI to scale in production.
+            </p>
+            <p className="text-foreground">
+              Cosavu was created from that realization. STAN and Cosavu were built with high-scale inference, token efficiency, compute cost, and production AI workflows in mind. The three of us identified this problem through real enterprise work, validated it with industry professionals, and then built Cosavu to solve it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Profiles ── */}
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-20 max-w-xl space-y-4">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Principles</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Profiles</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
-            How we<br /><span className="bg-blue-600 text-white px-2 py-1">work</span>.
+            The people<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">behind</span> Cosavu.
           </h2>
         </div>
         <div className="space-y-3">
-          {principles.map((p) => (
-            <div key={p.n} className="border border-border p-6 sm:p-8 lg:p-10 xl:p-12 hover:bg-foreground/3 transition-colors duration-150">
-              <div className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-6 lg:gap-12">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground/60">{p.n}</p>
-                <div className="space-y-5 max-w-2xl">
-                  <h3 className="font-mono text-2xl font-normal text-foreground leading-snug">{p.title}</h3>
-                  <p className="font-mono text-sm text-muted-foreground leading-loose">{p.body}</p>
+          {profiles.map((p) => (
+            <div key={p.name} className="border border-border p-6 sm:p-8 lg:p-10 xl:p-12 hover:bg-foreground/3 transition-colors duration-150">
+              <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-6 lg:gap-12">
+                <div>
+                  <h3 className="font-mono text-xl font-normal text-foreground leading-snug">{p.name}</h3>
+                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground/60 mt-1">{p.role}</p>
                 </div>
+                <p className="font-mono text-sm text-muted-foreground leading-loose max-w-2xl">{p.body}</p>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── Name Meaning ── */}
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
+        <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col gap-8">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">The name</p>
+          <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15] max-w-2xl">
+            What does<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">Cosavu</span> mean?
+          </h2>
+          <div className="space-y-4 font-mono text-sm leading-loose text-muted-foreground max-w-2xl">
+            <p>
+              The name Cosavu came from Arun.
+            </p>
+            <p>
+              <strong className="text-foreground">&ldquo;Co&rdquo;</strong> stands for conserve.
+            </p>
+            <p>
+              <strong className="text-foreground">&ldquo;Savu&rdquo;</strong> is a Finnish word for smoke.
+            </p>
+            <p className="text-foreground">
+              For us, Cosavu means conserving the tokens, compute, water, and energy behind every AI workflow.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -98,10 +147,10 @@ export default function AboutPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Join us</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
             Want to build the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">infrastructure</span> with us?
+            <span className="bg-[#3EFFFC] text-black px-2 py-0.5">infrastructure</span> with us?
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
-            We&apos;re hiring across research, engineering, and go-to-market. Remote-friendly with hubs in San Francisco and Bangalore.
+            Today, Arun and Thishyaketh bring both market and technical experience from the enterprise clients and projects made possible through Satya&apos;s network.
           </p>
           <div className="flex flex-wrap gap-3 mt-2">
             <Button size="sm" asChild><Link href="/careers">See open roles</Link></Button>

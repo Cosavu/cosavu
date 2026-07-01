@@ -230,7 +230,7 @@ export default function ContextApiPricingPage() {
           </p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Pay per token saved.<br />
-            Save on <span className="bg-blue-600 text-white px-2 py-1">every prompt</span>.
+            Save on <span className="bg-[#3EFFFC] text-black px-2 py-0.5">every prompt</span>.
           </h1>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground max-w-md">
             ContextAPI charges only for the tokens it actually saves you. Drop in front of any LLM — your bill is always net positive.
@@ -247,7 +247,7 @@ export default function ContextApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Rates</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Adaptive, <span className="bg-blue-600 text-white px-2 py-1">always net-positive</span>.
+            Adaptive, <span className="bg-[#3EFFFC] text-black px-2 py-0.5">always net-positive</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
             Our rate scales with your model. Frontier models save you more — so we charge more.
@@ -302,7 +302,7 @@ export default function ContextApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Calculator</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Estimate your <span className="bg-blue-600 text-white px-2 py-1">monthly bill</span>.
+            Estimate your <span className="bg-[#3EFFFC] text-black px-2 py-0.5">monthly bill</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
             Drag the sliders to model your usage. Numbers update in real time.
@@ -337,7 +337,7 @@ export default function ContextApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Savings example</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            See <span className="bg-blue-600 text-white px-2 py-1">net savings</span> per model.
+            See <span className="bg-[#3EFFFC] text-black px-2 py-0.5">net savings</span> per model.
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose">
             Pick a frontier model and watch the maths. Numbers update from the sliders above.
@@ -432,7 +432,7 @@ export default function ContextApiPricingPage() {
         <div className="mb-12 max-w-lg space-y-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">FAQ</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Pricing <span className="bg-blue-600 text-white px-2 py-1">questions</span>.
+            Pricing <span className="bg-[#3EFFFC] text-black px-2 py-0.5">questions</span>.
           </h2>
         </div>
 
@@ -456,7 +456,7 @@ export default function ContextApiPricingPage() {
         <div className="border border-border p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col items-center gap-8 text-center">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-            Start saving with <span className="bg-blue-600 text-white px-2 py-1">ContextAPI</span> today.
+            Start saving with <span className="bg-[#3EFFFC] text-black px-2 py-0.5">ContextAPI</span> today.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             No credit card required. Free tier covers your first 1M tokens saved per month.

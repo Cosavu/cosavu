@@ -69,7 +69,7 @@ export default function EnterprisePage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Enterprise</p>
           <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-foreground">
             For the teams that<br />
-            can&apos;t afford to <span className="bg-blue-600 text-white px-2 py-1">guess</span>.
+            can&apos;t afford to <span className="bg-[#3EFFFC] text-black px-2 py-0.5">guess</span>.
           </h1>
           <p className="font-mono text-base leading-relaxed text-muted-foreground max-w-md">
             Cosavu Enterprise is the same platform you&apos;ve already tried — wrapped in the controls, support, and contracts your security and procurement teams require to sign.
@@ -87,7 +87,7 @@ export default function EnterprisePage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Why teams switch</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Four reasons we win<br />
-            <span className="bg-blue-600 text-white px-2 py-1">enterprise reviews</span>.
+            <span className="bg-[#3EFFFC] text-black px-2 py-0.5">enterprise reviews</span>.
           </h2>
         </div>
 
@@ -116,7 +116,7 @@ export default function EnterprisePage() {
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Compliance</p>
             <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
               Certified, audited,<br />
-              <span className="bg-blue-600 text-white px-2 py-1">verifiable</span>.
+              <span className="bg-[#3EFFFC] text-black px-2 py-0.5">verifiable</span>.
             </h2>
             <p className="font-mono text-sm leading-loose text-muted-foreground max-w-sm">
               Every standard your CISO will ask about. Reports and DPAs available under NDA — usually within an hour of your request.
@@ -149,7 +149,7 @@ export default function EnterprisePage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Deployment</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Three ways to run it.<br />
-            <span className="bg-blue-600 text-white px-2 py-1">Same API.</span>
+            <span className="bg-[#3EFFFC] text-black px-2 py-0.5">Same API.</span>
           </h2>
           <p className="font-mono text-sm text-muted-foreground leading-loose pt-2">
             Pick whichever your security team is comfortable with. Migrate between modes without rewriting a single line of integration code.
@@ -183,7 +183,7 @@ export default function EnterprisePage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">What&apos;s included</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Every Enterprise plan,<br />
-            <span className="bg-blue-600 text-white px-2 py-1">no upsells</span>.
+            <span className="bg-[#3EFFFC] text-black px-2 py-0.5">no upsells</span>.
           </h2>
         </div>
 
@@ -217,7 +217,7 @@ export default function EnterprisePage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Get started</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
             Let&apos;s set up<br />
-            a <span className="bg-blue-600 text-white px-2 py-1">technical review</span>.
+            a <span className="bg-[#3EFFFC] text-black px-2 py-0.5">technical review</span>.
           </h2>
           <p className="font-mono text-sm text-muted-foreground max-w-sm leading-loose">
             Bring your security and architecture teams. We&apos;ll walk through deployment, isolation, and integration — and answer every question on the call.

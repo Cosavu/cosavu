@@ -23,7 +23,7 @@ export default function BlogPage() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Blog</p>
           <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-foreground">
             Notes from the<br />
-            <span className="bg-blue-600 text-white px-2 py-1">infrastructure</span>.
+            <span className="bg-[#3EFFFC] text-black px-2 py-0.5">infrastructure</span>.
           </h1>
           <p className="font-mono text-sm leading-loose text-muted-foreground max-w-md">
             Engineering posts, research notes, and customer stories. Published when there&apos;s something worth saying — never on a content calendar.
@@ -115,7 +115,7 @@ export default function BlogPage() {
           <div className="space-y-6">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Newsletter</p>
             <h2 className="font-mono text-3xl font-normal text-foreground leading-[1.15]">
-              Get new posts<br /><span className="bg-blue-600 text-white px-2 py-1">in your inbox</span>.
+              Get new posts<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">in your inbox</span>.
             </h2>
             <p className="font-mono text-sm text-muted-foreground leading-loose max-w-md">
               One email per month. Engineering deep-dives, new product announcements, the occasional research note. Never marketing.
