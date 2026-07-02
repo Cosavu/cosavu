@@ -1,20 +1,27 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 
 const profiles = [
   {
     name: "Arun Teja",
     role: "Co-founder",
+    image: "/arun.png",
+    imageSize: "w-28 h-28",
     body: "Arun brings enterprise sales and GTM experience across security SaaS and BFSI. He has sold security products to Fortune 500 clients and helped scale revenue in the US market to a million within the first two quarters. At Cosavu, Arun shaped the original problem statement after seeing production AI bottlenecks across customer workflows, especially around context, cost, security, and latency.",
   },
   {
     name: "Thishyaketh",
     role: "Co-founder",
+    image: "/thishyaketh.png",
+    imageSize: "w-28 h-28",
     body: "Thishyaketh founded TNSA and has worked deeply on pretraining LLMs, attention mechanisms, foundational models, and open-source AI systems. He is also a quantum researcher working across AI and mathematics. He built and open-sourced foundational LLM work, created the OpenArchX ML framework which received contributions from Google, and published research on attention mechanisms at NeurIPS and PNAS. After Arun shared the problem statement and the team validated it through multiple client conversations, Thishyaketh started the research and built STAN.",
   },
   {
     name: "Satya Komal",
     role: "Investor and Co-founder",
+    image: "/satya.png",
+    imageSize: "w-28 h-28",
     body: "Satya Komal brings 20+ years of experience as an investor and entrepreneur. He has backed 15+ startups, including one unicorn, and has a deep network across the IIT and Silicon Valley ecosystems. Satya helped connect the team with enterprise clients and gave them the opportunity to work on production AI workflows through TNSA. He invested in the early research, which later became Cosavu.",
   },
 ]
@@ -105,10 +112,15 @@ export default function AboutPage() {
         <div className="space-y-3">
           {profiles.map((p) => (
             <div key={p.name} className="border border-border p-6 sm:p-8 lg:p-10 xl:p-12 hover:bg-foreground/3 transition-colors duration-150">
-              <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-6 lg:gap-12">
-                <div>
-                  <h3 className="font-mono text-xl font-normal text-foreground leading-snug">{p.name}</h3>
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground/60 mt-1">{p.role}</p>
+              <div className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-6 lg:gap-12">
+                <div className="space-y-4">
+                  <div className={`relative rounded-full overflow-hidden border border-border bg-muted ${p.imageSize}`}>
+                    <Image src={p.image} alt={p.name} fill className="object-contain p-1" />
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-xl font-normal text-foreground leading-snug">{p.name}</h3>
+                    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground/60 mt-1">{p.role}</p>
+                  </div>
                 </div>
                 <p className="font-mono text-sm text-muted-foreground leading-loose max-w-2xl">{p.body}</p>
               </div>
