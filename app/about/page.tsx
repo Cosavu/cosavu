@@ -8,6 +8,7 @@ const profiles = [
     role: "Co-founder",
     image: "/arun.png",
     imageSize: "w-28 h-28",
+    fillImage: false,
     body: "Arun brings enterprise sales and GTM experience across security SaaS and BFSI. He has sold security products to Fortune 500 clients and helped scale revenue in the US market to a million within the first two quarters. At Cosavu, Arun shaped the original problem statement after seeing production AI bottlenecks across customer workflows, especially around context, cost, security, and latency.",
   },
   {
@@ -15,14 +16,16 @@ const profiles = [
     role: "Co-founder",
     image: "/thishyaketh.png",
     imageSize: "w-28 h-28",
+    fillImage: true,
     body: "Thishyaketh founded TNSA and has worked deeply on pretraining LLMs, attention mechanisms, foundational models, and open-source AI systems. He is also a quantum researcher working across AI and mathematics. He built and open-sourced foundational LLM work, created the OpenArchX ML framework which received contributions from Google, and published research on attention mechanisms at NeurIPS and PNAS. After Arun shared the problem statement and the team validated it through multiple client conversations, Thishyaketh started the research and built STAN.",
   },
   {
     name: "Satya Komal",
-    role: "Investor and Co-founder",
+    role: "Founding Investor",
     image: "/satya.png",
     imageSize: "w-28 h-28",
-    body: "Satya Komal brings 20+ years of experience as an investor and entrepreneur. He has backed 15+ startups, including one unicorn, and has a deep network across the IIT and Silicon Valley ecosystems. Satya helped connect the team with enterprise clients and gave them the opportunity to work on production AI workflows through TNSA. He invested in the early research, which later became Cosavu.",
+    fillImage: true,
+    body: "Satya Komal is an investor and entrepreneur with over 20 years of experience in building and scaling technology ventures. He has invested in more than 15 startups, including a unicorn, and has cultivated a strong network across the IIT ecosystem and Silicon Valley. For Cosavu, Satya played a pivotal role in connecting the team with enterprise customers and enabling them to work on production-grade AI workflows through TNSA. He funded the early research that evolved into Cosavu and supported the development of STAN, with a strong focus on enterprise-grade security, compliance, and scalable deployment for large organizations.",
   },
 ]
 
@@ -104,9 +107,9 @@ export default function AboutPage() {
       {/* ── Profiles ── */}
       <section className="mx-auto w-full max-w-7xl px-6 lg:px-12 py-20 lg:py-32">
         <div className="mb-20 max-w-xl space-y-4">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Profiles</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Foundation Team</p>
           <h2 className="font-mono text-3xl sm:text-4xl font-normal text-foreground leading-[1.15]">
-            The people<br /><span className="bg-[#3EFFFC] text-black px-2 py-0.5">behind</span> Cosavu.
+            The <span className="bg-[#3EFFFC] text-black px-2 py-0.5">foundation team</span> for Cosavu.
           </h2>
         </div>
         <div className="space-y-3">
@@ -115,7 +118,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-6 lg:gap-12">
                 <div className="space-y-4">
                   <div className={`relative rounded-full overflow-hidden border border-border bg-muted ${p.imageSize}`}>
-                    <Image src={p.image} alt={p.name} fill className="object-contain p-1" />
+                    <Image src={p.image} alt={p.name} fill className={p.fillImage ? "object-cover" : "object-contain p-1"} />
                   </div>
                   <div>
                     <h3 className="font-mono text-xl font-normal text-foreground leading-snug">{p.name}</h3>
