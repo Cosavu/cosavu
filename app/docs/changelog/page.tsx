@@ -87,7 +87,7 @@ const releases: Release[] = [
 
 const typeStyles: Record<Change["type"], { label: string; cls: string }> = {
   added:      { label: "Added",      cls: "border-emerald-200 text-emerald-700" },
-  changed:    { label: "Changed",    cls: "border-blue-200 text-blue-600" },
+  changed:    { label: "Changed",    cls: "border-[#3EFFFC]/40 text-[#3EFFFC]" },
   fixed:      { label: "Fixed",      cls: "border-foreground/15 text-muted-foreground" },
   deprecated: { label: "Deprecated", cls: "border-yellow-300 text-yellow-700" },
   breaking:   { label: "Breaking",   cls: "border-red-300 text-red-600" },
@@ -121,7 +121,7 @@ export default function ChangelogDocs() {
               </h2>
               <span className="text-xs text-muted-foreground">{formatDate(r.date)}</span>
               {r.tag && (
-                <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600 ml-auto">
+                <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/40 text-[#3EFFFC] ml-auto">
                   {r.tag}
                 </span>
               )}

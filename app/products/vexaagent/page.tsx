@@ -90,12 +90,12 @@ function AgentLoopAnim() {
     <div className="border border-border bg-background p-6 font-mono text-xs leading-relaxed">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-[10px] uppercase tracking-widest text-muted-foreground">agent loop</span>
-        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-blue-500" : "bg-emerald-400 animate-pulse"}`} />
+        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-[#3EFFFC]" : "bg-emerald-400 animate-pulse"}`} />
       </div>
       {lines.map((l, i) => (
         <div key={i} className={`whitespace-pre h-[1.4em] ${
           l.trimStart().startsWith(">") ? "text-foreground font-semibold" :
-          l.includes("✓") ? "text-blue-600" :
+          l.includes("✓") ? "text-[#3EFFFC]" :
           l.includes("├─") || l.includes("└─") || l.includes("↳") ? "text-foreground/70" :
           "text-muted-foreground"
         }`}>{l || " "}</div>

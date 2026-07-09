@@ -393,14 +393,14 @@ export default function ContextApiPricingPage() {
                 <span className="text-xs text-muted-foreground">
                   ({formatCompact(tokensSaved)} × ${selectedModel.input.toFixed(2)})
                 </span>
-                <span className="w-24 text-right text-blue-600 tabular-nums">+{formatUSD(exLlmSavings)}</span>
+                <span className="w-24 text-right text-[#3EFFFC] tabular-nums">+{formatUSD(exLlmSavings)}</span>
               </span>
             </div>
 
             <div className="flex items-baseline justify-between gap-4 border-b border-border py-5">
               <span className="text-foreground">
                 Compression cost
-                <span className="ml-2 font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-blue-200 text-blue-600">
+                <span className="ml-2 font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-[#3EFFFC]/40 text-[#3EFFFC]">
                   {currentTier} tier
                 </span>
               </span>

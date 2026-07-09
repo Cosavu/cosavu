@@ -85,13 +85,13 @@ function TokenCompressionAnim() {
     <div className="border border-border bg-background p-6 font-mono text-xs leading-relaxed">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-[10px] uppercase tracking-widest text-muted-foreground">token engine</span>
-        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-blue-500" : "bg-emerald-400 animate-pulse"}`} />
+        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-[#3EFFFC]" : "bg-emerald-400 animate-pulse"}`} />
       </div>
       {lines.map((l, i) => (
         <div key={i} className={`whitespace-pre h-[1.4em] ${
           l.trimStart().startsWith(">") ? "text-foreground font-semibold" :
           l.includes("──") && l.includes("'") ? "text-red-400/70" :
-          l.includes("✓") ? "text-blue-600" :
+          l.includes("✓") ? "text-[#3EFFFC]" :
           "text-muted-foreground"
         }`}>{l || " "}</div>
       ))}
@@ -310,9 +310,9 @@ function PipelineSteps() {
         {steps.map((s, i) => (
           <button key={s.label} onClick={() => setActive(i)}
             className={`group w-full text-left flex items-center gap-5 px-5 py-4 border-l-2 transition-all duration-200 ${
-              active === i ? "border-blue-600 bg-blue-600/5" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
+              active === i ? "border-[#3EFFFC] bg-[#3EFFFC]/5" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
             }`}>
-            <span className={`font-mono text-[10px] tabular-nums w-5 shrink-0 transition-colors ${active === i ? "text-blue-600" : "text-muted-foreground/50"}`}>
+            <span className={`font-mono text-[10px] tabular-nums w-5 shrink-0 transition-colors ${active === i ? "text-[#3EFFFC]" : "text-muted-foreground/50"}`}>
               {s.id}
             </span>
             <span className={`font-mono text-sm font-medium transition-colors ${active === i ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>
@@ -322,7 +322,7 @@ function PipelineSteps() {
         ))}
       </div>
       <div className="lg:pt-2">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600 mb-3">{steps[active].id} — {steps[active].label}</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-3">{steps[active].id} — {steps[active].label}</p>
         <p className="font-mono text-sm leading-relaxed text-muted-foreground">{steps[active].desc}</p>
       </div>
     </div>

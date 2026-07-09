@@ -56,7 +56,7 @@ export default function ContactPage() {
           <div className="border border-border bg-background">
             {submitted ? (
               <div className="flex flex-col items-center justify-center text-center p-16 gap-4">
-                <span className="font-mono text-2xl text-blue-600">✓</span>
+                <span className="font-mono text-2xl text-[#3EFFFC]">✓</span>
                 <h2 className="font-mono text-2xl font-normal text-foreground">Message received.</h2>
                 <p className="font-mono text-sm text-muted-foreground max-w-sm">
                   We&apos;ll get back to you within one business day. Until then — feel free to explore the docs.

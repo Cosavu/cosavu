@@ -179,8 +179,8 @@ except CosavuError as e:
 })`}
       />
 
-      <div className="border-l-2 border-blue-600 bg-blue-600/5 px-5 py-4 my-12">
-        <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-2">Idempotency</p>
+      <div className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/5 px-5 py-4 my-12">
+        <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-2">Idempotency</p>
         <p className="text-xs text-foreground leading-relaxed">
           Pass an <code className="px-1.5 py-0.5 bg-foreground/5 border border-border text-foreground text-[11px]">Idempotency-Key</code> header to safely retry any request. The SDK adds one automatically for write endpoints. Keys are valid for 24 hours.
         </p>

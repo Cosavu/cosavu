@@ -85,14 +85,14 @@ function RetrievalScanAnim() {
     <div className="border border-border bg-background p-6 font-mono text-xs leading-relaxed">
       <div className="flex items-center gap-2 mb-5">
         <span className="text-[10px] uppercase tracking-widest text-muted-foreground">retrieval engine</span>
-        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-blue-500" : "bg-emerald-400 animate-pulse"}`} />
+        <span className={`ml-auto size-2 rounded-full ${isDone ? "bg-[#3EFFFC]" : "bg-emerald-400 animate-pulse"}`} />
       </div>
       {lines.map((l, i) => (
         <div key={i} className={`whitespace-pre h-[1.4em] ${
           l.trimStart().startsWith(">") ? "text-foreground font-semibold" :
-          l.includes("✓") && l.includes("chunk") ? "text-blue-600" :
+          l.includes("✓") && l.includes("chunk") ? "text-[#3EFFFC]" :
           l.includes("✗") ? "text-red-400/60" :
-          l.includes("✓") && !l.includes("chunk") ? "text-blue-600" :
+          l.includes("✓") && !l.includes("chunk") ? "text-[#3EFFFC]" :
           "text-muted-foreground"
         }`}>{l || " "}</div>
       ))}
@@ -339,16 +339,16 @@ function RetrievalTiers() {
         {tiers.map((t, i) => (
           <button key={t.id} onClick={() => setActive(i)}
             className={`group w-full text-left flex items-center gap-5 px-5 py-5 border-l-2 transition-all duration-200 ${
-              active === i ? "border-blue-600 bg-blue-600/5" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
+              active === i ? "border-[#3EFFFC] bg-[#3EFFFC]/5" : "border-border hover:border-foreground/30 hover:bg-foreground/3"
             }`}>
-            <span className={`font-mono text-xs font-semibold w-14 shrink-0 transition-colors ${active === i ? "text-blue-600" : "text-muted-foreground/60 group-hover:text-foreground"}`}>{t.id}</span>
+            <span className={`font-mono text-xs font-semibold w-14 shrink-0 transition-colors ${active === i ? "text-[#3EFFFC]" : "text-muted-foreground/60 group-hover:text-foreground"}`}>{t.id}</span>
             <span className={`font-mono text-sm transition-colors ${active === i ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>{t.tagline}</span>
           </button>
         ))}
       </div>
       <div className="lg:pt-1 space-y-5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600 mb-3">{tiers[active].id} — {tiers[active].tagline}</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-3">{tiers[active].id} — {tiers[active].tagline}</p>
           <p className="font-mono text-sm leading-relaxed text-muted-foreground">{tiers[active].desc}</p>
         </div>
         <ul className="space-y-2">
@@ -449,13 +449,13 @@ export default function DataAPIPage() {
             </div>
             <div className="space-y-2">
               <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-3">DataAPI CAR-1.5</p>
-              <div className="text-[11px] px-3 py-2 border border-blue-200 bg-blue-600/5 text-foreground">
+              <div className="text-[11px] px-3 py-2 border border-[#3EFFFC]/40 bg-[#3EFFFC]/5 text-foreground">
                 Distilled context — coherent, deduplicated, targeted.
               </div>
-              <div className="text-[11px] px-3 py-2 border border-blue-200 bg-blue-600/5 text-foreground">
+              <div className="text-[11px] px-3 py-2 border border-[#3EFFFC]/40 bg-[#3EFFFC]/5 text-foreground">
                 Direct answer synthesised from evidence.
               </div>
-              <p className="text-[10px] text-blue-600 mt-1">model receives signal</p>
+              <p className="text-[10px] text-[#3EFFFC] mt-1">model receives signal</p>
             </div>
           </div>
         </div>

@@ -227,7 +227,7 @@ export default function CareersPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {process.map((p) => (
             <div key={p.n} className="border border-border p-6 hover:bg-foreground/3 transition-colors duration-150">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600 mb-4">{p.n}</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-4">{p.n}</p>
               <p className="font-mono text-sm font-semibold text-foreground">{p.label}</p>
               <p className="font-mono text-[11px] text-muted-foreground mt-3 leading-relaxed">{p.desc}</p>
             </div>

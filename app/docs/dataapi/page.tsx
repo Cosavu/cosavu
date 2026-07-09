@@ -57,7 +57,7 @@ export default function DataAPIDocs() {
         Query
       </h2>
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600">POST</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/40 text-[#3EFFFC]">POST</span>
         <code className="text-sm text-foreground">/v1/data/query</code>
       </div>
       <p className="text-sm leading-loose text-muted-foreground mb-8">
@@ -164,7 +164,7 @@ print(f"{result.pipeline.candidates} candidates → {result.pipeline.filtered} r
         Ingest
       </h2>
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-blue-200 text-blue-600">POST</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/40 text-[#3EFFFC]">POST</span>
         <code className="text-sm text-foreground">/v1/data/ingest</code>
       </div>
       <p className="text-sm leading-loose text-muted-foreground mb-8">
@@ -205,8 +205,8 @@ await cosavu.data.ingest({
         ]}
       />
 
-      <div className="border-l-2 border-blue-600 bg-blue-600/5 px-5 py-4 my-12">
-        <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-2">Tip</p>
+      <div className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/5 px-5 py-4 my-12">
+        <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-2">Tip</p>
         <p className="text-xs text-foreground leading-relaxed">
           Ingestion is async. The endpoint returns immediately with a job ID — use <code className="px-1.5 py-0.5 bg-foreground/5 border border-border text-foreground text-[11px]">cosavu.data.jobs.get(id)</code> to poll status, or subscribe to webhooks for completion events.
         </p>

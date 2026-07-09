@@ -121,8 +121,8 @@ Retry-After: 12`}
 }`}
       />
 
-      <div className="border-l-2 border-blue-600 bg-blue-600/5 px-5 py-4 my-12">
-        <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-2">Best practice</p>
+      <div className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/5 px-5 py-4 my-12">
+        <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-2">Best practice</p>
         <p className="text-xs text-foreground leading-relaxed">
           Watch <code className="px-1.5 py-0.5 bg-foreground/5 border border-border text-foreground text-[11px]">X-RateLimit-Remaining</code> on successful responses. Start slowing down preemptively at 20% remaining — don&apos;t wait for 429s.
         </p>

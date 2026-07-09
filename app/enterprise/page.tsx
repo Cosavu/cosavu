@@ -160,7 +160,7 @@ export default function EnterprisePage() {
           {deployments.map((d) => (
             <div key={d.label} className="border border-border p-10 flex flex-col gap-8 hover:bg-foreground/3 transition-colors duration-150">
               <div className="space-y-3">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-blue-600">{d.label}</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#3EFFFC]">{d.label}</p>
                 <h3 className="font-mono text-xl text-foreground">{d.title}</h3>
               </div>
               <p className="font-mono text-sm text-muted-foreground leading-loose">{d.desc}</p>

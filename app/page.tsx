@@ -256,7 +256,7 @@ export default function Page() {
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-3">{m.label}</p>
               <p className="font-mono text-3xl text-foreground tabular-nums">{m.value}</p>
               <div className="mt-4 h-[3px] bg-foreground/8 overflow-hidden">
-                <div className="h-full bg-blue-600 transition-all duration-700" style={{ width: `${m.fill}%` }} />
+                <div className="h-full bg-[#3EFFFC] transition-all duration-700" style={{ width: `${m.fill}%` }} />
               </div>
               <p className="font-mono text-[11px] text-muted-foreground mt-4 leading-relaxed">{m.detail}</p>
             </div>

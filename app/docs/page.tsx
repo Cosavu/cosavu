@@ -30,8 +30,8 @@ export default function DocsPage() {
 COSAVU_API_KEY=cv_live_a1b2c3d4e5f6...`}
       />
 
-      <div className="border-l-2 border-blue-600 bg-blue-600/5 px-5 py-4 my-8">
-        <p className="text-[10px] uppercase tracking-widest text-blue-600 mb-2">Note</p>
+      <div className="border-l-2 border-[#3EFFFC] bg-[#3EFFFC]/5 px-5 py-4 my-8">
+        <p className="text-[10px] uppercase tracking-widest text-[#3EFFFC] mb-2">Note</p>
         <p className="text-xs text-foreground leading-relaxed">
           API keys start with <code className="px-1.5 py-0.5 bg-foreground/5 border border-border text-foreground text-[11px]">cv_live_</code> in production and <code className="px-1.5 py-0.5 bg-foreground/5 border border-border text-foreground text-[11px]">cv_test_</code> in test mode. Never commit either to source control.
         </p>
