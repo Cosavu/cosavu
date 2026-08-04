@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { isAllowedOrigin } from "@/lib/allowed-origins"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
@@ -67,6 +68,10 @@ async function groqChat(
 }
 
 export async function POST(req: Request) {
+  if (!isAllowedOrigin(req)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+
   const body = await req.json().catch(() => ({}))
   const query = typeof body?.query === "string" ? body.query.trim() : ""
   if (!query) {

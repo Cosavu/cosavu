@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { isAllowedOrigin } from "@/lib/allowed-origins"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
@@ -32,6 +33,10 @@ function parseCompressionPct(notes?: string | null): number | null {
 }
 
 export async function POST(req: Request) {
+  if (!isAllowedOrigin(req)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+
   const body = await req.json().catch(() => ({}))
   const prompt = typeof body?.prompt === "string" ? body.prompt : ""
   const historyRaw = Array.isArray(body?.history) ? body.history : []
