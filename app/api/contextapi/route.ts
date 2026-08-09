@@ -60,6 +60,8 @@ export async function POST(req: Request) {
   const token = process.env.CONTEXTAPI_TOKEN
   const groqKey = process.env.GROQ_API_KEY
   const groqModel = process.env.GROQ_MODEL ?? "openai/gpt-oss-120b"
+  // ContextAPI only accepts the stan-1.5-mini-* tiers; anything else is a 422.
+  const modelTier = process.env.CONTEXTAPI_MODEL_TIER ?? "stan-1.5-mini-thinking"
 
   if (!base || !token) {
     return NextResponse.json(
@@ -76,11 +78,10 @@ export async function POST(req: Request) {
       headers: {
         "Content-Type": "application/json",
         "X-API-Token": token,
-        Origin: "https://cosavu.com",
       },
       body: JSON.stringify({
         prompt,
-        model_tier: body?.model_tier ?? "cosavu-small",
+        model_tier: body?.model_tier ?? modelTier,
       }),
       cache: "no-store",
     })
