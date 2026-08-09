@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 import { isAllowedOrigin } from "@/lib/allowed-origins"
+import { clientIp, rateLimit, rateLimitHeaders } from "@/lib/rate-limit"
+import { verifyTurnstileToken } from "@/lib/turnstile"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
@@ -72,7 +74,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
 
+  const limited = rateLimit(`dataapi:${clientIp(req)}`)
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "Too many requests. Try again shortly." },
+      { status: 429, headers: rateLimitHeaders(limited) },
+    )
+  }
+
   const body = await req.json().catch(() => ({}))
+
+  const captcha = await verifyTurnstileToken(body?.captchaToken, req)
+  if (!captcha.ok) {
+    return NextResponse.json({ error: captcha.error ?? "Captcha required" }, { status: 403 })
+  }
+
   const query = typeof body?.query === "string" ? body.query.trim() : ""
   if (!query) {
     return NextResponse.json({ error: "Empty query" }, { status: 400 })

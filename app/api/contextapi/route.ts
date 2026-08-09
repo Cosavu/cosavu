@@ -1,43 +1,34 @@
 import { NextResponse } from "next/server"
 import { isAllowedOrigin } from "@/lib/allowed-origins"
+import { compressionRatio, normalizePromptIR } from "@/lib/contextapi"
+import { clientIp, rateLimit, rateLimitHeaders } from "@/lib/rate-limit"
+import { verifyTurnstileToken } from "@/lib/turnstile"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
 
-type PromptBlock = {
-  block_type: string
-  content: string
-  original_tokens: number
-  optimized_tokens: number
-  is_compressed: boolean
-}
-
-type PromptIR = {
-  original_text: string
-  blocks: PromptBlock[]
-  total_original_tokens: number
-  total_optimized_tokens: number
-  latency_ms: number
-  optimization_notes?: string | null
-}
-
 type ChatMessage = { role: "user" | "assistant"; content: string }
-
-function parseCompressionPct(notes?: string | null): number | null {
-  if (!notes) return null
-  const m = notes.match(/compression\s*=\s*([0-9]*\.?[0-9]+)\s*%?/i)
-  if (!m) return null
-  const v = parseFloat(m[1])
-  if (!isFinite(v)) return null
-  return v > 1 ? v / 100 : v
-}
 
 export async function POST(req: Request) {
   if (!isAllowedOrigin(req)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
 
+  const limited = rateLimit(`contextapi:${clientIp(req)}`)
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "Too many requests. Try again shortly." },
+      { status: 429, headers: rateLimitHeaders(limited) },
+    )
+  }
+
   const body = await req.json().catch(() => ({}))
+
+  const captcha = await verifyTurnstileToken(body?.captchaToken, req)
+  if (!captcha.ok) {
+    return NextResponse.json({ error: captcha.error ?? "Captcha required" }, { status: 403 })
+  }
+
   const prompt = typeof body?.prompt === "string" ? body.prompt : ""
   const historyRaw = Array.isArray(body?.history) ? body.history : []
   const history: ChatMessage[] = historyRaw
@@ -57,27 +48,30 @@ export async function POST(req: Request) {
   }
 
   const base = process.env.CONTEXTAPI_URL
-  const token = process.env.CONTEXTAPI_TOKEN
+  const apiKey = process.env.COSAVU_API_KEY || process.env.CONTEXTAPI_TOKEN
   const groqKey = process.env.GROQ_API_KEY
   const groqModel = process.env.GROQ_MODEL ?? "openai/gpt-oss-120b"
   // ContextAPI only accepts the stan-1.5-mini-* tiers; anything else is a 422.
   const modelTier = process.env.CONTEXTAPI_MODEL_TIER ?? "stan-1.5-mini-thinking"
 
-  if (!base || !token) {
+  if (!base || !apiKey) {
     return NextResponse.json(
-      { error: "CONTEXTAPI_URL or CONTEXTAPI_TOKEN missing on the server" },
+      {
+        error:
+          "CONTEXTAPI_URL or COSAVU_API_KEY (or CONTEXTAPI_TOKEN) missing on the server",
+      },
       { status: 500 },
     )
   }
 
-  // 1) Optimize the new user prompt with ContextAPI
-  let ir: PromptIR
+  // 1) Optimize with cosavu-rust ContextAPI
+  let upstreamJson: unknown
   try {
     const upstream = await fetch(`${base.replace(/\/$/, "")}/optimize`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-API-Token": token,
+        "X-API-Token": apiKey,
       },
       body: JSON.stringify({
         prompt,
@@ -93,7 +87,7 @@ export async function POST(req: Request) {
         { status: 502 },
       )
     }
-    ir = (await upstream.json()) as PromptIR
+    upstreamJson = await upstream.json()
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? `ContextAPI: ${e.message}` : "ContextAPI request failed" },
@@ -101,18 +95,19 @@ export async function POST(req: Request) {
     )
   }
 
+  const ir = normalizePromptIR(upstreamJson, prompt)
+
   const compressedPrompt =
-    ir.blocks && ir.blocks.length > 0
+    ir.blocks.length > 0
       ? ir.blocks.map((b) => b.content).join("\n\n")
       : ir.original_text || prompt
 
-  const compressionPct = parseCompressionPct(ir.optimization_notes)
+  const compressionPct = compressionRatio(ir, upstreamJson)
   const originalTokens = ir.total_original_tokens || 0
-  const tokensSaved =
-    compressionPct != null ? Math.round(originalTokens * compressionPct) : 0
+  const tokensSaved = Math.round(originalTokens * compressionPct)
   const tokensToLLM = Math.max(originalTokens - tokensSaved, 0)
 
-  // 2) Build full message list for Vexa-1: system + prior history + new compressed prompt
+  // 2) Vexa-1 answer via Groq (unchanged)
   let answer: string | null = null
   let vexaError: string | null = null
 
@@ -163,7 +158,7 @@ export async function POST(req: Request) {
     model: "vexa-1",
     stats: {
       originalTokens,
-      compressionPct: compressionPct ?? 0,
+      compressionPct,
       tokensSaved,
       tokensToLLM,
     },

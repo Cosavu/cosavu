@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { getTurnstileToken } from "@/lib/turnstile-client"
 
 type DemoKey = "contextapi" | "dataapi"
 
@@ -125,10 +126,11 @@ export function DemoSection() {
     setLoading(true)
     setError(null)
     try {
+      const captchaToken = await getTurnstileToken()
       const res = await fetch("/api/contextapi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: text, history }),
+        body: JSON.stringify({ prompt: text, history, captchaToken }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -153,10 +155,11 @@ export function DemoSection() {
     setLoading(true)
     setError(null)
     try {
+      const captchaToken = await getTurnstileToken()
       const res = await fetch("/api/dataapi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: text }),
+        body: JSON.stringify({ query: text, captchaToken }),
       })
       const data = await res.json()
       if (!res.ok) {

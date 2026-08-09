@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { getTurnstileToken } from "@/lib/turnstile-client"
 
 // ─── ASCII Token Compression Animation ────────────────────────────────────────
 
@@ -138,10 +139,11 @@ function LiveDemo() {
     setLoading(true)
     setError(null)
     try {
+      const captchaToken = await getTurnstileToken()
       const res = await fetch("/api/contextapi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: value, history: priorHistory }),
+        body: JSON.stringify({ prompt: value, history: priorHistory, captchaToken }),
       })
       const data = await res.json()
       if (!res.ok) {
