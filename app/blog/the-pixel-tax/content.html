@@ -93,12 +93,73 @@ That trade is worth making for thousands of workflows. It is not free.</p>
 <p>The scores are real and the jump is large. The interesting number in each row is the residual.</p>
 </div>
 
-<figure class="fig">
-  <a class="fig-zoom" href="/blog/the-pixel-tax/fig4_scoreboard.png" target="_blank" rel="noopener noreferrer" data-dark="/blog/the-pixel-tax/fig4_scoreboard.png" data-light="/blog/the-pixel-tax/fig4_scoreboard-light.png">
-    <img class="fig-img fig-img-dark" src="/blog/the-pixel-tax/fig4_scoreboard.png" alt="Figure 4 — Frontier computer-use scores against the prior frontier. The gap between a benchmark score and a production success rate is where enterprise risk lives.">
-    <img class="fig-img fig-img-light" src="/blog/the-pixel-tax/fig4_scoreboard-light.png" alt="Figure 4 — Frontier computer-use scores against the prior frontier. The gap between a benchmark score and a production success rate is where enterprise risk lives.">
-  </a>
-  <span class="fig-hint">Click image to open full size</span>
+<figure class="fig fig-live">
+  <div class="fig-live-panel">
+    <p class="fig-live-kicker">Figure 4 — The computer-use scoreboard</p>
+    <p class="fig-live-headline">Frontier scores are real. The residual is where enterprise risk lives.</p>
+    <div class="fig-live-grid">
+      <div class="fig-live-chart" role="img" aria-label="Bar chart comparing GPT-6 Astra, GPT-5.6 Sol, and Claude Opus 5 on Agents Last Exam, OSWorld 2.0, and ScreenSpot-Pro">
+        <svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+            <text x="48" y="18" fill="var(--pt-table-muted)" font-size="10" letter-spacing="0.06em">SCORE (%)</text>
+            <g fill="none" stroke="var(--pt-table-border)" stroke-width="1">
+              <line x1="48" y1="40" x2="400" y2="40"/>
+              <line x1="48" y1="76" x2="400" y2="76"/>
+              <line x1="48" y1="112" x2="400" y2="112"/>
+              <line x1="48" y1="148" x2="400" y2="148"/>
+              <line x1="48" y1="184" x2="400" y2="184"/>
+              <line x1="48" y1="220" x2="400" y2="220"/>
+            </g>
+            <g fill="var(--pt-table-muted)" font-size="10" text-anchor="end">
+              <text x="42" y="44">100</text>
+              <text x="42" y="80">80</text>
+              <text x="42" y="116">60</text>
+              <text x="42" y="152">40</text>
+              <text x="42" y="188">20</text>
+              <text x="42" y="224">0</text>
+            </g>
+            <!-- Agents' Last Exam: Sol 53.6, Opus 55.5, Astra 59.3 -->
+            <rect x="74" y="123.5" width="18" height="96.5" fill="var(--pt-teal)" opacity="0.55"/>
+            <rect x="96" y="120.1" width="18" height="99.9" fill="color-mix(in srgb, var(--foreground) 28%, transparent)"/>
+            <rect x="118" y="113.3" width="18" height="106.7" fill="var(--pt-cyan)"/>
+            <text x="127" y="106" fill="var(--pt-cyan)" font-size="11" font-weight="700" text-anchor="middle">59.3</text>
+            <!-- OSWorld: Sol 65.7, Opus 70.2, Astra 72.6 -->
+            <rect x="194" y="101.7" width="18" height="118.3" fill="var(--pt-teal)" opacity="0.55"/>
+            <rect x="216" y="93.6" width="18" height="126.4" fill="color-mix(in srgb, var(--foreground) 28%, transparent)"/>
+            <rect x="238" y="89.3" width="18" height="130.7" fill="var(--pt-cyan)"/>
+            <text x="247" y="82" fill="var(--pt-cyan)" font-size="11" font-weight="700" text-anchor="middle">72.6</text>
+            <!-- ScreenSpot: Sol 76.9, Astra 92.7 -->
+            <rect x="314" y="81.6" width="18" height="138.4" fill="var(--pt-teal)" opacity="0.55"/>
+            <rect x="336" y="53.1" width="18" height="166.9" fill="var(--pt-cyan)"/>
+            <text x="345" y="46" fill="var(--pt-cyan)" font-size="11" font-weight="700" text-anchor="middle">92.7</text>
+            <g fill="var(--pt-table-muted)" font-size="10" text-anchor="middle">
+              <text x="115" y="242">Agents' Last Exam</text>
+              <text x="235" y="242">OSWorld 2.0 (offline)</text>
+              <text x="335" y="242">ScreenSpot-Pro</text>
+              <text x="335" y="256">(no tools)</text>
+            </g>
+            <g font-size="11">
+              <rect x="48" y="268" width="10" height="10" fill="var(--pt-cyan)"/>
+              <text x="64" y="277" fill="var(--foreground)">GPT-6 Astra</text>
+              <rect x="160" y="268" width="10" height="10" fill="var(--pt-teal)" opacity="0.55"/>
+              <text x="176" y="277" fill="var(--foreground)">GPT-5.6 Sol</text>
+              <rect x="278" y="268" width="10" height="10" fill="color-mix(in srgb, var(--foreground) 28%, transparent)"/>
+              <text x="294" y="277" fill="var(--foreground)">Claude Opus 5</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <aside class="fig-live-aside">
+        <h4>Read it as an operator</h4>
+        <ul>
+          <li><strong>72.6% on OSWorld 2.0</strong>roughly one task in four does not complete, on a generic desktop.</li>
+          <li><strong>~40 min per task</strong>a 40-minute window of autonomous action across systems of record.</li>
+          <li><strong>USD 10 / 50 per M tokens</strong>every unfiltered screenshot is a line item.</li>
+        </ul>
+      </aside>
+    </div>
+    <p class="fig-live-source"><span>Source: OpenAI, GPT-6 Astra (Sept 2026). Opus 5 OSWorld on the official leaderboard; ScreenSpot-Pro not reported for Opus 5.</span><span class="fig-live-brand">COSAVU</span></p>
+  </div>
   <figcaption><span class="fignum">Figure 4</span> Frontier computer-use scores against the prior frontier. The gap between a benchmark score and a production success rate is where enterprise risk lives.</figcaption>
 </figure>
 
@@ -205,12 +266,68 @@ discarded while important information is retained — and reports per-task consu
 of hundreds of thousands of prompt tokens for the baselines it compares against.</p>
 </div>
 
-<figure class="fig">
-  <a class="fig-zoom" href="/blog/the-pixel-tax/fig2_token_physics.png" target="_blank" rel="noopener noreferrer" data-dark="/blog/the-pixel-tax/fig2_token_physics.png" data-light="/blog/the-pixel-tax/fig2_token_physics-light.png">
-    <img class="fig-img fig-img-dark" src="/blog/the-pixel-tax/fig2_token_physics.png" alt="Figure 2 — An illustrative naive full-history loop against a governed one. Caching, compaction and modern context management materially change the billing curve — which is precisely the point. The shape is the argument, not the constant.">
-    <img class="fig-img fig-img-light" src="/blog/the-pixel-tax/fig2_token_physics-light.png" alt="Figure 2 — An illustrative naive full-history loop against a governed one. Caching, compaction and modern context management materially change the billing curve — which is precisely the point. The shape is the argument, not the constant.">
-  </a>
-  <span class="fig-hint">Click image to open full size</span>
+<figure class="fig fig-live">
+  <div class="fig-live-panel">
+    <p class="fig-live-kicker">Figure 2 — The token physics of an agent loop</p>
+    <p class="fig-live-headline">Billed input tokens accumulate quadratically when nothing governs the context.</p>
+    <div class="fig-live-grid">
+      <div class="fig-live-chart" role="img" aria-label="Line chart comparing naive full-history billing against a governed loop over 60 agent steps">
+        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+            <text transform="translate(16,150) rotate(-90)" fill="var(--pt-table-muted)" font-size="10" text-anchor="middle" letter-spacing="0.04em">CUMULATIVE BILLED INPUT (M TOKENS)</text>
+            <g fill="none" stroke="var(--pt-table-border)" stroke-width="1">
+              <line x1="56" y1="50" x2="416" y2="50"/>
+              <line x1="56" y1="86" x2="416" y2="86"/>
+              <line x1="56" y1="122" x2="416" y2="122"/>
+              <line x1="56" y1="158" x2="416" y2="158"/>
+              <line x1="56" y1="194" x2="416" y2="194"/>
+              <line x1="56" y1="230" x2="416" y2="230"/>
+            </g>
+            <g fill="var(--pt-table-muted)" font-size="10" text-anchor="end">
+              <text x="50" y="54">25</text>
+              <text x="50" y="90">20</text>
+              <text x="50" y="126">15</text>
+              <text x="50" y="162">10</text>
+              <text x="50" y="198">5</text>
+              <text x="50" y="234">0</text>
+            </g>
+            <g fill="var(--pt-table-muted)" font-size="10" text-anchor="middle">
+              <text x="56" y="248">0</text>
+              <text x="176" y="248">20</text>
+              <text x="296" y="248">40</text>
+              <text x="416" y="248">60</text>
+              <text x="236" y="266">AGENT STEPS</text>
+            </g>
+            <!-- fill under naive curve -->
+            <path d="M 56.0,230.0 L 68.0,229.8 L 80.0,229.2 L 92.0,228.2 L 104.0,226.8 L 116.0,225.1 L 128.0,222.9 L 140.0,220.4 L 152.0,217.4 L 164.0,214.0 L 176.0,210.3 L 188.0,206.2 L 200.0,201.6 L 212.0,196.7 L 224.0,191.4 L 236.0,185.7 L 248.0,179.6 L 260.0,173.1 L 272.0,166.2 L 284.0,158.9 L 296.0,151.2 L 308.0,143.2 L 320.0,134.7 L 332.0,125.8 L 344.0,116.6 L 356.0,106.9 L 368.0,96.9 L 380.0,86.4 L 392.0,75.6 L 404.0,64.4 L 416.0,52.8 L 416,230 Z" fill="var(--pt-red)" opacity="0.12"/>
+            <path d="M 56.0,230.0 L 68.0,229.8 L 80.0,229.2 L 92.0,228.2 L 104.0,226.8 L 116.0,225.1 L 128.0,222.9 L 140.0,220.4 L 152.0,217.4 L 164.0,214.0 L 176.0,210.3 L 188.0,206.2 L 200.0,201.6 L 212.0,196.7 L 224.0,191.4 L 236.0,185.7 L 248.0,179.6 L 260.0,173.1 L 272.0,166.2 L 284.0,158.9 L 296.0,151.2 L 308.0,143.2 L 320.0,134.7 L 332.0,125.8 L 344.0,116.6 L 356.0,106.9 L 368.0,96.9 L 380.0,86.4 L 392.0,75.6 L 404.0,64.4 L 416.0,52.8" fill="none" stroke="var(--pt-red)" stroke-width="2.5"/>
+            <path d="M 56,228.3 L 416,228.3" fill="none" stroke="var(--pt-cyan)" stroke-width="2.5"/>
+            <circle cx="416" cy="52.8" r="4" fill="var(--pt-red)"/>
+            <circle cx="416" cy="228.3" r="4" fill="var(--pt-cyan)"/>
+            <text x="424" y="56" fill="var(--pt-red)" font-size="12" font-weight="700">25.6M</text>
+            <text x="424" y="232" fill="var(--pt-cyan)" font-size="12" font-weight="700">0.25M</text>
+            <text x="210" y="150" fill="var(--pt-red)" font-size="12" font-style="italic">the gap is the pixel tax</text>
+            <g font-size="11">
+              <line x1="56" y1="282" x2="76" y2="282" stroke="var(--pt-red)" stroke-width="2.5"/>
+              <text x="84" y="286" fill="var(--foreground)">Naive loop — full history re-billed</text>
+              <line x1="300" y1="282" x2="320" y2="282" stroke="var(--pt-cyan)" stroke-width="2.5"/>
+              <text x="328" y="286" fill="var(--foreground)">Governed loop</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <aside class="fig-live-aside">
+        <h4>Why it compounds</h4>
+        <ul>
+          <li>Step N is billed for every observation from steps 1..N.</li>
+          <li>Cost scales with the square of the step count, not the step count.</li>
+          <li>A screenshot is the densest input per unit of decision-relevant information in the stack.</li>
+          <li>So the marginal cost of a task is set by the context you failed to filter — not by the model you chose.</li>
+        </ul>
+      </aside>
+    </div>
+    <p class="fig-live-source"><span>Illustrative model: 14k tokens/step, 60 steps. Shape is the point, not the constant.</span><span class="fig-live-brand">COSAVU</span></p>
+  </div>
   <figcaption><span class="fignum">Figure 2</span> An illustrative naive full-history loop against a governed one. Caching, compaction and modern context management materially change the billing curve — which is precisely the point. The shape is the argument, not the constant.</figcaption>
 </figure>
 
@@ -426,17 +543,9 @@ sides of the same emerging infrastructure problem.</p>
 
 <h2><span class="n">10</span>Where Cosavu fits</h2>
 
-<p>Cosavu should not try to become another Atlan. It should not try to become another Glean. And it
-should not try to build another foundation model. Those systems create valuable infrastructure on
-either side of a distinct problem.</p>
-
 <p><strong>Cosavu's opportunity is the inference boundary.</strong></p>
 
-<div class="pull">
-<p>Atlan establishes what enterprise data means.</p>
-<p>Glean organises, retrieves and operationalises enterprise knowledge.</p>
-<p>Cosavu decides how much of that context deserves to reach intelligence for this specific action.</p>
-</div>
+<p>It decides how much of that context deserves to reach intelligence for this specific action.</p>
 
 <p>Consider a financial reconciliation workflow. The enterprise may hold hundreds of relevant assets:</p>
 </div>
@@ -584,22 +693,6 @@ agent knew what it knew before it acted.</p>
 <div class="pull">
 <p><strong>The computer-use era does not make context engineering obsolete. It makes context
 engineering infrastructure.</strong></p>
-</div>
-
-<div class="sources">
-  <h3>Sources</h3>
-  <ol>
-    <li>OpenAI — <em>GPT-6 Astra: A new generation of intelligence</em>, September 2026.</li>
-    <li>OpenAI API documentation — GPT-6 Astra model page (context window, pricing, 272K long-context rate band).</li>
-    <li>Fortune — <em>OpenAI launches GPT-6 Astra, its most powerful model yet</em>, 3 September 2026.</li>
-    <li>VentureBeat — <em>"Welcome to the AGI era": OpenAI launches GPT-6 Astra</em>, September 2026.</li>
-    <li>Atlan — <em>Context Layer 101: Why Enterprise AI Depends on Context</em>, and the Enterprise Context Layer library.</li>
-    <li>Glean — <em>Right-sizing intelligence: Glean saves 81% on token costs and is preferred 78% of the time versus Claude Cowork</em>, 26 August 2026. Vendor-reported internal benchmark.</li>
-    <li>NVIDIA Developer Blog — <em>NVIDIA PAIR Virtual Inference Router Expands Available Compute on Your Local Network</em>, September 2026.</li>
-    <li>Chroma Research — <em>Context Rot</em>.</li>
-    <li><em>AgentProg: Empowering Long-Horizon GUI Agents with Program-Guided Context Management</em>, arXiv:2512.10371 — per-task token consumption figures for GUI-agent baselines.</li>
-    <li>Artificial Analysis — comparative per-task cost analysis for GPT-6 Astra.</li>
-  </ol>
 </div>
 
 <div class="endnote">

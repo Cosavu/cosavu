@@ -73,7 +73,7 @@ export default function BlogPage() {
             </div>
             <div className="p-6 sm:p-8 lg:p-12 xl:p-16 flex flex-col gap-8">
               <div className="flex items-center gap-4">
-                <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-1 border border-[#3EFFFC]/40 text-[#3EFFFC]">{featured.category}</span>
+                <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-1 border border-teal-700/35 text-teal-800 dark:border-[#3EFFFC]/40 dark:text-[#3EFFFC]">{featured.category}</span>
                 <span className="font-mono text-[11px] text-muted-foreground">Featured</span>
               </div>
               <h2 className="font-mono text-2xl lg:text-3xl font-normal text-foreground leading-snug group-hover:text-foreground">
@@ -118,7 +118,7 @@ export default function BlogPage() {
                 )}
               </div>
 
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[#3EFFFC] mb-3">{p.category}</span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-teal-800 dark:text-[#3EFFFC] mb-3">{p.category}</span>
 
               <h3 className="font-mono text-base font-normal text-foreground leading-snug group-hover:text-foreground mb-4">
                 {p.title}
