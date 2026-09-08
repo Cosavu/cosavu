@@ -1,0 +1,604 @@
+<div class="prose">
+<p class="lede">There is a tempting interpretation of GPT-6 Astra: connectors are dead, MCP is
+dead, the agent can simply use the computer.</p>
+
+<p>That interpretation is directionally interesting and architecturally incomplete. Astra changes
+something more fundamental than the transport. It makes <strong>connectivity cheap</strong>.</p>
+
+<p>Until now, an agent's ability to work inside an enterprise was constrained by interfaces.
+Salesforce needed an API. An internal application needed a connector. An agent needed tools,
+schemas, or an MCP server. Legacy software without those interfaces stayed expensive to automate.</p>
+
+<p>Computer use changes the default. If software is visible to a human, it is increasingly
+visible — and operable — to an agent. OpenAI reports Astra at <strong>72.6% on OSWorld 2.0</strong>
+against 65.7% for GPT-5.6 Sol, at roughly <strong>47% less time per task</strong> in its latency
+simulations. <strong>92.7% on ScreenSpot-Pro</strong> without tools. <strong>59.3% on Agents'
+Last Exam</strong>. OpenAI describes the workflows directly: updating CRM records, operating
+spreadsheets, filling forms, running research, testing software, working inside professional
+applications.</p>
+
+<div class="pull">
+<p>The screen is becoming a universal compatibility layer.</p>
+<p>But a screen is a remarkably good interface for a human and a remarkably bad representation
+of enterprise context.</p>
+</div>
+
+<h2><span class="n">01</span>Astra did not delete the integration layer. It changed its economics.</h2>
+
+<p>There are now three practical ways an agent can reach enterprise software. They differ on every
+axis a deployment actually cares about.</p>
+</div>
+
+<div class="tablewrap">
+  <div class="tabletitle">Table 1 — Three access paths for the next generation of agents</div>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th></th><th>Structured</th><th>Semi-structured</th><th>Computer use</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Access mechanism</td><td>API / MCP / connector</td><td>Browser / DOM</td><td>Screen, keyboard, mouse</td></tr>
+      <tr><td>What the agent sees</td><td>Typed objects and fields</td><td>Page structure</td><td>Pixels and rendered UI</td></tr>
+      <tr><td>Payload per interaction</td><td><span class="hi">10²–10³ tokens</span></td><td><span class="mid">10³–10⁴ tokens</span></td><td><span class="warn">10⁴–10⁵ tokens, every step</span></td></tr>
+      <tr><td>Integration effort</td><td>Higher upfront</td><td>Medium</td><td>Very low</td></tr>
+      <tr><td>Runtime context entropy</td><td>Low</td><td>Medium</td><td>High</td></tr>
+      <tr><td>Determinism</td><td>High</td><td>Medium</td><td>Probabilistic (grounding)</td></tr>
+      <tr><td>Failure behaviour</td><td>Usually explicit</td><td>Often detectable</td><td><span class="warn">Can be semantically silent</span></td></tr>
+      <tr><td>Auditability</td><td>Strong — native call log</td><td>Reconstructable</td><td>Requires external control</td></tr>
+      <tr><td>Coverage</td><td>Systems exposing interfaces</td><td>Browser-accessible systems</td><td>Almost anything visible</td></tr>
+      <tr><td>Best use</td><td>High-value repeatable workflows</td><td>Web workflows</td><td>Long-tail, legacy, human-only software</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tablenote">Payload ranges are order-of-magnitude characterisations of the workload
+  shape, not measured GPT-6 Astra figures.</div>
+</div>
+
+<div class="prose">
+<div class="pull">
+<p>Computer use removes the requirement to build a connector before an agent can reach a system.
+It does not remove the need to understand the system.</p>
+</div>
+
+<p>That distinction will matter enormously in enterprise deployments. An API response might return:</p>
+</div>
+
+<pre>customer_tier    = enterprise
+invoice_status   = overdue
+country          = Singapore
+credit_limit     = 250000</pre>
+
+<div class="prose">
+<p>A computer-use agent receives the same information as a rendered screen containing navigation,
+logos, buttons, tooltips, sidebars, historical records, alerts, unrelated fields and formatting.
+The first representation is already compressed around meaning. The second requires the model to
+reconstruct meaning from presentation.</p>
+
+<p><strong>Computer use reduces integration cost by increasing context-processing responsibility.</strong>
+That trade is worth making for thousands of workflows. It is not free.</p>
+</div>
+
+<figure class="fig">
+  <a class="fig-zoom" href="/blog/the-pixel-tax/fig1_access_path_taxonomy.png" target="_blank" rel="noopener noreferrer">
+    <img src="/blog/the-pixel-tax/fig1_access_path_taxonomy.png" alt="Figure 1 — Astra did not delete the left two columns. It made the right-hand column good enough that teams will reach for it by default — and inherit its cost structure.">
+  </a>
+  <span class="fig-hint">Click image to open full size</span>
+  <figcaption><span class="fignum">Figure 1</span> Astra did not delete the left two columns. It made the right-hand column good enough that teams will reach for it by default — and inherit its cost structure.</figcaption>
+</figure>
+
+<div class="prose">
+<h2><span class="n">02</span>Read the scoreboard as an operator, not as a benchmarker</h2>
+
+<p>The scores are real and the jump is large. The interesting number in each row is the residual.</p>
+</div>
+
+<figure class="fig">
+  <a class="fig-zoom" href="/blog/the-pixel-tax/fig4_scoreboard.png" target="_blank" rel="noopener noreferrer">
+    <img src="/blog/the-pixel-tax/fig4_scoreboard.png" alt="Figure 4 — Frontier computer-use scores against the prior frontier. The gap between a benchmark score and a production success rate is where enterprise risk lives.">
+  </a>
+  <span class="fig-hint">Click image to open full size</span>
+  <figcaption><span class="fignum">Figure 4</span> Frontier computer-use scores against the prior frontier. The gap between a benchmark score and a production success rate is where enterprise risk lives.</figcaption>
+</figure>
+
+<div class="tablewrap">
+  <div class="tabletitle">Table 2 — The same numbers, read as operating parameters</div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Metric</th><th>Astra</th><th>Prior frontier</th><th>What it constrains in production</th></tr></thead>
+    <tbody>
+      <tr><td>OSWorld 2.0 (offline set)</td><td><span class="hi">72.6%</span></td><td>65.7% Sol · 70.2% Opus 5</td><td>Roughly one desktop task in four does not complete — on a <em>generic</em> desktop, not your line-of-business stack</td></tr>
+      <tr><td>Time per OSWorld task</td><td><span class="hi">~40 min</span></td><td>~75 min</td><td>A 40-minute window of autonomous action across systems of record, per task</td></tr>
+      <tr><td>ScreenSpot-Pro (no tools)</td><td><span class="hi">92.7%</span></td><td>76.9% Sol</td><td>Grounding is much better, not solved. The residual is silent misclicks, not thrown exceptions</td></tr>
+      <tr><td>Agents' Last Exam</td><td><span class="hi">59.3%</span></td><td>53.6% Sol · 55.5% Opus 5</td><td>Complex professional work in real software is now roughly a coin-flip-plus</td></tr>
+      <tr><td>Internal computer-use safety eval <span class="mono">(lower is better)</span></td><td><span class="hi">2.4%</span></td><td>22.0% Sol · 11.5% Opus 5</td><td>An order-of-magnitude improvement — and still non-zero, on a benchmark chosen to be adversarial</td></tr>
+      <tr><td>Overreach on impossible-task eval</td><td><span class="hi">0%</span></td><td>48% Sol (no production safeguards)</td><td>Materially better scope discipline. Measured without the safeguards enterprises would run</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tablenote">Source: OpenAI, GPT-6 Astra launch materials, September 2026. Claude Opus 5
+  OSWorld figures reproduced on the official leaderboard.</div>
+</div>
+
+<div class="prose">
+<p>Read the safety row twice. A 2.4% rate of unintended consequence is a remarkable research
+result and an uncomfortable operating parameter, because the denominator in a bank is not
+benchmark tasks. It is transactions.</p>
+
+<h2><span class="n">03</span>The interface problem is becoming a context problem</h2>
+
+<p>Atlan has been articulating one of the more useful definitions in this space: enterprise context
+is not simply data. It is the knowledge, expertise, rules, definitions, lineage, policies and
+organisational meaning required for AI to understand how a company actually works. Atlan's own
+framing is sharper than most — <em>data is what is; context is what it means</em> — and its
+architecture treats context as infrastructure rather than a retrieval feature, spanning an
+enterprise data graph, context agents, a context engineering studio and a context lakehouse.</p>
+
+<p>That distinction becomes more important with computer-use agents, not less. Picture an
+Astra-class agent looking at an insurance claims application.</p>
+
+<p><strong>The screen can tell it:</strong></p>
+</div>
+
+<pre>Claim amount   $48,200
+Status         Pending
+Region         APAC
+Policy         Enterprise Gold</pre>
+
+<div class="prose">
+<p><strong>The screen cannot tell it:</strong></p>
+<ul>
+  <li>that "Pending" means something different in claims than in underwriting;</li>
+  <li>that claims from this jurisdiction above $40,000 require a second reviewer;</li>
+  <li>that this policy version was superseded last quarter;</li>
+  <li>that this broker has a known data-quality defect in the loss-date field;</li>
+  <li>that this customer has a negotiated exception;</li>
+  <li>that the agent may read this field, but its delegated user cannot approve it;</li>
+  <li>that this business unit calculates exposure using a different definition.</li>
+</ul>
+
+<p>The model can become nearly perfect at reading the screen while remaining wrong about the
+business. This is the difference between <strong>perception accuracy</strong> and
+<strong>context accuracy</strong>.</p>
+
+<div class="pull">
+<p>Astra attacks perception. Enterprise context infrastructure attacks meaning. The two are
+complements, not substitutes.</p>
+</div>
+
+<p>It is also the honest explanation for the OSWorld residual. 72.6% is measured on a generic
+desktop where tasks are largely self-describing. Your desktop is not self-describing. The gap
+between a benchmark score and a production success rate is, almost entirely, the context gap —
+and it does not close by improving the model's eyesight.</p>
+
+<h2><span class="n">04</span>The Pixel Tax</h2>
+
+<p>With a structured interface, software performs part of the context engineering before the model
+is invoked. A schema tells the agent what a value represents, what type it has, what operation is
+valid, what object changed, and whether the call succeeded.</p>
+
+<p>With computer use, most of that must be reconstructed. The model receives presentation and has
+to infer state. And long-running GUI agents observe changing environments repeatedly. That creates
+four distinct taxes.</p>
+
+<ul>
+  <li><strong>The observation tax.</strong> Screens contain far more information than the current
+  decision requires, and you pay for all of it.</li>
+  <li><strong>The interpretation tax.</strong> The model must recover structure and state from
+  presentation, every step.</li>
+  <li><strong>The memory tax.</strong> Long-running tasks accumulate observations, decisions,
+  results and intermediate state — and naive loops re-bill all of it on every call.</li>
+  <li><strong>The retry tax.</strong> Ambiguous actions or weak grounding trigger replanning,
+  additional screenshots and additional inference.</li>
+</ul>
+
+<p>The memory tax is the one most teams under-model. In a naive loop, step N is billed for the
+observations of steps 1 through N, so total cost scales with the <em>square</em> of the step count
+rather than the step count. Attach the computer-use constant to that curve and the arithmetic gets
+uncomfortable quickly.</p>
+
+<p>This is not speculative. Research on long-horizon GUI agents already treats expanding
+interaction history as a fundamental context-management bottleneck. AgentProg, for example,
+restructures long GUI-agent histories around explicit program state so irrelevant history can be
+discarded while important information is retained — and reports per-task consumption in the range
+of hundreds of thousands of prompt tokens for the baselines it compares against.</p>
+</div>
+
+<figure class="fig">
+  <a class="fig-zoom" href="/blog/the-pixel-tax/fig2_token_physics.png" target="_blank" rel="noopener noreferrer">
+    <img src="/blog/the-pixel-tax/fig2_token_physics.png" alt="Figure 2 — An illustrative naive full-history loop against a governed one. Caching, compaction and modern context management materially change the billing curve — which is precisely the point. The shape is the argument, not the constant.">
+  </a>
+  <span class="fig-hint">Click image to open full size</span>
+  <figcaption><span class="fignum">Figure 2</span> An illustrative naive full-history loop against a governed one. Caching, compaction and modern context management materially change the billing curve — which is precisely the point. The shape is the argument, not the constant.</figcaption>
+</figure>
+
+<div class="prose">
+<h3>And then there is the cliff</h3>
+
+<p>Astra ships with a <strong>1,050,000-token context window</strong> and a maximum output of
+128,000 tokens. Standard pricing is <strong>$10 per million input tokens and $50 per million
+output</strong>. Cached input drops to $1; cache writes bill at $12.50.</p>
+
+<p>Then the detail that most launch coverage skipped. Per OpenAI's own API documentation,
+prompts above <strong>272,000 input tokens</strong> are priced at <strong>2x input and cache rates
+and 1.5x output — for the full request</strong>, not only the tokens above the line. A long request
+runs $20 in and $75 out.</p>
+
+<div class="callout">
+  <span class="tag">Why this matters for computer use specifically</span>
+  <p>272K is roughly 26% of the advertised window. An ungoverned screenshot loop does not approach
+  that threshold gradually — it crosses it in the middle of a long task and re-prices everything
+  behind it. This is not a slope. It is a cliff, and the agent has no reason to notice it.</p>
+</div>
+</div>
+
+<div class="tablewrap">
+  <div class="tabletitle">Table 3 — Order-of-magnitude cost of one long-horizon task</div>
+  <div class="tablesub">Priced at Astra list rates for comparability.</div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Scenario</th><th>Input tokens</th><th>Output tokens</th><th>Rate band</th><th>Approx. cost</th></tr></thead>
+    <tbody>
+      <tr><td>Structured call, governed context</td><td class="mono">~15,000</td><td class="mono">~2,000</td><td>Standard</td><td><span class="hi">~$0.25</span></td></tr>
+      <tr><td>GUI agent, lean context management<br><span class="mono">(UI-TARS-class, third-party benchmark)</span></td><td class="mono">~315,000</td><td class="mono">~3,200</td><td><span class="warn">Long-context</span></td><td><span class="mid">~$6.54</span></td></tr>
+      <tr><td>GUI agent, reflection and summarisation loop<br><span class="mono">(Mobile-Agent-v3-class, same benchmark)</span></td><td class="mono">~809,000</td><td class="mono">~22,100</td><td><span class="warn">Long-context</span></td><td><span class="warn">~$17.84</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tablenote">Token figures for rows two and three are drawn from published third-party
+  GUI-agent research on non-Astra models and a non-Astra benchmark, priced at Astra list rates to
+  make the workload shape comparable. They are not measurements of Astra. Row one is an
+  architectural reference case, not a product performance claim. Rows two and three cross the 272K
+  threshold and are therefore priced at $20 input / $75 output for the full request.</div>
+</div>
+
+<div class="prose">
+<p>A ~26x to ~71x spread on the same unit of business work, driven not by model choice but by how
+much context the loop admitted and whether it crossed a pricing threshold nobody was watching.</p>
+
+<p>There is a real counter-argument. A stronger model needs fewer retries, and a cheap model that
+needs six attempts can cost more than a frontier model that succeeds once. OpenAI leans on this
+directly: on one coding benchmark Astra's best configuration beats its predecessor's best at
+roughly 57% lower estimated cost per task, and on Agents' Last Exam it reportedly uses around 65%
+fewer output tokens than Claude Opus 5 at their respective best settings. Artificial Analysis found
+Astra can undercut rivals on coding because it finishes in fewer tokens — while running roughly 75%
+more expensive per general reasoning task than Sol at maximum effort.</p>
+
+<p>That argument is correct and it does not rescue the loop. Fewer retries reduces the
+<em>step count</em>. It does not touch the <em>per-step constant</em>, and in a quadratic regime
+the constant is multiplied by every step that remains. A better model makes an ungoverned loop
+cheaper. It does not make it cheap.</p>
+
+<h2><span class="n">05</span>A million-token window is capacity, not permission</h2>
+
+<p>One standing response to the context problem has been that models will eventually have windows
+large enough that retrieval and compression stop mattering. Astra makes that argument harder to
+sustain, not easier.</p>
+
+<p>The model that shipped the 1.05M window shipped context engineering alongside it. Astra is
+trained to pull only the information that matters into its outputs rather than repeating what the
+task does not need. In Codex it can keep notes across context windows instead of compacting them
+into a single lossy summary, with earlier windows left searchable — so it can recover a requirement
+or a test result even when its own notes missed it. It scores 96.3% on the 512K–1M long-context
+retrieval band against 73.8% for its predecessor.</p>
+
+<p>Those are not capability features. Those are context-management features, shipped inside the
+model because the loop could not carry the load otherwise.</p>
+
+<div class="pull">
+<p>Context capacity is not context quality. A million-token window is capacity. It is not
+permission to send a million tokens.</p>
+</div>
+
+<p>The enterprise objective is therefore not to <em>maximise context utilisation</em>. It is to
+<strong>minimise context required per successful business outcome</strong>.</p>
+
+<h2><span class="n">06</span>This is not a computer-use-only problem</h2>
+
+<p>The cleanest available evidence that the bottleneck is allocation rather than transport comes
+from a structured-interface comparison, not a pixel one.</p>
+
+<p>In an internal benchmark of 180+ enterprise tasks published in August 2026, Glean reported that
+its auto-routed assistant consumed 1.3 million tokens against 4.4 million for Claude Cowork — a 70%
+reduction — producing an 81% lower token cost, $0.58 per task against $2.98, while graders preferred
+its answers 78% of the time. Glean commissioned and ran the benchmark, so read the numbers as
+vendor-reported rather than independent.</p>
+
+<p>The mechanism Glean describes is the part worth taking seriously. It attributes the gap in part
+to Cowork's federated MCP approach, which searches each connected system individually and therefore
+overfetches, normalises, resolves conflicts and repeats reasoning loops. Glean starts from a
+unified, pre-indexed, permission-aware view and cuts the context-retrieval work the model has to do.</p>
+
+<div class="callout verify">
+  <span class="tag">The inference to draw</span>
+  <p>An MCP-native architecture with no context layer above it was the <em>expensive</em> side of
+  that comparison. Structured transport did not save it. The saving came from deciding, before
+  inference, what was worth retrieving.</p>
+  <p>Which means the pixel tax is a specific and severe instance of a general problem, not a
+  problem created by pixels.</p>
+</div>
+
+<h2><span class="n">07</span>The next stack is not "agent plus MCP"</h2>
+
+<p>What is emerging across OpenAI, NVIDIA, Atlan, Glean and the wider agent ecosystem looks less
+like one monolithic agent and more like independently evolving infrastructure layers, each solving
+a different optimisation problem.</p>
+</div>
+
+<figure class="fig">
+  <a class="fig-zoom" href="/blog/the-pixel-tax/fig5_agentic_stack.png" target="_blank" rel="noopener noreferrer">
+    <img src="/blog/the-pixel-tax/fig5_agentic_stack.png" alt="Figure 5 — Five layers, five different optimisation problems. Vendor names indicate each layer&#x27;s direction; they are not endorsements or partnership claims.">
+  </a>
+  <span class="fig-hint">Click image to open full size</span>
+  <figcaption><span class="fignum">Figure 5</span> Five layers, five different optimisation problems. Vendor names indicate each layer's direction; they are not endorsements or partnership claims.</figcaption>
+</figure>
+
+<div class="tablewrap">
+  <div class="tabletitle">Table 4 — The emerging agentic infrastructure stack</div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Layer</th><th>Core question</th><th>Example direction</th><th>What gets optimised</th></tr></thead>
+    <tbody>
+      <tr><td>Enterprise context substrate</td><td>What does the company know, and what does it mean?</td><td>Atlan, Glean, systems of record</td><td>Semantics, lineage, permissions, memory, retrieval</td></tr>
+      <tr><td>Context intelligence</td><td>What deserves to enter this inference call, and can we prove why?</td><td>Cosavu / STAN</td><td>Context accuracy, tokens, model choice, output scope</td></tr>
+      <tr><td>Agent intelligence</td><td>How should the task be reasoned about and executed?</td><td>GPT-6 Astra, other frontier and open models</td><td>Planning, reasoning, tool use, computer use</td></tr>
+      <tr><td>Action interface</td><td>How does the agent reach the system?</td><td>MCP, API, browser, computer use</td><td>Coverage, determinism, integration cost</td></tr>
+      <tr><td>Compute fabric</td><td>Where should this inference physically run?</td><td>Cloud runtimes, NVIDIA PAIR</td><td>Utilisation, concurrency, privacy, latency</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="prose">
+<p>This is why declaring MCP dead misses the more consequential shift. <strong>MCP becomes one
+transport mechanism inside a larger context architecture.</strong> For deterministic, repetitive,
+high-value operations, structured interfaces remain extremely attractive. For the long tail of
+software, computer use may win because integration cost approaches zero.</p>
+
+<p>The durable layer is the one above both: the system that decides what the agent is allowed to
+know, what is relevant, and how much intelligence the decision is worth.</p>
+
+<h2><span class="n">08</span>The data layer is becoming a context layer</h2>
+
+<h3>Atlan: from metadata to governed business meaning</h3>
+
+<p>Atlan's direction is significant because it treats context engineering as an engineering
+discipline. Build, test, review and deploy applied to business context itself. It argues context
+should stay portable across models and agent environments rather than being trapped inside one
+agent, and that a context layer has to operate at the speed of inference rather than the speed of
+storage.</p>
+
+<p>That is the right architectural instinct, and computer use validates it. The important asset was
+never the connector. It is the accumulated organisational meaning behind the connector.</p>
+
+<p>If tomorrow an Astra-class model reaches Salesforce through pixels instead of MCP, the company's
+definition of qualified pipeline does not disappear. Its lineage does not disappear. Its permissions
+do not disappear. Its exceptions do not disappear.</p>
+
+<div class="pull">
+<p>The access mechanism can change every year. Enterprise context cannot.</p>
+</div>
+
+<h3>Glean: context enters the economics layer</h3>
+
+<p>Glean is attacking the same problem from the retrieval side — broad application connectivity
+across more than 250 systems, indexing, enterprise relationships, permissions, memory, model
+routing, an AI gateway, agent orchestration and governance. Its benchmark work makes the point this
+whole piece rests on: <strong>context quality is not merely an accuracy problem. It is a
+compute-economics problem.</strong></p>
+
+<p>Search infrastructure became knowledge infrastructure. Knowledge infrastructure is becoming
+context infrastructure. Context infrastructure is becoming execution infrastructure.</p>
+
+<h2><span class="n">09</span>NVIDIA PAIR shows the mirror problem</h2>
+
+<p>A second shift landed almost simultaneously. NVIDIA introduced <strong>PAIR — Personal AI
+Router</strong>.</p>
+
+<p>PAIR is worth understanding precisely, because it is easy to over-read. It is not a new agent
+framework and not a new inference engine. NVIDIA describes it as a virtual inference router for
+machines on a <em>local network</em>. When a lead agent creates independent subagent jobs, PAIR
+routes each request to an eligible node — RTX systems, DGX Spark, Apple silicon — behind a single
+Ollama- or OpenAI-compatible endpoint, with no changes to the agent harness. It routes each request
+to one node. It does not pool GPU memory, shard a model, or split an in-flight request.</p>
+
+<p>In NVIDIA's five-subagent demonstration, a three-device cluster completed in 8 minutes 48 seconds
+against 18 minutes on a single RTX Spark laptop. NVIDIA labels this explicitly as an unofficial,
+configuration-specific demo rather than a general benchmark or a promise of linear scaling, and it
+is a home and workstation product rather than a datacentre one.</p>
+
+<p>The architectural signal is what matters. Agents have become sufficiently parallel that
+<strong>inference placement itself now needs a scheduler</strong>. To a user, a research task is one
+task. To infrastructure it may be dozens of independent inference calls.</p>
+
+<p>NVIDIA is asking: <em>which compute node should execute this request?</em></p>
+
+<p>The context layer has to ask the question immediately before it: <strong>does this request deserve
+to exist, what information does it need, and how much intelligence should be allocated to it?</strong></p>
+
+<div class="pull">
+<p>PAIR routes compute. Context intelligence routes information and reasoning budget. These are two
+sides of the same emerging infrastructure problem.</p>
+</div>
+
+<h2><span class="n">10</span>Where Cosavu fits</h2>
+
+<p>Cosavu should not try to become another Atlan. It should not try to become another Glean. And it
+should not try to build another foundation model. Those systems create valuable infrastructure on
+either side of a distinct problem.</p>
+
+<p><strong>Cosavu's opportunity is the inference boundary.</strong></p>
+
+<div class="pull">
+<p>Atlan establishes what enterprise data means.</p>
+<p>Glean organises, retrieves and operationalises enterprise knowledge.</p>
+<p>Cosavu decides how much of that context deserves to reach intelligence for this specific action.</p>
+</div>
+
+<p>Consider a financial reconciliation workflow. The enterprise may hold hundreds of relevant assets:</p>
+</div>
+
+<pre>13  policies              12  prior reconciliation events
+ 8  transaction tables      3  exception procedures
+46  invoices               19  emails
+ 4  account definitions     2  regulatory instructions</pre>
+
+<div class="prose">
+<p>A search system can discover them. A context layer can identify what they mean and which are
+trusted. The inference call still needs a further decision.</p>
+
+<p><strong>Which five facts are necessary now?</strong> Does the model need the entire policy, or one
+exception clause? All 46 invoices, or the two transactions causing the mismatch? Does this require
+the frontier model, or can a smaller one resolve it? Should the agent return a 1,000-token
+explanation, or a five-field structured decision? Should a contradictory policy escalate to a human
+before another expensive reasoning pass?</p>
+
+<p>These are <strong>context-allocation decisions</strong>. That is the design premise behind STAN:
+treat context as a constrained resource and learn how to allocate it against quality, cost, latency,
+policy and workflow objectives. It sits in front of whichever frontier model an enterprise has
+already contracted, and it is model-neutral by design — because the argument above is model-neutral.</p>
+</div>
+
+<figure class="fig">
+  <a class="fig-zoom" href="/blog/the-pixel-tax/fig3_control_plane.png" target="_blank" rel="noopener noreferrer">
+    <img src="/blog/the-pixel-tax/fig3_control_plane.png" alt="Figure 3 — The governor sits upstream of the loop, not inside the model. Admit, compress, ground, record — four functions that are separable from the model and portable across it.">
+  </a>
+  <span class="fig-hint">Click image to open full size</span>
+  <figcaption><span class="fignum">Figure 3</span> The governor sits upstream of the loop, not inside the model. Admit, compress, ground, record — four functions that are separable from the model and portable across it.</figcaption>
+</figure>
+
+<div class="prose">
+<h2><span class="n">11</span>The unit of optimisation has to change</h2>
+
+<p>AI teams still measure infrastructure in model-centric metrics: benchmark scores, model latency,
+input tokens, output tokens, context-window size. Those are necessary. They are no longer sufficient.</p>
+</div>
+
+<div class="tablewrap">
+  <div class="tabletitle">Table 5 — The metrics that matter in the computer-use era</div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Metric</th><th>What it measures</th><th>Business outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Context precision</td><td>How much admitted context was actually useful</td><td>Lower token and compute waste</td></tr>
+      <tr><td>Required-evidence recall</td><td>Whether all evidence needed for the decision was present</td><td>Higher accuracy</td></tr>
+      <tr><td>Trust / provenance coverage</td><td>Whether claims map to authoritative sources</td><td>Lower hallucination risk</td></tr>
+      <tr><td>Context compression ratio</td><td>Raw available context against context actually sent</td><td>Lower inference cost</td></tr>
+      <tr><td>Tokens per successful workflow</td><td>Total input, output and retries required for completion</td><td>Real AI unit economics</td></tr>
+      <tr><td>Compute per successful workflow</td><td>Aggregate model effort across primary agent and subagents</td><td>Infrastructure efficiency</td></tr>
+      <tr><td>P95 workflow latency</td><td>End-to-end time, not model response time</td><td>User experience</td></tr>
+      <tr><td>Retry / replan rate</td><td>How often agents need another reasoning loop</td><td>Cost and reliability</td></tr>
+      <tr><td>Human escalation precision</td><td>Whether humans are pulled in only when necessary</td><td>Operational efficiency</td></tr>
+      <tr><td>Successful outcome per dollar</td><td>Tasks completed correctly per unit of AI spend</td><td>CFO-level ROI</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="prose">
+<p>The denominator is the whole argument. A cheap model that needs six attempts is expensive. A
+frontier model that succeeds once is cheap. A sophisticated agent supplied with irrelevant context
+is more expensive than both.</p>
+
+<div class="pull">
+<p>The metric is cost per successful business outcome.</p>
+<p>Not cost per million tokens. Not model price. Not agent runs.</p>
+</div>
+
+<h2><span class="n">12</span>The future is hybrid, not pixel-only</h2>
+
+<p>Computer use will become an enormous part of agentic computing. But the best enterprise
+architectures will not force every action through pixels. They will select the highest-quality
+interface available, then govern all three under one policy.</p>
+</div>
+
+<figure class="fig">
+  <a class="fig-zoom" href="/blog/the-pixel-tax/fig6_interface_selection.png" target="_blank" rel="noopener noreferrer">
+    <img src="/blog/the-pixel-tax/fig6_interface_selection.png" alt="Figure 6 — Selection, then a single policy layer. This is a different architecture from one agent carrying eighty tools.">
+  </a>
+  <span class="fig-hint">Click image to open full size</span>
+  <figcaption><span class="fignum">Figure 6</span> Selection, then a single policy layer. This is a different architecture from one agent carrying eighty tools.</figcaption>
+</figure>
+
+<div class="prose">
+<p>The agent should not have to carry every schema, every connector description, every retrieved
+document, every screenshot and every historical action inside its reasoning state.</p>
+
+<p>The model should reason. The context infrastructure should determine what it deserves to reason over.</p>
+
+<h2><span class="n">13</span>What would prove this wrong</h2>
+
+<p>An argument worth publishing should state the conditions under which it fails.</p>
+
+<ul>
+  <li><strong>The cost argument weakens</strong> if token prices fall faster than agent step counts
+  rise, or if caching and in-model context management close the gap unilaterally. Both are plausible.
+  Astra's cross-window notes and $1 cached input are genuine steps in that direction.</li>
+  <li><strong>The accuracy argument weakens</strong> if frontier computer-use scores on
+  domain-specific, enterprise-realistic task suites converge on generic-desktop scores. That would
+  mean models are recovering enterprise semantics from pixels alone. There is no public evidence of
+  this yet, but it is a measurable claim and someone should measure it.</li>
+  <li><strong>The governance argument does not weaken.</strong> No improvement in model capability
+  produces an access log. An audit record is an artefact of architecture, not of intelligence.</li>
+</ul>
+
+<p>That asymmetry is why we think the control plane is a durable layer rather than a temporary
+patch. Two of the three arguments erode with model progress. The third strengthens with it, because
+capability without a record is precisely the thing that scales badly.</p>
+
+<h2><span class="n">14</span>What comes after MCP</h2>
+
+<p>Not "no MCP." Something more consequential. <strong>MCP becomes an implementation choice rather
+than the boundary of agent capability.</strong></p>
+
+<p>Astra-class systems can reach applications where no integration exists. Context platforms preserve
+organisational meaning independently of how the application is reached. Context intelligence allocates
+only the information the current outcome requires. Compute routers determine where the resulting
+inference executes.</p>
+
+<div class="pull">
+<p>The application interface is becoming universal.</p>
+<p>Enterprise context remains proprietary.</p>
+<p>Compute is becoming schedulable.</p>
+<p>The control plane between them becomes strategic.</p>
+</div>
+
+<p>That is the architecture we think the next generation of enterprise agents will require, and it
+is the layer we are building toward. Not another model. Not another system of record. Not another
+connector library. An intelligence infrastructure layer that takes enterprise context and determines
+how efficiently it should become inference — optimising for context accuracy, token consumption,
+compute, latency and business outcomes.</p>
+
+<p>Because as agents become capable of operating almost any software, the scarce resource will no
+longer be access. It will be discipline.</p>
+
+<p>The discipline to know what information matters. The discipline to know what can be ignored. The
+discipline to know when more intelligence is worth paying for. And the discipline to prove why an
+agent knew what it knew before it acted.</p>
+
+<div class="pull">
+<p><strong>The computer-use era does not make context engineering obsolete. It makes context
+engineering infrastructure.</strong></p>
+</div>
+
+<div class="sources">
+  <h3>Sources</h3>
+  <ol>
+    <li>OpenAI — <em>GPT-6 Astra: A new generation of intelligence</em>, September 2026.</li>
+    <li>OpenAI API documentation — GPT-6 Astra model page (context window, pricing, 272K long-context rate band).</li>
+    <li>Fortune — <em>OpenAI launches GPT-6 Astra, its most powerful model yet</em>, 3 September 2026.</li>
+    <li>VentureBeat — <em>"Welcome to the AGI era": OpenAI launches GPT-6 Astra</em>, September 2026.</li>
+    <li>Atlan — <em>Context Layer 101: Why Enterprise AI Depends on Context</em>, and the Enterprise Context Layer library.</li>
+    <li>Glean — <em>Right-sizing intelligence: Glean saves 81% on token costs and is preferred 78% of the time versus Claude Cowork</em>, 26 August 2026. Vendor-reported internal benchmark.</li>
+    <li>NVIDIA Developer Blog — <em>NVIDIA PAIR Virtual Inference Router Expands Available Compute on Your Local Network</em>, September 2026.</li>
+    <li>Chroma Research — <em>Context Rot</em>.</li>
+    <li><em>AgentProg: Empowering Long-Horizon GUI Agents with Program-Guided Context Management</em>, arXiv:2512.10371 — per-task token consumption figures for GUI-agent baselines.</li>
+    <li>Artificial Analysis — comparative per-task cost analysis for GPT-6 Astra.</li>
+  </ol>
+</div>
+
+<div class="endnote">
+  <p><b>Cosavu</b> builds intelligence infrastructure for enterprise AI. STAN is a context control
+  plane that governs what reaches your models on every inference call — model-neutral, and layered
+  on top of your existing LLM contracts rather than replacing them.</p>
+</div>
+</div>

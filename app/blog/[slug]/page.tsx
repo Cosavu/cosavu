@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { getOtherPosts, getPost, posts } from "@/lib/blog-posts"
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
+  return posts.filter((p) => !p.customPage).map((p) => ({ slug: p.slug }))
 }
 
 function formatDate(d: string) {

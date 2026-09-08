@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { posts } from "@/lib/blog-posts"
@@ -54,8 +55,21 @@ export default function BlogPage() {
           className="group block border border-border bg-background hover:bg-foreground/3 transition-colors duration-150"
         >
           <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-0">
-            <div className="aspect-[16/10] lg:aspect-auto bg-foreground/5 border-b lg:border-b-0 lg:border-r border-border flex items-center justify-center">
-              <span className="font-mono text-xs text-muted-foreground/40">[ featured cover ]</span>
+            <div className="relative aspect-[16/10] lg:min-h-full bg-[#07100F] border-b lg:border-b-0 lg:border-r border-border overflow-hidden">
+              {featured.coverImage ? (
+                <Image
+                  src={featured.coverImage}
+                  alt={featured.title}
+                  fill
+                  className="object-cover object-center"
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  priority
+                />
+              ) : (
+                <div className="flex h-full min-h-[220px] items-center justify-center">
+                  <span className="font-mono text-xs text-muted-foreground/40">[ featured cover ]</span>
+                </div>
+              )}
             </div>
             <div className="p-6 sm:p-8 lg:p-12 xl:p-16 flex flex-col gap-8">
               <div className="flex items-center gap-4">
@@ -88,8 +102,20 @@ export default function BlogPage() {
               href={`/blog/${p.slug}`}
               className="group flex flex-col border border-border bg-background p-8 hover:bg-foreground/3 transition-colors duration-150"
             >
-              <div className="aspect-[16/10] bg-foreground/5 border border-border mb-8 flex items-center justify-center">
-                <span className="font-mono text-[10px] text-muted-foreground/40">[ cover ]</span>
+              <div className="relative aspect-[16/10] bg-[#07100F] border border-border mb-8 overflow-hidden">
+                {p.coverImage ? (
+                  <Image
+                    src={p.coverImage}
+                    alt={p.title}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center bg-foreground/5">
+                    <span className="font-mono text-[10px] text-muted-foreground/40">[ cover ]</span>
+                  </div>
+                )}
               </div>
 
               <span className="font-mono text-[9px] uppercase tracking-widest text-[#3EFFFC] mb-3">{p.category}</span>

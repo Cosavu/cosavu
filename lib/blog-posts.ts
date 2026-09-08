@@ -7,10 +7,30 @@ export type Post = {
   excerpt: string
   author: string
   featured?: boolean
+  coverImage?: string
+  customPage?: boolean
   content: string
 }
 
 export const posts: Post[] = [
+  {
+    slug: "the-pixel-tax",
+    category: "Research",
+    date: "2026-09-08",
+    readTime: "14 min",
+    title: "The Pixel Tax",
+    excerpt:
+      "GPT-6 Astra made the screen a universal interface. The bottleneck is no longer connectivity — it is deciding which context deserves compute.",
+    author: "Cosavu Research",
+    featured: true,
+    customPage: true,
+    coverImage: "/blog/the-pixel-tax/fig2_token_physics.png",
+    content: `There is a tempting interpretation of GPT-6 Astra: connectors are dead, MCP is dead, the agent can simply use the computer.
+
+That interpretation is directionally interesting and architecturally incomplete. Astra changes something more fundamental than the transport. It makes connectivity cheap.
+
+The screen is becoming a universal compatibility layer. But a screen is a remarkably good interface for a human and a remarkably bad representation of enterprise context.`,
+  },
   {
     slug: "stan-1-mini-training",
     category: "Research",
@@ -19,7 +39,6 @@ export const posts: Post[] = [
     title: "STAN-1-Mini: Training a 12M-parameter RL policy to compress prompts",
     excerpt: "How we trained a tiny reinforcement learning model to outperform every prompt-compression heuristic on the market — and why 12M parameters was exactly the right size.",
     author: "Asha Krishnan",
-    featured: true,
     content: `Most prompt-compression systems we benchmarked at the start of 2024 were heuristic stacks dressed up as research. Strip stopwords. Remove filler phrases. Truncate context. Maybe run an LLM-as-compressor pass. The results felt impressive on cherry-picked examples and collapsed everywhere else.
 
 We wanted something that actually adapted to the prompt in front of it — light touch on lean prompts, aggressive on bloated ones — without dragging a 70B model into the inference path.
