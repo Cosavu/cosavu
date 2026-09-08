@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { getOtherPosts, getPost } from "@/lib/blog-posts"
+import { FigThemeSync } from "./fig-theme"
 import "./pixel-tax.css"
 
 const SLUG = "the-pixel-tax"
@@ -34,6 +35,7 @@ export default async function PixelTaxPage() {
 
   return (
     <div className="pixel-tax-page w-full bg-background">
+      <FigThemeSync />
       <div className="mx-auto w-full max-w-5xl px-6 pt-24 lg:pt-32 pb-20 lg:pb-28">
         <header className="pb-12 mb-12 border-b border-border">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-8">

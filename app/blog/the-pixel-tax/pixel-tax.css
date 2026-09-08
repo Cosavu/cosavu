@@ -235,16 +235,35 @@
 
 .pixel-tax .fig a.fig-zoom:hover {
   border-bottom: none;
-  opacity: 0.96;
+  opacity: 0.98;
 }
 
-.pixel-tax .fig img {
+.pixel-tax .fig .fig-img {
   width: 100%;
   height: auto;
-  display: block;
+  display: none;
   border: 1px solid var(--border);
-  background: #07100f;
   image-rendering: -webkit-optimize-contrast;
+}
+
+/* Default / light mode → light artboards */
+.pixel-tax .fig .fig-img-light {
+  display: block;
+  background: #f7faf9;
+}
+
+.pixel-tax .fig .fig-img-dark {
+  display: none;
+  background: #07100f;
+}
+
+/* Dark mode → dark artboards */
+.dark .pixel-tax .fig .fig-img-light {
+  display: none;
+}
+
+.dark .pixel-tax .fig .fig-img-dark {
+  display: block;
 }
 
 .pixel-tax .fig .fig-hint {
