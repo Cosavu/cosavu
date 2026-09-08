@@ -61,7 +61,7 @@ export default function BlogPage() {
                   src={featured.coverImage}
                   alt={featured.title}
                   fill
-                  className="object-cover object-center"
+                  className="object-contain object-center"
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   priority
                 />
@@ -81,7 +81,15 @@ export default function BlogPage() {
               </h2>
               <p className="font-mono text-sm text-muted-foreground leading-loose">{featured.excerpt}</p>
               <div className="flex items-center gap-4 mt-auto pt-4">
-                <div className="size-8 border border-border bg-foreground/5 shrink-0" />
+                <div className="size-8 border border-border bg-foreground/5 shrink-0 flex items-center justify-center">
+                  <Image
+                    src="/cosavu.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="dark:invert"
+                  />
+                </div>
                 <div>
                   <p className="font-mono text-xs text-foreground">{featured.author}</p>
                   <p className="font-mono text-[11px] text-muted-foreground">{formatDate(featured.date)} · {featured.readTime}</p>
@@ -108,7 +116,7 @@ export default function BlogPage() {
                     src={p.coverImage}
                     alt={p.title}
                     fill
-                    className="object-cover object-center"
+                    className="object-contain object-center"
                     sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
                   />
                 ) : (

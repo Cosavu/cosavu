@@ -24,7 +24,7 @@ export const posts: Post[] = [
     author: "Cosavu Research",
     featured: true,
     customPage: true,
-    coverImage: "/blog/the-pixel-tax/fig2_token_physics.png",
+    coverImage: "/blog/the-pixel-tax/cover.png",
     content: `There is a tempting interpretation of GPT-6 Astra: connectors are dead, MCP is dead, the agent can simply use the computer.
 
 That interpretation is directionally interesting and architecturally incomplete. Astra changes something more fundamental than the transport. It makes connectivity cheap.
